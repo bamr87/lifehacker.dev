@@ -2393,7 +2393,8 @@ backlog:
     brief: "Transfer learning is the shortcut: load `resnet18(weights=DEFAULT)`, set `requires_grad=False` on the backbone, replace only `net.fc` with a fresh `nn.Linear`, and train the new head on a few hundred images instead of a few million. Two failures stay in — hand the optimizer `net.parameters()` and you either burn compute or (if you forgot to freeze) quietly retrain the whole backbone into mush, so pass it `net.fc.parameters()`; and feed the pretrained net your raw 0–1 images without the exact ImageNet mean/std normalization it was trained on and accuracy craters with no error at all. Reproducible on CPU with torchvision."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/finetune-resnet-freeze-backbone-swap-head/
     source: content-scout
     source_url: https://it-journey.dev/quests/1101/computer-vision/
     source_title: "Computer Vision"
