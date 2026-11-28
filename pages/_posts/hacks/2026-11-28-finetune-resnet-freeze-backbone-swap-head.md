@@ -133,7 +133,7 @@ It survived because the parameters were already frozen. Frozen parameters never 
 
 ### Failure 3, the real one: requires_grad=False doesn't freeze BatchNorm
 
-This is the run where the third absurd test found the real bug. The recipe calls `net.train()` like every tutorial does. I compared the backbone's state before and after training. With a plain `net.train()`, a backbone where every parameter had `requires_grad=False` came back with this:
+This is the break that found a real bug. Every tutorial calls plain `net.train()` before each epoch. I compared the backbone's state before and after training. With a plain `net.train()`, a backbone where every parameter had `requires_grad=False` came back with this:
 
 ```console
 backbone tensors changed: 60 of 120; e.g. ['bn1.running_mean', 'bn1.running_var']
