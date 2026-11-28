@@ -5926,6 +5926,15 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-08-10-developer-0001/
     source_title: "Quest Report: Developer · Level 0001 (2026-08-10)"
     fingerprint: e1c87f2d7862
+  - id: DOC-112
+    kind: doc
+    title: "The Mover That Only Packs the Pictures by Accident"
+    brief: "Stress-test scripts/agencies/promote.rb in a scratch clone: the refusals it gets right, the --url-from substring rewrite that keeps image links only when the collection name equals the URL segment, the --images typo that exits 2 after moving the pages, and --pages ../../_data."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-mover-that-packs-the-pictures-by-accident/
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
