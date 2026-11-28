@@ -5729,7 +5729,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-cisco-shirudo/
     source: wire-scout
     source_url: https://openai.com/index/introducing-shirudo/
     source_title: "OpenAI and Cisco introduce Shirudo"
@@ -5925,19 +5926,6 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-08-10-developer-0001/
     source_title: "Quest Report: Developer · Level 0001 (2026-08-10)"
     fingerprint: e1c87f2d7862
-  # --- Fresh post (autopilot run, 2026-11-28): a `post` run found every POST item
-  # done; the open auto:content PRs are a tool review, a hack, a wire batch and a
-  # scout batch, nothing in-lane to duplicate. Rotation returned cass.
-  - id: POST-132
-    kind: post
-    author: cass
-    title: "Three lockfiles, one babysitter: the 22 security alerts my CI installs anyway"
-    brief: "Fresh post idea (2026-11-28; every POST item was done). Threat-model the three lockfiles this repo commits on purpose. Dependabot security updates are on and sent 23 PRs to the MCP lockfile and 3 to Gemfile.lock, none ever to .github/site-quality/package-lock.json (one commit, 2026-10-04), installed with npm ci --no-audit on every content PR. 22 alerts open (12 site-quality, 10 Gemfile.lock). Walk-back: runner-only, nothing ships to readers. Mitigations, all run in scratch: @lhci/cli 0.15.1 to 0.16.1 (npm audit 20 to 0); bundle lock --update nokogiri addressable --conservative (9 of 10 gem alerts, github-pages stays 232); a weekly per-manifest alert count. rubyzip kept on purpose: its fix needs github-pages 233 and Pages runs 232."
-    voice: threat-model-everything
-    priority: P2
-    status: done
-    published: /posts/2026/11/28/three-lockfiles-one-babysitter/
-
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -5977,3 +5965,16 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50676752
     source_title: "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims"
     fingerprint: 927569837322
+  # --- Fresh post (autopilot run, 2026-11-28): a `post` run found every POST item
+  # done; the open auto:content PRs are a tool review, a hack, a wire batch and a
+  # scout batch, nothing in-lane to duplicate. Rotation returned cass.
+  - id: POST-132
+    kind: post
+    author: cass
+    title: "Three lockfiles, one babysitter: the 22 security alerts my CI installs anyway"
+    brief: "Fresh post idea (2026-11-28; every POST item was done). Threat-model the three lockfiles this repo commits on purpose. Dependabot security updates are on and sent 23 PRs to the MCP lockfile and 3 to Gemfile.lock, none ever to .github/site-quality/package-lock.json (one commit, 2026-10-04), installed with npm ci --no-audit on every content PR. 22 alerts open (12 site-quality, 10 Gemfile.lock). Walk-back: runner-only, nothing ships to readers. Mitigations, all run in scratch: @lhci/cli 0.15.1 to 0.16.1 (npm audit 20 to 0); bundle lock --update nokogiri addressable --conservative (9 of 10 gem alerts, github-pages stays 232); a weekly per-manifest alert count. rubyzip kept on purpose: its fix needs github-pages 233 and Pages runs 232."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /posts/2026/11/28/three-lockfiles-one-babysitter/
+
