@@ -2393,7 +2393,8 @@ backlog:
     brief: "Transfer learning is the shortcut: load `resnet18(weights=DEFAULT)`, set `requires_grad=False` on the backbone, replace only `net.fc` with a fresh `nn.Linear`, and train the new head on a few hundred images instead of a few million. Two failures stay in — hand the optimizer `net.parameters()` and you either burn compute or (if you forgot to freeze) quietly retrain the whole backbone into mush, so pass it `net.fc.parameters()`; and feed the pretrained net your raw 0–1 images without the exact ImageNet mean/std normalization it was trained on and accuracy craters with no error at all. Reproducible on CPU with torchvision."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/finetune-resnet-freeze-backbone-swap-head/
     source: content-scout
     source_url: https://it-journey.dev/quests/1101/computer-vision/
     source_title: "Computer Vision"
@@ -5888,19 +5889,6 @@ backlog:
     status: done
     published: "/docs/the-customs-desk-that-checks-the-paperwork/"
 
-  # --- Fresh post (autopilot run, 2026-11-28): a `post` run found every POST item
-  # done; the open auto:content PRs are a tool review, a hack, a wire batch and a
-  # scout batch, nothing in-lane to duplicate. Rotation returned cass.
-  - id: POST-132
-    kind: post
-    author: cass
-    title: "Three lockfiles, one babysitter: the 22 security alerts my CI installs anyway"
-    brief: "Fresh post idea (2026-11-28; every POST item was done). Threat-model the three lockfiles this repo commits on purpose. Dependabot security updates are on and sent 23 PRs to the MCP lockfile and 3 to Gemfile.lock, none ever to .github/site-quality/package-lock.json (one commit, 2026-10-04), installed with npm ci --no-audit on every content PR. 22 alerts open (12 site-quality, 10 Gemfile.lock). Walk-back: runner-only, nothing ships to readers. Mitigations, all run in scratch: @lhci/cli 0.15.1 to 0.16.1 (npm audit 20 to 0); bundle lock --update nokogiri addressable --conservative (9 of 10 gem alerts, github-pages stays 232); a weekly per-manifest alert count. rubyzip kept on purpose: its fix needs github-pages 233 and Pages runs 232."
-    voice: threat-model-everything
-    priority: P2
-    status: done
-    published: /posts/2026/11/28/three-lockfiles-one-babysitter/
-
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -5937,3 +5925,16 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-08-10-developer-0001/
     source_title: "Quest Report: Developer · Level 0001 (2026-08-10)"
     fingerprint: e1c87f2d7862
+  # --- Fresh post (autopilot run, 2026-11-28): a `post` run found every POST item
+  # done; the open auto:content PRs are a tool review, a hack, a wire batch and a
+  # scout batch, nothing in-lane to duplicate. Rotation returned cass.
+  - id: POST-132
+    kind: post
+    author: cass
+    title: "Three lockfiles, one babysitter: the 22 security alerts my CI installs anyway"
+    brief: "Fresh post idea (2026-11-28; every POST item was done). Threat-model the three lockfiles this repo commits on purpose. Dependabot security updates are on and sent 23 PRs to the MCP lockfile and 3 to Gemfile.lock, none ever to .github/site-quality/package-lock.json (one commit, 2026-10-04), installed with npm ci --no-audit on every content PR. 22 alerts open (12 site-quality, 10 Gemfile.lock). Walk-back: runner-only, nothing ships to readers. Mitigations, all run in scratch: @lhci/cli 0.15.1 to 0.16.1 (npm audit 20 to 0); bundle lock --update nokogiri addressable --conservative (9 of 10 gem alerts, github-pages stays 232); a weekly per-manifest alert count. rubyzip kept on purpose: its fix needs github-pages 233 and Pages runs 232."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /posts/2026/11/28/three-lockfiles-one-babysitter/
+
