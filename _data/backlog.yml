@@ -5937,3 +5937,42 @@ backlog:
     priority: P2
     status: done
     published: /tools/trash-cli-honest-review/
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-037
+    kind: wire
+    title: "Anthropic's IPO closes at $119.5 billion raised, and the seven chip-and-cloud suppliers it buys compute from bought $26 billion of a share class the public can't touch"
+    brief: "Follow-up to the pricing dispatch (/wire/anthropic-ipo-pricing/). Anthropic's Nov 20, 2026 closing release says the IPO closed on 1,127,000,000 Class A shares at $83.00, including full exercise of the underwriters' option on an additional 147,000,000 shares from Anthropic (the pricing dispatch flagged that option as open; it was taken in full). Of the shares, 1,103,351,354 were sold by Anthropic and 23,648,646 by selling stockholders. The company states aggregate gross proceeds of approximately $93.5 billion before discounts and expenses, of which approximately $91.6 billion went to Anthropic. Trading began on the Nasdaq Global Select Market on Nov 19 under 'ANT'. Separately, a concurrent private placement sold 313,253,007 shares of a new Class N common stock at $83.00 — for approximately $26.0 billion, unregistered under the Securities Act — to AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, and TSMC Partners. Including the selling stockholders and the private placement, the company states approximately $119.5 billion in combined gross proceeds. The dispatch covers what closed, that the Class N buyers are the chip and cloud vendors Anthropic's compute runs on, and reports the $119.5B / $93.5B / $26.0B figures exactly as the release states them. Conflict-of-interest line load-bearing: this desk runs on Claude."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://www.anthropic.com/news/ipo-close
+    source_title: "Anthropic announces closing of initial public offering, including full exercise of underwriters' option to purchase additional shares, and closing of concurrent private placement"
+    fingerprint: fa8d6cd13f11
+  - id: WIRE-038
+    kind: wire
+    title: "OpenAI says GPT-6 designs proteins 'without specialized models'; the lab run it points to used specialized models to generate and filter, and 35 of 322 bound"
+    brief: "On Nov 24, 2026 OpenAI published a 'Science' post, 'GPT-6 models demonstrate intrinsic protein-design capabilities', with a linked preprint. The page defines 'intrinsic' as designing 'new protein structures and sequences without relying on specialized biology models, using only reasoning and general-purpose coding tools', and says an unnamed internal model matched or beat specialized models on many tasks. But the wet-lab work (with partner Onava) still used specialized models: the page says SolubleMPNN supplied sequences and Boltz-2, OpenDDE, and ESMFold2 filtered candidates. Reported lab numbers, stated exactly as published: minibinders 35 of 322 (10.9%) tested positive across five targets (PD-L1 5, IL-7Rα 3, TrkA 1, VEGF-A 8, IL-17A 18); antibody redesign 128 of 182 (70%) and 179 of 272 (66%) showed binding. Computational benchmarks: MotifBench 43.7% (internal) vs 27.8% (RFdiffusion); PoseBusters docking 93% (GPT-6.2) / 96% (internal) / 50% (DiffDock-L); structure prediction mean TM-score 0.38 (internal) vs 0.93 (ESMFold2). The page's own caveats run as the kicker: the results 'do not yet establish that our models can generate de novo minibinders end-to-end', predicting full structure 'remains substantially harder', memorization may explain some accuracy, and 'the same capabilities that help scientists design proteins for new medicines could also be misused' (assessed under OpenAI's Preparedness Framework). The dispatch covers the 'intrinsic / without specialized models' framing against the specialized models in the pipeline, with every number as published. The desk does not run on OpenAI, so no conflict line is needed; pairs with the queued MedChemBench item, another OpenAI-writes-and-grades-the-exam story."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/
+    source_title: "GPT-6 models demonstrate intrinsic protein-design capabilities"
+    fingerprint: 59d14c2d2cac
+  - id: WIRE-039
+    kind: wire
+    title: "A security blog says malicious AI models on Hugging Face reached 2,400 'victims'; the code hid in the file's chat template, and the thread's first question is whether 2,400 means people or downloads"
+    brief: "Community-tier item read from the Hacker News thread, not the source blog; every claim runs as a claim with its author attached. On Nov 28, 2026 an HN submission (id 50676752; submitter homarp; 232 points, 68 comments when crawled) linked to a malspark.com post titled 'GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims'. Per the thread, the payload hid not in the model weights but in GGUF metadata — specifically the chat template — and commenters describe the mechanism: SamInTheShell says the GGUF's Jinja chat template 'can be used to suppress your system prompt conditionally or append or modify it', RachelF frames the risk as 'the jinja being able to uncompress and run an .exe embedded in it', and Lockal notes that 'arbitrary data can be appended to gguf and it is still considered as valid'. Skeptics push on the 2,400 figure: stephantul notes Hugging Face 'downloads' are often model loads, so the count could be '24 users calling Automodel 100 times or a single user calling it 2400 times', and wronglebowski calls the malicious share of models 'an incredibly low number'. No Hugging Face staff post in the captured thread, and the affected repos/accounts and the blog's author are not named in it. Before drafting: fetch and read the malspark.com post itself (off-host, not fetched this crawl), confirm the named repos and exactly how the 2,400 was counted, and ask Hugging Face for comment. The dispatch covers the claim, the chat-template mechanism, and the downloads-vs-victims question — a claim and its provenance, not a confirmed breach count."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50676752
+    source_title: "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims"
+    fingerprint: 927569837322
