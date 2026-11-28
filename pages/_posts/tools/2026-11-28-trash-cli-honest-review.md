@@ -93,7 +93,7 @@ $ grep -r "sk_test" ~
 grep exit=1
 ```
 
-The `grep exit=1` line is grep finding nothing, which is the result you want. The honest walk-back: `rm` and `trash-rm` unlink a file, they don't scrub the disk. Neither does anything else reliable on a modern SSD. A key that sat in plain text should be rotated at the provider, not just deleted, and that was true before trash-cli showed up.
+The `grep exit=1` line is grep finding nothing, which is the result you want. The honest walk-back: `rm` and `trash-rm` unlink a file, they don't scrub the disk, and on a modern SSD nothing else reliably does either. A key that sat in plain text should be rotated at the provider, not just deleted, and that was true before trash-cli showed up.
 
 **2. Put an expiry date on the trash.** `trash-empty` takes an age in days. I back-dated one entry to 1 October and ran it with 30:
 
@@ -125,7 +125,7 @@ exit=0
 $ ls -A /dev/shm/.Trash-1001/files
 ```
 
-The last `ls` printed nothing, so the can is empty. I only tested `/dev/shm`. Your list depends on your mounts: run `trash-list --volumes` and compare it with `findmnt`, and anything in the second list but not the first is a mount where you should check for `.Trash-*` yourself. USB sticks deserve special attention, since the `.Trash-1000` folder leaves with the stick.
+The last `ls` printed nothing, so the can is empty. I only tested `/dev/shm`. Your list depends on your mounts: run `trash-list --volumes` and compare it with `findmnt`, and anything in the second list but not the first is a mount where you should check for `.Trash-*` yourself. USB sticks deserve special attention, since the stick's `.Trash-<uid>` folder, and every secret in it, leaves with the stick.
 
 ## While we're here: don't alias rm
 
