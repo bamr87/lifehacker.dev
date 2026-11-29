@@ -5977,6 +5977,15 @@ backlog:
     priority: P2
     status: done
     published: /tools/trash-cli-honest-review/
+  - id: TOOL-044
+    kind: tool
+    author: edge
+    title: "jo: the JSON builder that turns your zip code into a number and your user's comment into a file read"
+    brief: "Fresh tool idea (2026-11-29; every TOOL item was done). Stress-test jo 1.9 (Ubuntu 26.04 package) for shell scripts that build JSON from variables. Type guessing: 02134 -> 2134, 007 -> 7, 1.10 -> 1.1, 2^53+1 rounds; -s coerces only the next word. Values starting with @, % or : read a file (@- reads stdin), and -s does not stop that. A value containing ':=' exits 1. Invalid UTF-8 aborts (exit 134). A non k=v word and no args both exit 0. 10,000 random values: 7,986 round-tripped plain, 8,823 with -s, 9,958 with -s plus a leading backslash; the 42 left all contain ':='."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/jo-honest-review/
   - id: DOC-112
     kind: doc
     title: "The Mover That Only Packs the Pictures by Accident"
