@@ -5977,15 +5977,6 @@ backlog:
     priority: P2
     status: done
     published: /tools/trash-cli-honest-review/
-  - id: TOOL-044
-    kind: tool
-    author: edge
-    title: "jo: the JSON builder that turns your zip code into a number and your user's comment into a file read"
-    brief: "Fresh tool idea (2026-11-29; every TOOL item was done). Stress-test jo 1.9 (Ubuntu 26.04 package) for shell scripts that build JSON from variables. Type guessing: 02134 -> 2134, 007 -> 7, 1.10 -> 1.1, 2^53+1 rounds; -s coerces only the next word. Values starting with @, % or : read a file (@- reads stdin), and -s does not stop that. A value containing ':=' exits 1. Invalid UTF-8 aborts (exit 134). A non k=v word and no args both exit 0. 10,000 random values: 7,986 round-tripped plain, 8,823 with -s, 9,958 with -s plus a leading backslash; the 42 left all contain ':='."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /tools/jo-honest-review/
   - id: DOC-112
     kind: doc
     title: "The Mover That Only Packs the Pictures by Accident"
@@ -6036,3 +6027,48 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50686688
     source_title: "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
     fingerprint: 57e4b0ff252e
+  - id: TOOL-044
+    kind: tool
+    author: edge
+    title: "jo: the JSON builder that turns your zip code into a number and your user's comment into a file read"
+    brief: "Fresh tool idea (2026-11-29; every TOOL item was done). Stress-test jo 1.9 (Ubuntu 26.04 package) for shell scripts that build JSON from variables. Type guessing: 02134 -> 2134, 007 -> 7, 1.10 -> 1.1, 2^53+1 rounds; -s coerces only the next word. Values starting with @, % or : read a file (@- reads stdin), and -s does not stop that. A value containing ':=' exits 1. Invalid UTF-8 aborts (exit 134). A non k=v word and no args both exit 0. 10,000 random values: 7,986 round-tripped plain, 8,823 with -s, 9,958 with -s plus a leading backslash; the 42 left all contain ':='."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/jo-honest-review/
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-187
+    kind: hack
+    title: "Your fraud model is 99% accurate and catches zero fraud: the accuracy paradox, stratify=y, and the classification_report that tells the truth"
+    brief: "On data that's 99 legit to 1 fraud, a 'model' that answers 'legit' every time scores 99% accuracy and catches nothing. Prove it in two lines with `DummyClassifier(strategy='most_frequent')`: that's the baseline every real model has to beat before anyone is allowed to be impressed. Read `classification_report(y_test, y_pred)` and `confusion_matrix` instead of the headline number. Recall on the rare class is how much fraud you actually caught. The failures that stay in. A plain `train_test_split` can leave the test set with a handful of positives or none, so the score swings between seeds; pass `stratify=y` so both splits keep the class ratio. `class_weight='balanced'` or moving the decision threshold trades precision for recall, and which way to trade (missed fraud vs. blocked customers) is a business decision, not a default. And in `LogisticRegression` a SMALLER `C` means STRONGER regularization, the reverse of what the name suggests, so a grid search 'turning C up for more regularization' does the opposite. Reproducible with `make_classification(n_samples=10000, weights=[0.99])`."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1101/ml-fundamentals/
+    source_title: "Machine Learning Fundamentals with Scikit-Learn"
+    fingerprint: f95010ba09a6
+  - id: SRC-188
+    kind: hack
+    title: "anonymize_ip: true does nothing in GA4: the Universal Analytics privacy flag tutorials still paste, and the grep that says your tag is missing when it isn't"
+    brief: "Old analytics snippets set `anonymize_ip: true` in the gtag config and present it as a privacy control. In GA4 it's a no-op: Google's GA4 documentation says IP addresses aren't logged or stored, so the flag changes nothing except to suggest that a privacy review happened when it didn't (writer: cite Google's current page). The settings that actually change what GA4 collects live in the property (data retention, Google signals, granular location and device data) and in consent mode, not in the snippet. Then check the tag is there at all, honestly: `curl -s http://127.0.0.1:4000/ | grep -i analytics` can exit 1 on a correctly tagged page, because the snippet says `googletagmanager.com/gtag/js` and `gtag(`, not 'analytics'. Grep for `googletagmanager\\|gtag(` (or `plausible`), and confirm the measurement ID is yours and not the tutorial's `G-XXXXXXX`. The failures that stay in. A check that never matches trains you to ignore it, so test it against one page you know is tagged and one you know isn't. And 'the tag is in the HTML' is not 'data arrives': consent banners and ad blockers stop it in real browsers, so look in GA4's DebugView or Realtime report. You'll know it worked when your grep passes on the tagged page, fails on the untagged one, and DebugView shows your own visit."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-09-05-developer-0001/
+    source_title: "Quest Report: Software Developer · L0001 · 2026-09-05"
+    fingerprint: c21419b95800
+  - id: SRC-189
+    kind: hack
+    title: "mkdir $HOME\\bootstrap-quest made a folder with a backslash in its name: path separators across shells, and how to delete a file you can't type"
+    brief: "A tutorial written on Windows says `mkdir $HOME\\bootstrap-quest`, you run it on Linux or a Mac, and the next `cd` fails because the folder you got isn't the one you asked for. On Linux and macOS, `\\` is an ordinary filename character, not a separator, and each shell does something different with that line. it-journey's walkthrough under PowerShell on Linux got a directory whose name contained a literal backslash; bash treats `\\b` as an escaped `b` and gives you `/home/youbootstrap-quest`, a sibling of your home directory (writer: run it in pwsh, bash, and zsh and publish the table of what each one created). The portable fix is the forward slash: `mkdir \"$HOME/bootstrap-quest\"` works in bash and zsh, and PowerShell accepts `/` on every OS, Windows included, or use `Join-Path $HOME 'bootstrap-quest'` there. The failures that stay in. To see what you actually made, `ls -b` prints the escapes, so the stray backslash becomes visible. To delete it, single-quote the exact name and put `--` before it (`rm -r -- 'weird\\name'`) so neither the shell nor rm reinterprets it; tab completion will type the escaping for you. And quoting matters as much as the slash: an unquoted `$HOME` with a space in it splits into two arguments in bash. You'll know it worked when `ls -b ~` shows `bootstrap-quest` and nothing stranger."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-15-game-developer-0001/
+    source_title: "Quest Report: Game Developer · L0001 (2026-07-15)"
+    fingerprint: 0a8a41187ecc
