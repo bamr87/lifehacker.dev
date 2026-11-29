@@ -135,7 +135,7 @@ To measure how much escaping is enough, I generated 10,000 random values (seed 2
 
 Read the columns plainly. The plain spelling lost about one value in five: 734 empty strings became `null` (documented behavior), 100 became integers, two became floats, and one turned into an object because it happened to be valid JSON. 911 values read a file or errored: 879 started with `@`, `%` or `:` and pointed at files that didn't exist, 30 contained `:=` (more on that below), and two were `@-`, which read the empty stdin and came back as `""`. In a real directory, some of them would have existed, and that's the scary row. `-s` fixed the type guesses and nothing else.
 
-The backslash spelling got to 9,958, which is the best result and still not 10,000. All 42 survivors contain `:=` somewhere in the value, and `jo` refuses them with `Cannot open … for reading` and exit 1, backslash or not:
+The backslash spelling got to 9,958, which is the best result and still not 10,000. All 42 failures contain `:=` somewhere in the value, and `jo` refuses them with `Cannot open … for reading` and exit 1, backslash or not:
 
 ```console
 $ jo -- -s note='a:=b'; echo "exit=$?"
@@ -152,6 +152,6 @@ exit=1
 - **Values from a variable:** write `jo -- -s key="\\$var"` for *every* word, or the zip codes, version strings and `@`-comments will bite you. If a value can contain `:=`, this spelling still fails, but it fails loudly.
 - **Bytes from anywhere old:** run them through `iconv` first, or one accented name aborts the whole loop.
 - **Exit codes:** a dropped word exits 0, so check stderr or check the keys on the other end.
-- **Untrusted input, seriously:** `jq -n --arg v "$var" '{v: $v}'` treats the value as a string with no special characters. I ran the same 10,000 values through it and got 10,000 out of 10,000 back. It's more typing. It also never reads a file because of what a user typed.
+- **Untrusted input, seriously:** `jq -n --arg v "$var" '{v: $v}'` treats the value as a plain string: no type guessing, no `@`/`%`/`:` prefixes, no `:=`. I ran the same 10,000 values through it and got 10,000 out of 10,000 back. It's more typing. It also never reads a file because of what a user typed.
 
 `jo` is a good little tool with a guessing engine that assumes you mean well. Your users won't always.
