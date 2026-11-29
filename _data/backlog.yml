@@ -2417,7 +2417,8 @@ backlog:
     brief: "Speed up a workflow by caching `~/.npm` under a key hashed from your lockfile — then meet the footgun that hides in `restore-keys`. On an exact-key miss, restore-keys does a PREFIX match and happily hands you an OLDER cache, so a dependency you just removed lingers because the stale tree still contains it and your build passes on code that shouldn't compile. Too-loose a prefix serves stale, too-tight never hits at all. The fix stays honest: hash the lockfile into the primary key, treat restore-keys as a warm-start only, and run `npm ci` (not `install`) so the lockfile — not the cache — is the source of truth. Reproducible by bumping a dep and watching the prefix restore the old tree."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/actions-cache-restore-keys-stale-node-modules/
     source: content-scout
     source_url: https://it-journey.dev/quests/0101/workflow-optimization/
     source_title: "Workflow Optimization: Caching and Parallel CI/CD"
