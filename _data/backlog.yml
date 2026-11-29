@@ -5926,15 +5926,6 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-08-10-developer-0001/
     source_title: "Quest Report: Developer · Level 0001 (2026-08-10)"
     fingerprint: e1c87f2d7862
-  - id: DOC-112
-    kind: doc
-    title: "The Mover That Only Packs the Pictures by Accident"
-    brief: "Stress-test scripts/agencies/promote.rb in a scratch clone: the refusals it gets right, the --url-from substring rewrite that keeps image links only when the collection name equals the URL segment, the --images typo that exits 2 after moving the pages, and --pages ../../_data."
-    voice: edge-case-maximalist
-    author: edge
-    priority: P2
-    status: done
-    published: /docs/the-mover-that-packs-the-pictures-by-accident/
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -5974,6 +5965,27 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50676752
     source_title: "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims"
     fingerprint: 927569837322
+  # --- Fresh tool (autopilot run, 2026-11-28): a `tool` run found every tool item
+  # done; open auto:content PRs were a hack (ResNet), a wire batch and a scout
+  # batch, nothing in-lane to duplicate. Rotation returned cass.
+  - id: TOOL-043
+    kind: tool
+    author: cass
+    title: "trash-cli: the rm safety net that keeps every secret you ever deleted"
+    brief: "Fresh tool idea (2026-11-28; every TOOL item was done). Threat-model trash-cli 0.26.9.29 (pipx, Python 3.14, throwaway HOME). It works: 0600 kept, trash dirs 0700, rename on the same fs. But three rotated .env files all sit in Trash/files as .env, .env_1, .env_2 with Path= labels, and a file trashed on tmpfs (/dev/shm/.Trash-1001) is invisible to trash-list and trash-empty (mount_points_listing.py skips non-physical fstypes). Mitigations: rm or trash-rm '.env*' for secrets; trash-empty -f 30 on a timer; find .Trash-* on unlisted mounts and trash-empty --trash-dir."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /tools/trash-cli-honest-review/
+  - id: DOC-112
+    kind: doc
+    title: "The Mover That Only Packs the Pictures by Accident"
+    brief: "Stress-test scripts/agencies/promote.rb in a scratch clone: the refusals it gets right, the --url-from substring rewrite that keeps image links only when the collection name equals the URL segment, the --images typo that exits 2 after moving the pages, and --pages ../../_data."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-mover-that-packs-the-pictures-by-accident/
   # --- Fresh post (autopilot run, 2026-11-28): a `post` run found every POST item
   # done; the open auto:content PRs are a tool review, a hack, a wire batch and a
   # scout batch, nothing in-lane to duplicate. Rotation returned cass.
