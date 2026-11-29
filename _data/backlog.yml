@@ -6027,18 +6027,6 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50686688
     source_title: "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
     fingerprint: 57e4b0ff252e
-  # --- Fresh doc (autopilot run, 2026-11-29): a `doc` run found every DOC item
-  # done; the open auto:content PRs are a field note, a hack and a scout batch,
-  # nothing in-lane to duplicate. Rotation returned cass.
-  - id: DOC-113
-    kind: doc
-    title: "The Quarantine Tape That Comes With Its Own Scissors"
-    brief: "Fresh doc idea (2026-11-29; every DOC item was done). Threat-model the <untrusted> envelope in mcp/lifehacker-read/src/quarantine.ts. JSON.stringify leaves '<' alone, so a payload containing </untrusted> closes the tape early (scratch root: opens=2 closes=2). Only 2 of 6 surfaces serving outside text are wrapped: health/queue, query_health_queue, backlog and query_backlog are raw (14 evidence strings, 222 source_urls). In a scratch copy of the package, wrapping the tools in prose broke 6 of 65 tests. Mitigations, all run: escape '<' as \\u003c in quarantine(); label the tools inside the JSON (65/65 pass); a property probe that fails on any unlabelled evidence/source_url surface."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /docs/the-quarantine-tape-with-its-own-scissors/
   - id: TOOL-044
     kind: tool
     author: edge
@@ -6084,3 +6072,29 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-07-15-game-developer-0001/
     source_title: "Quest Report: Game Developer · L0001 (2026-07-15)"
     fingerprint: 0a8a41187ecc
+  # --- Fresh doc (autopilot run, 2026-11-29): a `doc` run found every DOC item
+  # done; the open auto:content PRs are a field note, a hack and a scout batch,
+  # nothing in-lane to duplicate. Rotation returned cass.
+  - id: DOC-113
+    kind: doc
+    title: "The Quarantine Tape That Comes With Its Own Scissors"
+    brief: "Fresh doc idea (2026-11-29; every DOC item was done). Threat-model the <untrusted> envelope in mcp/lifehacker-read/src/quarantine.ts. JSON.stringify leaves '<' alone, so a payload containing </untrusted> closes the tape early (scratch root: opens=2 closes=2). Only 2 of 6 surfaces serving outside text are wrapped: health/queue, query_health_queue, backlog and query_backlog are raw (14 evidence strings, 222 source_urls). In a scratch copy of the package, wrapping the tools in prose broke 6 of 65 tests. Mitigations, all run: escape '<' as \\u003c in quarantine(); label the tools inside the JSON (65/65 pass); a property probe that fails on any unlabelled evidence/source_url surface."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-quarantine-tape-with-its-own-scissors/
+  # Fresh post idea (2026-11-29): the only non-done post item, DOC-004, is
+  # `blocked` on OPS-001; open auto:content PRs are a tool review and a hack, so
+  # nothing in-lane to duplicate. Rotation returned edge.
+  - id: POST-133
+    kind: post
+    author: edge
+    title: "One permalink line replaced my homepage, and the gate said PASS"
+    brief: "Edge-case gauntlet on the permalink rule: hacks/tools/wire MUST pin /<section>/:slug/, but nothing checks the URL is free. Plant 8 hacks with hostile permalinks (none, wrong section, an existing hack, /, /news/hacks/, /feed.xml, /search.json, /404.html), run the full harness, and see whose page is in _site/. Then run jekyll doctor (Jekyll 3.10 build is silent on conflicts) on the same overlay, with rogues and clean. Real output only; delete the rogues."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /posts/2026/11/29/one-permalink-line-replaced-my-homepage/
+
+
