@@ -104,7 +104,7 @@ The tools return JSON, and their callers run `JSON.parse` on the result. A prose
 
 ## Three mitigations, ranked, each one run
 
-**1. Make the tape uncuttable: escape `<` inside the envelope.** One change in `quarantine.ts`: `text.replace(/</g, "\\u003c")`. `<` is JSON's own escape for `<`, so the payload still parses to the same value, but the string `</untrusted>` can't appear inside it anymore. I checked it with a scratch script that parses, escapes and reparses the data:
+**1. Make the tape uncuttable: escape `<` inside the envelope.** One change in `quarantine.ts`: `text.replace(/</g, "\\u003c")`. That escape is JSON's own spelling of `<`, so the payload still parses to the same value, but the string `</untrusted>` can't appear inside it anymore. I checked it with a scratch script that parses, escapes and reparses the data:
 
 ```console
 $ node fix.mjs /tmp/lhscratch.LV9x/_data/scout/ideas.jsonl
