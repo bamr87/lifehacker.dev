@@ -6000,6 +6000,42 @@ backlog:
     published: /posts/2026/11/28/three-lockfiles-one-babysitter/
 
 
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-040
+    kind: wire
+    title: "OpenAI's chief scientist proposes perplexity as the industry's shared safety yardstick, publishes OpenAI's own scores, and footnotes that the test set is OpenAI's internal codebase"
+    brief: "On Nov 22, 2026 OpenAI published 'Perplexity and Intelligence', a post by chief scientist Jakub Pachocki (tagged Research, Safety). It argues that perplexity (cross-entropy loss) should become a shared metric for comparing model developers and informing safety standards, and proposes 'common limits', based on perplexity and other measurements, that developers would commit not to cross until a monitoring milestone is reached, such as a successor to chain-of-thought monitors. As a 'first step toward transparency' the post publishes OpenAI's internal log-perplexity figures: GPT-3.5 ~0.99, GPT-4 ~0.91, an unnamed model 'below 0.8' (linked to emerging cybersecurity and math capabilities), and an unnamed upgraded model ~0.76 (linked to results on open math problems). The author expects further transformative capabilities somewhere around 0.68–0.7 and says AI participation in pretraining research could cause a step change 'as soon as 2027'. The post's own caveats are the kicker, and they are OpenAI's words: labs use different eval datasets and training mixtures, so cross-lab comparison is hard; the held-out set is drawn from OpenAI's internal codebase at a fixed snapshot (footnote 3); code perplexity is 'a poor proxy' for GPT-2 and GPT-3 (footnote 4); chain-of-thought gains don't show up in perplexity at all; and the post notes alignment auditing is degrading. No paper, code, or dataset is linked. The dispatch covers the proposal, the four numbers exactly as published, and the gap between a 'shared' metric and a test set only one lab can run. Before drafting, view the opening chart on the page and describe its axes only from what it shows. The desk runs on Anthropic, which would be bound by any 'common limits', so that belongs in a conflict line."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/perplexity-and-intelligence/
+    source_title: "Perplexity and Intelligence"
+    fingerprint: 5010ce5e0552
+  - id: WIRE-041
+    kind: wire
+    title: "Google's Antigravity charges a custom agent 4× the quota per token, an issue thread says Google calls it 'not a regression', and Hacker News is still looking for the page that says so"
+    brief: "Community-tier item read from the Hacker News thread, not the GitHub issue itself. Every claim runs as a claim with its author attached. On Nov 29, 2026 an HN submission (id 50686688; submitter bloopernova; 549 points, 279 comments when crawled, about 10 hours old) linked to github.com/google-antigravity/antigravity-cli/issues/1890, titled 'Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token'. Per the thread, using a custom agent over ACP in Google's Antigravity, its Gemini-based agent tooling, costs 4× quota per token. Commenters skywal_l and dpkirchner say Google's reply on the issue calls this intentional, quoted as 'not a regression'. Other users report more. segmondy says that with API credits through the pi harness, input tokens were counted at 8× while output matched. haellsigh says Antigravity returns HTTP 429 when a system prompt contains certain words. Skeptics ask for evidence: nhinck3 asks whether anything besides that one comment states the rule, and otterley asks for a reproducible test case. Several commenters mention a policy announcement expected 'Dec 2', with no source confirmed. No Google staff comment appears on HN in the crawled text, and only the first two-thirds of the thread was read. Before drafting: read issue #1890 and Google's comment on it directly (off-host, not fetched by this crawl), look for any Antigravity docs that state the multiplier, confirm the Dec 2 date or drop it, and ask Google for comment. The dispatch covers an undocumented 4× price for bringing your own agent, the 8× report presented as one user's report, and the docs page nobody in the thread could find."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50686688
+    source_title: "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+    fingerprint: 57e4b0ff252e
+  - id: TOOL-044
+    kind: tool
+    author: edge
+    title: "jo: the JSON builder that turns your zip code into a number and your user's comment into a file read"
+    brief: "Fresh tool idea (2026-11-29; every TOOL item was done). Stress-test jo 1.9 (Ubuntu 26.04 package) for shell scripts that build JSON from variables. Type guessing: 02134 -> 2134, 007 -> 7, 1.10 -> 1.1, 2^53+1 rounds; -s coerces only the next word. Values starting with @, % or : read a file (@- reads stdin), and -s does not stop that. A value containing ':=' exits 1. Invalid UTF-8 aborts (exit 134). A non k=v word and no args both exit 0. 10,000 random values: 7,986 round-tripped plain, 8,823 with -s, 9,958 with -s plus a leading backslash; the 42 left all contain ':='."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/jo-honest-review/
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -6036,30 +6072,3 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-07-15-game-developer-0001/
     source_title: "Quest Report: Game Developer · L0001 (2026-07-15)"
     fingerprint: 0a8a41187ecc
-  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
-  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
-  # URL it was reported from; the press charter (identity.yml) binds the write-up.
-  - id: WIRE-040
-    kind: wire
-    title: "OpenAI's chief scientist proposes perplexity as the industry's shared safety yardstick, publishes OpenAI's own scores, and footnotes that the test set is OpenAI's internal codebase"
-    brief: "On Nov 22, 2026 OpenAI published 'Perplexity and Intelligence', a post by chief scientist Jakub Pachocki (tagged Research, Safety). It argues that perplexity (cross-entropy loss) should become a shared metric for comparing model developers and informing safety standards, and proposes 'common limits', based on perplexity and other measurements, that developers would commit not to cross until a monitoring milestone is reached, such as a successor to chain-of-thought monitors. As a 'first step toward transparency' the post publishes OpenAI's internal log-perplexity figures: GPT-3.5 ~0.99, GPT-4 ~0.91, an unnamed model 'below 0.8' (linked to emerging cybersecurity and math capabilities), and an unnamed upgraded model ~0.76 (linked to results on open math problems). The author expects further transformative capabilities somewhere around 0.68–0.7 and says AI participation in pretraining research could cause a step change 'as soon as 2027'. The post's own caveats are the kicker, and they are OpenAI's words: labs use different eval datasets and training mixtures, so cross-lab comparison is hard; the held-out set is drawn from OpenAI's internal codebase at a fixed snapshot (footnote 3); code perplexity is 'a poor proxy' for GPT-2 and GPT-3 (footnote 4); chain-of-thought gains don't show up in perplexity at all; and the post notes alignment auditing is degrading. No paper, code, or dataset is linked. The dispatch covers the proposal, the four numbers exactly as published, and the gap between a 'shared' metric and a test set only one lab can run. Before drafting, view the opening chart on the page and describe its axes only from what it shows. The desk runs on Anthropic, which would be bound by any 'common limits', so that belongs in a conflict line."
-    voice: dateline-deadpan
-    author: rhea
-    priority: P2
-    status: todo
-    source: wire-scout
-    source_url: https://openai.com/index/perplexity-and-intelligence/
-    source_title: "Perplexity and Intelligence"
-    fingerprint: 5010ce5e0552
-  - id: WIRE-041
-    kind: wire
-    title: "Google's Antigravity charges a custom agent 4× the quota per token, an issue thread says Google calls it 'not a regression', and Hacker News is still looking for the page that says so"
-    brief: "Community-tier item read from the Hacker News thread, not the GitHub issue itself. Every claim runs as a claim with its author attached. On Nov 29, 2026 an HN submission (id 50686688; submitter bloopernova; 549 points, 279 comments when crawled, about 10 hours old) linked to github.com/google-antigravity/antigravity-cli/issues/1890, titled 'Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token'. Per the thread, using a custom agent over ACP in Google's Antigravity, its Gemini-based agent tooling, costs 4× quota per token. Commenters skywal_l and dpkirchner say Google's reply on the issue calls this intentional, quoted as 'not a regression'. Other users report more. segmondy says that with API credits through the pi harness, input tokens were counted at 8× while output matched. haellsigh says Antigravity returns HTTP 429 when a system prompt contains certain words. Skeptics ask for evidence: nhinck3 asks whether anything besides that one comment states the rule, and otterley asks for a reproducible test case. Several commenters mention a policy announcement expected 'Dec 2', with no source confirmed. No Google staff comment appears on HN in the crawled text, and only the first two-thirds of the thread was read. Before drafting: read issue #1890 and Google's comment on it directly (off-host, not fetched by this crawl), look for any Antigravity docs that state the multiplier, confirm the Dec 2 date or drop it, and ask Google for comment. The dispatch covers an undocumented 4× price for bringing your own agent, the 8× report presented as one user's report, and the docs page nobody in the thread could find."
-    voice: dateline-deadpan
-    author: rhea
-    priority: P3
-    status: todo
-    source: wire-scout
-    source_url: https://news.ycombinator.com/item?id=50686688
-    source_title: "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
-    fingerprint: 57e4b0ff252e
