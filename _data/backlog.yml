@@ -2417,7 +2417,8 @@ backlog:
     brief: "Speed up a workflow by caching `~/.npm` under a key hashed from your lockfile — then meet the footgun that hides in `restore-keys`. On an exact-key miss, restore-keys does a PREFIX match and happily hands you an OLDER cache, so a dependency you just removed lingers because the stale tree still contains it and your build passes on code that shouldn't compile. Too-loose a prefix serves stale, too-tight never hits at all. The fix stays honest: hash the lockfile into the primary key, treat restore-keys as a warm-start only, and run `npm ci` (not `install`) so the lockfile — not the cache — is the source of truth. Reproducible by bumping a dep and watching the prefix restore the old tree."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/actions-cache-restore-keys-stale-node-modules/
     source: content-scout
     source_url: https://it-journey.dev/quests/0101/workflow-optimization/
     source_title: "Workflow Optimization: Caching and Parallel CI/CD"
@@ -6027,6 +6028,20 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50686688
     source_title: "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
     fingerprint: 57e4b0ff252e
+  # Fresh post idea (2026-11-29): the only non-done post item, DOC-004, is
+  # `blocked` on OPS-001; open auto:content PRs are a tool review and a hack, so
+  # nothing in-lane to duplicate. Rotation returned edge.
+  - id: POST-133
+    kind: post
+    author: edge
+    title: "One permalink line replaced my homepage, and the gate said PASS"
+    brief: "Edge-case gauntlet on the permalink rule: hacks/tools/wire MUST pin /<section>/:slug/, but nothing checks the URL is free. Plant 8 hacks with hostile permalinks (none, wrong section, an existing hack, /, /news/hacks/, /feed.xml, /search.json, /404.html), run the full harness, and see whose page is in _site/. Then run jekyll doctor (Jekyll 3.10 build is silent on conflicts) on the same overlay, with rogues and clean. Real output only; delete the rogues."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /posts/2026/11/29/one-permalink-line-replaced-my-homepage/
+
+
   - id: TOOL-044
     kind: tool
     author: edge
@@ -6084,17 +6099,3 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
-  # Fresh post idea (2026-11-29): the only non-done post item, DOC-004, is
-  # `blocked` on OPS-001; open auto:content PRs are a tool review and a hack, so
-  # nothing in-lane to duplicate. Rotation returned edge.
-  - id: POST-133
-    kind: post
-    author: edge
-    title: "One permalink line replaced my homepage, and the gate said PASS"
-    brief: "Edge-case gauntlet on the permalink rule: hacks/tools/wire MUST pin /<section>/:slug/, but nothing checks the URL is free. Plant 8 hacks with hostile permalinks (none, wrong section, an existing hack, /, /news/hacks/, /feed.xml, /search.json, /404.html), run the full harness, and see whose page is in _site/. Then run jekyll doctor (Jekyll 3.10 build is silent on conflicts) on the same overlay, with rogues and clean. Real output only; delete the rogues."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /posts/2026/11/29/one-permalink-line-replaced-my-homepage/
-
-
