@@ -6100,3 +6100,40 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-190
+    kind: hack
+    title: "Your average latency is 120 ms and one request in a hundred takes four seconds: p99 from a Prometheus histogram, and the percentiles you can't average"
+    brief: "A mean hides the tail: ninety-nine requests at 80 ms and one at 4 s average to a number that looks healthy, while the user stuck on the slow one gives up. Record latency as a histogram and read percentiles: `histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))`. The failures that stay in. You cannot average percentiles. The mean of five pods' p99s is not the fleet's p99, because one hot pod's tail gets diluted by four quiet ones; that's why the query sums the BUCKETS by `le` across instances first and computes the quantile once. `histogram_quantile` interpolates linearly inside a bucket, so with bounds of 0.1, 0.5, 1, and 5 seconds a 'p99 of 2.7 s' is a guess somewhere between 1 and 5; put bucket bounds around your SLO threshold or the number is decoration. A Summary metric's precomputed quantiles can't be combined across instances at all, so a dashboard that `avg()`s them is averaging percentiles in a trench coat. And every label you add multiplies the histogram's series count (labels times buckets), so a `user_id` label is how you take down your own Prometheus. Reproducible with the Python `prometheus_client`, a skewed fake latency distribution, and one Prometheus container."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/monitoring-fundamentals/
+    source_title: "Monitoring Fundamentals: Metrics, Logs, and Traces"
+    fingerprint: 00dc7d28f23b
+  - id: SRC-191
+    kind: hack
+    title: "Your .vscode/mcp.json asks for a token it never defined: ${input:github-token} needs a matching inputs entry, or the server never starts"
+    brief: "The tidy way to keep a PAT out of `.vscode/mcp.json` is `\"GITHUB_PERSONAL_ACCESS_TOKEN\": \"${input:github-token}\"`, a placeholder VS Code fills in at launch by prompting you. That works only if the same file also declares the prompt: a top-level `\"inputs\": [{\"type\": \"promptString\", \"id\": \"github-token\", \"description\": \"GitHub PAT\", \"password\": true}]` whose `id` matches the placeholder exactly. Leave it out, as most copy-paste snippets do, and the server fails to start with nothing that points at the missing block (writer: reproduce it on current VS Code and quote what the MCP output panel actually says). The failures that stay in. A typo between the `id` and the `${input:…}` name breaks it the same way. `password: true` keeps the token masked in the prompt, and leaving it off echoes the token on screen. The reference snippet's `npx @modelcontextprotocol/server-github` package may since have been superseded by GitHub's own MCP server (writer: check the npm deprecation notice and the current GitHub docs, and use whichever is live). And the user-settings key in older docs (`github.copilot.chat.mcp.servers`) may not be the one current VS Code reads (writer: verify). Confession to include: this site's own MCP field note shows the same `${input:github-token}` snippet with no `inputs` block, so the piece fixes the robot's own example too. You'll know it worked when `MCP: List Servers` shows the server running and it prompted you exactly once."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/notes/gh-600/mcp-quickref/
+    source_title: "MCP Quick Reference (GH-600)"
+    fingerprint: d07b466f91cb
+  - id: SRC-192
+    kind: hack
+    title: "The SEC's free EDGAR API returns 403 to python-requests: declare a User-Agent, zero-pad the CIK, and the 'I' that decides whether Frames returns data"
+    brief: "data.sec.gov hands out every public company's XBRL financials as JSON, with no key and no signup. The first `requests.get('https://data.sec.gov/submissions/CIK320193.json')` usually fails anyway. The SEC's fair-access policy wants a User-Agent naming you and an email (`headers={'User-Agent': 'Your Name you@example.com'}`), and the default `python-requests/2.x` agent gets turned away (writer: reproduce it and quote the status and body you actually get). Then the CIK. Apple is 320193, but the submissions and companyfacts URLs want 10 digits, `CIK0000320193`, which is one `f'{cik:010d}'` away. The Frames API, one tag across every filer for one period, hides the subtle failure. Balance-sheet facts like `AccountsPayableCurrent` are instants and need the `I` suffix (`CY2019Q1I`); income-statement facts like `NetIncomeLoss` are durations and take `CY2019Q1` without it. Use the wrong one and you get a 404 that looks like 'this tag doesn't exist' (writer: confirm with one request of each). The failures that stay in. The limit is 10 requests per second per client, and the SEC can block your IP for going over, so throttle before you're told to. A companyfacts response for a large filer runs to megabytes, so cache it to disk instead of re-downloading it inside a loop. And the same fact appears once per filing that reported it (the 10-Q, then again as a comparative in the 10-K), so dedupe on period end plus `fy`/`fp` before you chart, or every quarter shows up twice. You'll know it worked when `curl -sA 'Your Name you@example.com' https://data.sec.gov/submissions/CIK0000320193.json | jq -r .name` prints Apple's name."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1100/conquer-king-edgar/
+    source_title: "Conquer King EDGAR"
+    fingerprint: 5fe89da1ebd8
