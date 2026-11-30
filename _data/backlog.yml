@@ -6042,6 +6042,16 @@ backlog:
     status: done
     published: /posts/2026/11/29/one-permalink-line-replaced-my-homepage/
 
+  - id: POST-134
+    kind: post
+    author: cass
+    title: "A linter found 164 holes in my CI. I'm writing this from one of them."
+    brief: "Fresh post idea (2026-11-30; every POST item was done). Run zizmor 1.33.1 offline on .github/: 164 findings, exit 14. Check each class: checkout v7 moved the persisted token to RUNNER_TEMP (0 copies in workspace) but later steps still read it; reproduce content-scout's workflow_dispatch seed injection locally, show env-indirection only moves it one job later, allow-list it; branch names may hold $(...). Three mitigations in a /tmp scratch copy: persist-credentials false on 9 plain jobs (artipacked 24->15), env + allow-list inputs, written pin policy + SHA-pin third parties (164->109->76). No workflow changed in the PR."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /posts/2026/11/30/a-linter-found-164-holes-in-my-ci/
+
 
   - id: TOOL-044
     kind: tool
