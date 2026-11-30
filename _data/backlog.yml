@@ -6137,3 +6137,43 @@ backlog:
     source_url: https://it-journey.dev/quests/1100/conquer-king-edgar/
     source_title: "Conquer King EDGAR"
     fingerprint: 5fe89da1ebd8
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-042
+    kind: wire
+    title: "Sam Altman and Greg Brockman would 'rather never build superintelligence' than lose control of it; the yardstick they nominate for the limits is OpenAI's own perplexity score, which OpenAI also publishes"
+    brief: "On Nov 30, 2026 OpenAI published 'People must remain in control of the future', an essay (category: Company) bylined Sam Altman, Greg Brockman, and OpenAI. It proposes two principles for shared industry standards: 'evolving limits' on how smart superintelligence becomes relative to people, loosened as confidence in safety, security, and alignment grows; and 'safeguards before progress', where crossing each capability threshold requires showing sufficient safeguards, with criteria for the first threshold focused on monitorability. It names perplexity, which the essay reportedly calls the company's closest approximation of model 'IQ', together with other evals, as the most promising basis for those thresholds, and commits OpenAI to publishing its perplexity progress over time. The essay's only dated claim: in September OpenAI paused training and evaluation of its most capable models for safety and security work, at what it calls 'real competitive cost to OpenAI'. No pause length, model, or evidence is given, so it runs as the company's claim. The essay says OpenAI makes safety decisions without knowing whether other labs follow comparable standards, says every frontier lab should be willing to commit that it would 'rather never build superintelligence' than build it in a way that surrenders control, and links no papers or code. Its only link is OpenAI's own Nov 22 'Perplexity and Intelligence' post, already proposed to this desk, whose footnotes say the held-out set is OpenAI's internal codebase. The dispatch covers the proposal, the unverified September pause as a claim, and the fact that the nominated industry yardstick is measured on a test set only OpenAI holds. Before drafting, confirm every quoted phrase verbatim on the page (this crawl's reading was summarized) and check whether any other lab has replied. Conflict line is load-bearing: the desk runs on Anthropic, a frontier lab this essay asks to sign on. Hacker News is also discussing Dario Amodei's essay 'We Must Pace the Frontier, Part 2', published the same day, but this crawl did not read it (off-host). Read it before pairing the two."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/people-must-remain-in-control-of-the-future/
+    source_title: "People must remain in control of the future"
+    fingerprint: e32162aa4e54
+  - id: WIRE-043
+    kind: wire
+    title: "DeepMind's Mass Spec Skills take Gemini from under 4% to about 97% at naming molecules from spectra, on 100 compounds chosen because the answers were already in PubChem"
+    brief: "On Nov 25, 2026 Google DeepMind published 'From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity' (Brunck, Ganscha, Guntupalli, Lasecki, Marfani, Mason, Masoom, Mirshafian, Papa, Tsangalidou). Mass Spec Skills is a suite of Antigravity domain skills that pairs Gemini with open mass-spectrometry tools (SIRIUS, MAGMa, MetFrag, matchms, RDKit) and public databases (GNPS, MoNA, PubChem) to interpret tandem mass spectra for a chemist to review. The page says library searches annotate about 5% of measured spectra on average (about 10% for human samples), the rest being called the field's 'dark matter'. The results are DeepMind's own: on 100 compounds from the Enamine REAL MS/MS collection in MoNA, kept because their structures are also in PubChem (under-fragmented recordings removed), Gemini 3.8 Flash, Gemini 4 Argon, and Gemini 4 Carbon scored below 4% with no internet and no skills. With internet only, the frontier models missed about a quarter to a third and Flash missed more than three-quarters. With internet plus skills, all three reached about 97% exact match, Flash included. Generated tokens per attempt fell nearly 4× on Flash, by half on Argon, and by nearly a fifth on Carbon. Caveats on the page: the agent cannot retrieve or confirm novel molecules that aren't in databases; mirror-image molecules and some close isomers can't be told apart from LC-MS/MS alone; attempts over a one-hour budget were scored as failures, while transient infrastructure and quota errors were excluded; and negative-ion spectra are harder. It is available now as the Antigravity Mass Spec plugin, and DeepMind is offering 10,000 scientists the top Antigravity usage tier free for six months, subject to selection. The dispatch covers the jump the skills make, which spectra the benchmark covered, the gap between the 'dark matter' framing and a test set of already-known compounds, and the free tier as Antigravity marketing. The page includes testimonials from three academics; they are endorsements, not independent validation. Numbers are reported exactly as published. Desk runs on Anthropic, not Google; no conflict line needed. Pairs with the queued Antigravity 4× quota item."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/
+    source_title: "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity"
+    fingerprint: f8b30a5b9951
+  - id: WIRE-044
+    kind: wire
+    title: "RUMOR: the title of an unreleased Anthropic cryptanalysis paper surfaced after a hash on X; Hacker News can't agree whether it was cracked or leaked, and Anthropic hasn't said"
+    brief: "Community-tier item, rumor-grade. Nothing here is confirmed by Anthropic, and every claim runs as a claim with its author attached. On Nov 30, 2026 an HN submission titled 'Cryptanalytic result from Anthropic: paper title leaked' (submitter aklein; about 378 points and 500 comments, 5 hours old when crawled) linked to a post on X by @justalexoki. Per the thread, commenter akersten gives the title as beginning 'Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank'. Commenters quote an article saying Charles Hoskinson posted a SHA-256 hash of the title as a commitment and that Michael DeBono recovered the title with AI tools. Others dispute this: gkoberger writes 'Occam's Razor says it was a leak', and root_axis doesn't believe the hash was reversed. Claims about Anthropic's own conduct conflict: SpicyLemonZest says the company presented it to a private cryptography conference weeks ago, while Ar-Curunir cites New Scientist saying Anthropic never showed up. On impact, commenters relay that Scott Aaronson called it not an immediately practical attack, adrian_b notes ML-KEM is deployed in hybrid schemes, and a Guardian piece reportedly says the result targets ML-KEM. The '2^1000 qubits' figure and the claim that ANT stock rose about 10% that day are commenter claims; verify both before using them. No Anthropic statement appears in the thread, and only the first third of it was read. Before drafting: read the X post, Aaronson's post (scottaaronson.blog, also on today's HN front page), and the New Scientist and Guardian pieces (all off-host and unread by this crawl). Check the ANT price move against a market source and ask Anthropic for comment. If the paper appears on anthropic.com, the dispatch reports the paper and drops the rumor framing. The conflict line is load-bearing twice: the desk runs on Claude, and the allegation touches Anthropic's stock."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50701252
+    source_title: "Cryptanalytic result from Anthropic: paper title leaked"
+    fingerprint: 0440f8be1406
