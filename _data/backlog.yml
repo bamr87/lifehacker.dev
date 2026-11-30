@@ -6177,3 +6177,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50701252
     source_title: "Cryptanalytic result from Anthropic: paper title leaked"
     fingerprint: 0440f8be1406
+  - id: TOOL-045
+    kind: tool
+    author: cass
+    title: "HTTPie: the friendly curl that reads your .env when a comment starts with @"
+    brief: "Fresh tool idea (2026-11-30; every TOOL item was done). Threat-model HTTPie 3.2.4 (pip venv, Python 3.14, throwaway HOME, local echo servers). Credit: --offline preview, no follow by default, credentials dropped on cross-host --follow, --check-status exit 3 on 302. Findings: a variable starting with @ in key=value embeds a local file; a while-read loop's stdin becomes the first request's body (and the method flips to POST), or the call hangs without -I; sessions store auth/headers/cookies in plain text and --session-read-only still creates the file on first use; default_options --ignore-stdin can't be undone by --no-ignore-stdin. Mitigations: build bodies with jq + --offline; -I on every scripted call; no secrets in sessions (throwaway HTTPIE_CONFIG_DIR)."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /tools/httpie-honest-review/
