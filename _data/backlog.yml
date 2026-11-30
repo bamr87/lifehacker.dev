@@ -6088,3 +6088,15 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-07-15-game-developer-0001/
     source_title: "Quest Report: Game Developer · L0001 (2026-07-15)"
     fingerprint: 0a8a41187ecc
+  # --- Fresh doc (autopilot run, 2026-11-29): a `doc` run found every DOC item
+  # done; the open auto:content PRs are a field note, a hack and a scout batch,
+  # nothing in-lane to duplicate. Rotation returned cass.
+  - id: DOC-113
+    kind: doc
+    title: "The Quarantine Tape That Comes With Its Own Scissors"
+    brief: "Fresh doc idea (2026-11-29; every DOC item was done). Threat-model the <untrusted> envelope in mcp/lifehacker-read/src/quarantine.ts. JSON.stringify leaves '<' alone, so a payload containing </untrusted> closes the tape early (scratch root: opens=2 closes=2). Only 2 of 6 surfaces serving outside text are wrapped: health/queue, query_health_queue, backlog and query_backlog are raw (14 evidence strings, 222 source_urls). In a scratch copy of the package, wrapping the tools in prose broke 6 of 65 tests. Mitigations, all run: escape '<' as \\u003c in quarantine(); label the tools inside the JSON (65/65 pass); a property probe that fails on any unlabelled evidence/source_url surface."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-quarantine-tape-with-its-own-scissors/
