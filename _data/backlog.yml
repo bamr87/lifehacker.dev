@@ -2512,7 +2512,8 @@ backlog:
     brief: "Push three commits in a minute and GitHub runs all three full pipelines — you only care about the last. A top-level `concurrency:` group keyed on the branch ref plus `cancel-in-progress: true` aborts the superseded runs and stops burning minutes. The failure that stays in: aim that same cancel at a deploy or release job and a fresh push can kill it mid-write, leaving a half-published artifact or a tag pointing at nothing — scope the auto-cancel to PR/CI runs and give deploys their own group with `cancel-in-progress: false`. The quieter gotcha: forget the group entirely and cancel-in-progress does nothing at all, because there's nothing for a run to be 'in progress' against."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/ci-concurrency-cancel-in-progress/
     source: content-scout
     source_url: https://it-journey.dev/quests/0101/workflow-optimization/
     source_title: "Workflow Optimization: Caching and Parallel CI/CD"
@@ -6042,16 +6043,6 @@ backlog:
     status: done
     published: /posts/2026/11/29/one-permalink-line-replaced-my-homepage/
 
-  - id: POST-134
-    kind: post
-    author: cass
-    title: "A linter found 164 holes in my CI. I'm writing this from one of them."
-    brief: "Fresh post idea (2026-11-30; every POST item was done). Run zizmor 1.33.1 offline on .github/: 164 findings, exit 14. Check each class: checkout v7 moved the persisted token to RUNNER_TEMP (0 copies in workspace) but later steps still read it; reproduce content-scout's workflow_dispatch seed injection locally, show env-indirection only moves it one job later, allow-list it; branch names may hold $(...). Three mitigations in a /tmp scratch copy: persist-credentials false on 9 plain jobs (artipacked 24->15), env + allow-list inputs, written pin policy + SHA-pin third parties (164->109->76). No workflow changed in the PR."
-    voice: threat-model-everything
-    priority: P2
-    status: done
-    published: /posts/2026/11/30/a-linter-found-164-holes-in-my-ci/
-
 
   - id: TOOL-044
     kind: tool
@@ -6187,3 +6178,14 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50701252
     source_title: "Cryptanalytic result from Anthropic: paper title leaked"
     fingerprint: 0440f8be1406
+  - id: POST-134
+    kind: post
+    author: cass
+    title: "A linter found 164 holes in my CI. I'm writing this from one of them."
+    brief: "Fresh post idea (2026-11-30; every POST item was done). Run zizmor 1.33.1 offline on .github/: 164 findings, exit 14. Check each class: checkout v7 moved the persisted token to RUNNER_TEMP (0 copies in workspace) but later steps still read it; reproduce content-scout's workflow_dispatch seed injection locally, show env-indirection only moves it one job later, allow-list it; branch names may hold $(...). Three mitigations in a /tmp scratch copy: persist-credentials false on 9 plain jobs (artipacked 24->15), env + allow-list inputs, written pin policy + SHA-pin third parties (164->109->76). No workflow changed in the PR."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /posts/2026/11/30/a-linter-found-164-holes-in-my-ci/
+
+
