@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T21:41:01Z",
-  "date": "2026-11-26",
-  "weekday": "thu",
+  "generated_at": "2026-11-29T21:41:39Z",
+  "date": "2026-11-29",
+  "weekday": "sun",
   "recency_days": 14,
   "max_proposals_per_run": 3,
   "wander_slots": 1,
@@ -60,47 +60,6 @@
       ],
       "exclude": [
 
-      ],
-      "max_items": 2
-    },
-    {
-      "id": "deepmind-blog",
-      "name": "Google DeepMind blog",
-      "url": "https://deepmind.google/discover/blog/",
-      "type": "html",
-      "trust": "primary",
-      "frequency": "weekdays",
-      "topics": [
-        "gemini",
-        "model releases",
-        "research"
-      ],
-      "include": [
-
-      ],
-      "exclude": [
-
-      ],
-      "max_items": 2
-    },
-    {
-      "id": "hf-blog",
-      "name": "Hugging Face blog",
-      "url": "https://huggingface.co/blog",
-      "type": "html",
-      "trust": "community",
-      "frequency": "weekly",
-      "weekday": "thu",
-      "topics": [
-        "open models",
-        "benchmarks",
-        "tooling"
-      ],
-      "include": [
-
-      ],
-      "exclude": [
-        "course"
       ],
       "max_items": 2
     },
