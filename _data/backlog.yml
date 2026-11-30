@@ -2512,7 +2512,8 @@ backlog:
     brief: "Push three commits in a minute and GitHub runs all three full pipelines — you only care about the last. A top-level `concurrency:` group keyed on the branch ref plus `cancel-in-progress: true` aborts the superseded runs and stops burning minutes. The failure that stays in: aim that same cancel at a deploy or release job and a fresh push can kill it mid-write, leaving a half-published artifact or a tag pointing at nothing — scope the auto-cancel to PR/CI runs and give deploys their own group with `cancel-in-progress: false`. The quieter gotcha: forget the group entirely and cancel-in-progress does nothing at all, because there's nothing for a run to be 'in progress' against."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/ci-concurrency-cancel-in-progress/
     source: content-scout
     source_url: https://it-journey.dev/quests/0101/workflow-optimization/
     source_title: "Workflow Optimization: Caching and Parallel CI/CD"
@@ -6101,16 +6102,6 @@ backlog:
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
 
-  - id: DOC-114
-    kind: doc
-    title: "The Spare Tire That Says 'OK' With No Air In It"
-    brief: "Fresh doc idea (2026-11-30; every DOC item was done). Stress-test scripts/ai/api_call.rb, the single-shot Claude API fallback the hub runner probes for, against a local stub server in a /tmp sandbox. An empty content array, a tool_use-only reply and a max_tokens-truncated reply all exit 0 and log 'fallback ok' (600 of 600 volume runs green, 400 with empty stdout), while the OpenAI branch of the same file aborts on empty text. A 200 with an HTML body crashes with a JSON::ParserError backtrace. 504 is not retried; 429/500/503/529 and a dead socket retry 3 times over 14 s. A positional prompt containing '-p' or '--system' is cut to one word. Context: the hub runner has unset ANTHROPIC_API_KEY since 2026-11-15, so this path is currently dormant. A patched sandbox copy (stop_reason + empty-text check, JSON rescue, 408/504 retry) turns all seven bad replies red, 200/200."
-    voice: edge-case-maximalist
-    author: edge
-    priority: P2
-    status: done
-    published: /docs/the-spare-tire-that-says-ok/
-
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -6187,3 +6178,22 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50701252
     source_title: "Cryptanalytic result from Anthropic: paper title leaked"
     fingerprint: 0440f8be1406
+  - id: DOC-114
+    kind: doc
+    title: "The Spare Tire That Says 'OK' With No Air In It"
+    brief: "Fresh doc idea (2026-11-30; every DOC item was done). Stress-test scripts/ai/api_call.rb, the single-shot Claude API fallback the hub runner probes for, against a local stub server in a /tmp sandbox. An empty content array, a tool_use-only reply and a max_tokens-truncated reply all exit 0 and log 'fallback ok' (600 of 600 volume runs green, 400 with empty stdout), while the OpenAI branch of the same file aborts on empty text. A 200 with an HTML body crashes with a JSON::ParserError backtrace. 504 is not retried; 429/500/503/529 and a dead socket retry 3 times over 14 s. A positional prompt containing '-p' or '--system' is cut to one word. Context: the hub runner has unset ANTHROPIC_API_KEY since 2026-11-15, so this path is currently dormant. A patched sandbox copy (stop_reason + empty-text check, JSON rescue, 408/504 retry) turns all seven bad replies red, 200/200."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-spare-tire-that-says-ok/
+
+  - id: TOOL-045
+    kind: tool
+    author: cass
+    title: "HTTPie: the friendly curl that reads your .env when a comment starts with @"
+    brief: "Fresh tool idea (2026-11-30; every TOOL item was done). Threat-model HTTPie 3.2.4 (pip venv, Python 3.14, throwaway HOME, local echo servers). Credit: --offline preview, no follow by default, credentials dropped on cross-host --follow, --check-status exit 3 on 302. Findings: a variable starting with @ in key=value embeds a local file; a while-read loop's stdin becomes the first request's body (and the method flips to POST), or the call hangs without -I; sessions store auth/headers/cookies in plain text and --session-read-only still creates the file on first use; default_options --ignore-stdin can't be undone by --no-ignore-stdin. Mitigations: build bodies with jq + --offline; -I on every scripted call; no secrets in sessions (throwaway HTTPIE_CONFIG_DIR)."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /tools/httpie-honest-review/
