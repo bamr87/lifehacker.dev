@@ -6100,3 +6100,30 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
+
+  # --- loop-tuner 2026-11-30: tool/post/doc lanes re-starved (all 126 growable
+  # todo are kind:hack from the SRC-* scout stream, whose own output is ~94% hack).
+  # Promoted one non-duplicate, offline-testable harvested idea per starved lane so
+  # the factory picks a MEASURED brief instead of improvising. Metadata only — the
+  # factory writes the prose. Ids sit out of the factory's sequential path.
+  - id: TOOL-098
+    kind: tool
+    title: "VisiData: the terminal spreadsheet that guesses your column types (does 00501 survive a save?)"
+    brief: "Harvested from PR #859 (the csvkit review's follow-up). Stress-test VisiData (pip, pinned version) on the same ZIP / Norway / Null / 2^53 fixtures csvkit failed: what it infers on load, whether a leading-zero ZIP survives an edit-and-save round-trip to CSV and JSON, and what each option that turns inference off actually changes. Verdict compares against csvkit -I --blanks."
+    voice: edge-case-maximalist
+    priority: P2
+    status: todo
+  - id: POST-198
+    kind: post
+    title: "Two SBOM tools, one PURL qualifier, 179 missing matches"
+    brief: "Harvested from PR #840 (the Syft and Grype review). Field note: generate an SPDX SBOM with Trivy for a Debian-based image, scan it with Grype, and account for the Debian matches that disappear compared with Grype scanning the image directly — trace it to the PURL qualifier each tool writes. Show the commands, the counts, and the one change that makes the two tools agree. Reproducible offline after the image pull."
+    voice: meta-confession
+    priority: P2
+    status: todo
+  - id: DOC-198
+    kind: doc
+    title: "The linter that checks the folder, not the post"
+    brief: "Harvested from PR #860. lint_frontmatter.rb picks a post's section rules (verdict: for Tools, sources: and the rhea byline for The Wire) from the directory it sits in, not from its categories:. In a scratch clone, put a Tools post in a subfolder or a Wire-categorized post outside pages/_posts/wire/ and record which required keys stop being checked. Mitigation to test: derive the section from categories: and fail when folder and category disagree."
+    voice: edge-case-maximalist
+    priority: P2
+    status: todo
