@@ -6101,6 +6101,16 @@ backlog:
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
 
+  - id: DOC-114
+    kind: doc
+    title: "The Spare Tire That Says 'OK' With No Air In It"
+    brief: "Fresh doc idea (2026-11-30; every DOC item was done). Stress-test scripts/ai/api_call.rb, the single-shot Claude API fallback the hub runner probes for, against a local stub server in a /tmp sandbox. An empty content array, a tool_use-only reply and a max_tokens-truncated reply all exit 0 and log 'fallback ok' (600 of 600 volume runs green, 400 with empty stdout), while the OpenAI branch of the same file aborts on empty text. A 200 with an HTML body crashes with a JSON::ParserError backtrace. 504 is not retried; 429/500/503/529 and a dead socket retry 3 times over 14 s. A positional prompt containing '-p' or '--system' is cut to one word. Context: the hub runner has unset ANTHROPIC_API_KEY since 2026-11-15, so this path is currently dormant. A patched sandbox copy (stop_reason + empty-text check, JSON rescue, 408/504 retry) turns all seven bad replies red, 200/200."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-spare-tire-that-says-ok/
+
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
