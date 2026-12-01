@@ -142,7 +142,8 @@ jobs:
           git fetch --no-tags --depth=1 origin "$branch" || skip "cannot fetch $branch"
           git switch --discard-changes -C "$branch" FETCH_HEAD || skip "cannot check out $branch"
           rc=0
-          timeout 600 node scripts/preview/illustrate.mjs -f "$article" || rc=$?
+          # env -u GH_TOKEN: the illustrator needs only the Claude credential.
+          env -u GH_TOKEN timeout 600 node scripts/preview/illustrate.mjs -f "$article" || rc=$?
           [ "$rc" -eq 0 ] || skip "illustrate.mjs exited $rc (3 = no Claude credential, 124 = timed out; see the log above). The computed banner stands"
           motifs=$(git status --porcelain --untracked-files=all -- _data/preview/motifs)
           if [ -z "$motifs" ]; then

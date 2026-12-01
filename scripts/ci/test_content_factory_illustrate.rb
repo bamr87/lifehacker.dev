@@ -67,6 +67,15 @@ check(failures, 'no job-level GH_TOKEN (the `secrets.X || github.token` trap)',
       !(job['env'] || {}).key?('GH_TOKEN'))
 check(failures, 'GH_TOKEN comes from ./.github/actions/resolve-gh-token, before the agent',
       token_i && agent_i && token_i < agent_i)
+check(failures, 'the illustrator runs without GH_TOKEN (it needs only the Claude credential)',
+      steps[illus_i || 0].to_s.include?('env -u GH_TOKEN timeout'))
+motif = File.join('_data', 'preview', 'motifs', 'test-hack.svg')
+kinds = IO.popen(['ruby', File.join(LH::ROOT, 'scripts', 'ci', 'classify_changes.rb'), motif, ARTICLE], &:read).split
+check(failures, 'auto-merge guard: a motif SVG classifies as content, not pipeline', kinds == ['content'], kinds.inspect)
+check(failures, 'auto-merge guard: a motif alone classifies as content',
+      IO.popen(['ruby', File.join(LH::ROOT, 'scripts', 'ci', 'classify_changes.rb'), motif], &:read).split == ['content'])
+check(failures, 'auto-merge guard: a nested path under motifs/ is not content',
+      IO.popen(['ruby', File.join(LH::ROOT, 'scripts', 'ci', 'classify_changes.rb'), '_data/preview/motifs/x/y.svg'], &:read).split == ['pipeline'])
 check(failures, 'the step is not continue-on-error (failures are warnings, not hidden)',
       illus_i && !steps[illus_i].key?('continue-on-error'))
 
