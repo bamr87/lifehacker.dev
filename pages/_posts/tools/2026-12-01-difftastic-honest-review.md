@@ -88,7 +88,7 @@ Then I threw everything else I could think of at it. All of these passed, and I'
 | YAML key dedented from `prod:` to top level | shown as a change | ✅ |
 | YAML `if: false` moved out of a GitHub Actions job | shown as a change | ✅ |
 
-Two of those deserve credit by name. **The parse-error fallback names the failure it prevents:** when a file doesn't parse, difftastic doesn't make up a tree. It says so in the header and falls back to a line diff, so you never get a confident structural answer about code it couldn't read. **The YAML results** matter because indentation changes meaning in YAML just as it does in Python, and difftastic got both YAML cases right. Keep that in mind for the next section.
+Two of those deserve credit by name. **The parse-error fallback is honest:** when a file doesn't parse, difftastic doesn't make up a tree. It says so in the header and falls back to a line diff, so you never get a confident structural answer about code it couldn't read. **The YAML results** matter because indentation changes meaning in YAML just as it does in Python, and difftastic got both YAML cases right. Keep that in mind for the next section.
 
 ## Surprise one: a Python line changes blocks and it says nothing
 
