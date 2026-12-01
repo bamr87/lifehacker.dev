@@ -6210,3 +6210,39 @@ backlog:
     status: done
     published: /docs/the-spare-tire-that-says-ok/
 
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-193
+    kind: hack
+    title: "set -o noclobber: stop > from overwriting the file you meant to append to (and the >| that walks right past it)"
+    brief: "One missing `>` is the difference between appending to your notes and replacing them: `echo 'new rule' > copilot-instructions.md` wipes every line you wrote before it, with no prompt, no backup, and exit status 0. Put `set -o noclobber` (or `set -C`) in your `~/.bashrc` or `~/.zshrc`, and `>` refuses to overwrite a file that already exists: bash prints `cannot overwrite existing file`, and the command fails. `>>` still appends, and `>|` is the explicit 'yes, I mean it' override. The PowerShell equivalent is `Out-File -NoClobber`, and the `-Force` in a setup script is the flag that deliberately turns the protection off. The failures that stay in. noclobber guards the shell's redirection operator and nothing else: `cp`, `mv`, `tee`, `sed -i`, and `curl -o` still overwrite without asking, so it saves you from your own typo and not from the next tool. (`cp -n` and `mv -i` are the per-command guards. Writer: check how `cp -n` reports a skipped file on current GNU coreutils before quoting its exit code.) It's an interactive-shell habit, so scripts don't inherit it from your rc file, and a script that relies on truncating with `>` will start failing if you turn it on inside the script. And `>|` gets into muscle memory quickly, at which point you're back where you started. You'll know it worked when `echo hi > existing.txt` fails and `cat existing.txt` still shows the old contents."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-17-data-scientist-0011/
+    source_title: "Quest Report: Data Scientist Level 0011 (2026-07-17)"
+    fingerprint: 7e8f49f884aa
+  - id: SRC-194
+    kind: hack
+    title: "nginx won't start in docker compose: 'host not found in upstream' means it resolved your service names at boot, and the resolver line that waits"
+    brief: "You put an nginx gateway in front of two stub services, run `docker compose up`, and the gateway exits at once with `[emerg] host not found in upstream \"users:8000\"`. When `proxy_pass` or an `upstream {}` block names a host directly, nginx resolves it once, at startup. If that container isn't up yet, or isn't on the same network, nginx refuses to start at all. `depends_on` doesn't fix this on its own: it orders container start, not readiness, unless you add `condition: service_healthy` and a real healthcheck. The fix that survives restarts is to resolve per request. Add `resolver 127.0.0.11 valid=10s;` (Docker's embedded DNS on user-defined networks), then `set $users http://users:8000;` and `proxy_pass $users;`. A missing upstream now returns a 502 for that route instead of taking down the whole gateway. The failures that stay in. The static form also caches the IP forever, so when compose recreates `users` with a new address, nginx keeps sending traffic to the old one until you reload it, and the result looks like a random outage. With a variable in `proxy_pass`, nginx stops rewriting the URI the way it did before: a `location /api/` that used to strip `/api` now forwards the path unchanged unless you add a `rewrite` (writer: reproduce both forms and show the access-log lines). And `127.0.0.11` exists only on user-defined Docker networks, which compose creates for you; it isn't there on the default bridge or in Kubernetes. You'll know it worked when `docker compose up gateway` starts with the upstreams stopped and `curl` returns 502, not a dead container."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-20-security-specialist-1110/
+    source_title: "Quest Report: Security Specialist Level 1110 (2026-07-20)"
+    fingerprint: eff2e03bded7
+  - id: SRC-195
+    kind: hack
+    title: "model.eval() is not torch.no_grad(): one changes what dropout and batch norm do, the other stops gradient tracking, and evaluation needs both"
+    brief: "Your validation accuracy changes every time you run it on the same images, or the eval loop runs out of GPU memory partway through, and the cause is the same mix-up. `model.eval()` switches layers like `Dropout` and `BatchNorm` to inference behavior: dropout stops dropping, and batch norm uses its running statistics instead of the current batch's. It does nothing to autograd. `torch.no_grad()` turns off gradient tracking so evaluation doesn't build a graph and hold memory, and it does nothing to dropout or batch norm. Wrap evaluation in both: `model.eval()` followed by `with torch.no_grad():`, or `torch.inference_mode()`, which is stricter and slightly faster. The failures that stay in. `eval()` is a sticky mode flag, so forget `model.train()` before the next epoch and you keep training with dropout off and frozen batch-norm statistics, and the loss curve looks fine while the model quietly overfits. `BatchNorm` in train mode on a batch of one fails with `Expected more than 1 value per channel when training`, which is how people find out they called the model on a single image without `eval()` (writer: reproduce the exact message). And tensors created under `inference_mode()` can't be used in autograd later, so it's for pure evaluation, not for anything you'll backpropagate through. Reproducible on CPU in ten lines: a two-layer net with `Dropout(0.5)`, the same input twice in train mode (different outputs), then twice in eval mode (identical)."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1101/computer-vision/
+    source_title: "Computer Vision Mastery"
+    fingerprint: 1ef1786b6185
