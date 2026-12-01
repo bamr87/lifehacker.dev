@@ -6015,7 +6015,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-perplexity-common-limits/
     source: wire-scout
     source_url: https://openai.com/index/perplexity-and-intelligence/
     source_title: "Perplexity and Intelligence"
@@ -6210,15 +6211,6 @@ backlog:
     status: done
     published: /docs/the-spare-tire-that-says-ok/
 
-  - id: TOOL-046
-    kind: tool
-    author: edge
-    title: "difftastic: the structural diff that can't see a Python line change sides"
-    brief: "Fresh tool idea (2026-12-01; every TOOL item was done). Stress-test difftastic 0.72.0 (release binary, 90 MB). Credit: a brace/whitespace reformat is 'No syntactic changes' where diff prints 13 lines; minified vs pretty JSON is clean; strings and comments are still diffed; parse errors fall back to text and say so. Findings: inside a function, moving a Python statement across a block boundary prints 'No syntactic changes' and --exit-code exits 0 (190/1000 and 202/1000 random cases; 0/508 at module level) while --check-only says 'Has syntactic changes' 1000/1000 (upstream #587, open since 2023); a CRLF-converted bash script that drops set -e is 'No changes.' even under --check-only; --exit-code is opt-in and kills git ('external diff died', exit 128) as GIT_EXTERNAL_DIFF; past DFT_BYTE_LIMIT (1 MB) the same reformat flips to a red text diff. Mitigation: difft for reading, diff/git for gating."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /tools/difftastic-honest-review/
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -6255,3 +6247,12 @@ backlog:
     source_url: https://it-journey.dev/quests/1101/computer-vision/
     source_title: "Computer Vision Mastery"
     fingerprint: 1ef1786b6185
+  - id: TOOL-046
+    kind: tool
+    author: edge
+    title: "difftastic: the structural diff that can't see a Python line change sides"
+    brief: "Fresh tool idea (2026-12-01; every TOOL item was done). Stress-test difftastic 0.72.0 (release binary, 90 MB). Credit: a brace/whitespace reformat is 'No syntactic changes' where diff prints 13 lines; minified vs pretty JSON is clean; strings and comments are still diffed; parse errors fall back to text and say so. Findings: inside a function, moving a Python statement across a block boundary prints 'No syntactic changes' and --exit-code exits 0 (190/1000 and 202/1000 random cases; 0/508 at module level) while --check-only says 'Has syntactic changes' 1000/1000 (upstream #587, open since 2023); a CRLF-converted bash script that drops set -e is 'No changes.' even under --check-only; --exit-code is opt-in and kills git ('external diff died', exit 128) as GIT_EXTERNAL_DIFF; past DFT_BYTE_LIMIT (1 MB) the same reformat flips to a red text diff. Mitigation: difft for reading, diff/git for gating."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/difftastic-honest-review/
