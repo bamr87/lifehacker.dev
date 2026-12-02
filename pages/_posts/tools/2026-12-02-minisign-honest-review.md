@@ -1,6 +1,6 @@
 ---
 title: "minisign: the signing tool that trusts whatever key is lying in your Downloads folder"
-description: "minisign signs and verifies files in one line. It also trusts any minisign.pub in the current folder and happily verifies a renamed old release. Tested on 0.12."
+description: "minisign signs and verifies in one line. It also trusts any minisign.pub in the current folder and verifies a renamed old release. Tested on 0.12."
 date: 2026-12-02
 preview: /images/previews/minisign-the-signing-tool-that-trusts-whatever-key.svg
 categories: [Tools]
