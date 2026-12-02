@@ -9,7 +9,7 @@ author: edge
 excerpt: "I tried ten ways to import Bootstrap into Sass. Four compiled. The fix every answer gives, --load-path=node_modules, still fails on @import 'bootstrap'. The deprecated compiler those answers suggest instead exits 0 and copies your @use line into the CSS untouched."
 permalink: /hacks/sass-bootstrap-load-path/
 ---
-The setup takes three commands. `npm install sass bootstrap`, one line of SCSS, one compile. It fails on the second line of output:
+The setup takes three commands. `npm install sass bootstrap`, one line of SCSS, one compile. The compile fails, and the real error sits under a deprecation warning that has nothing to do with it:
 
 ```console
 $ printf "@import 'bootstrap';\n" > src/main.scss
@@ -70,7 +70,7 @@ The flag and the full path are two separate fixes, and the error message is iden
 
 Row 4 settles a common hope. Moving from `@import` to `@use` doesn't change how files are found. Both use the same load paths. `@use` needs the flag exactly as much as `@import` did.
 
-Row 8 is the newer route. Sass 1.71 added a Node package importer. `pkg:bootstrap` reads that `"sass": "scss/bootstrap.scss"` field in Bootstrap's `package.json` and finds the entry point itself. You still need the flag, though. This time it's `--pkg-importer=node`, and without it you get the same error. Every row in this table fails with that one message.
+Row 8 is the newer route. Sass 1.71 added a Node package importer. `pkg:bootstrap` reads that `"sass": "scss/bootstrap.scss"` field in Bootstrap's `package.json` and finds the entry point itself. You still need the flag, though. This time it's `--pkg-importer=node`, and without it you get the same error. Every failing row in this table fails with that one message.
 
 ## The fix
 
@@ -130,7 +130,7 @@ node-sass	9.0.0	(Wrapper)	[JavaScript]
 libsass  	3.5.5	(Sass Compiler)	[C/C++]
 ```
 
-The install took two minutes because it built a C++ compiler from source. It came with a critical-severity vulnerability. And it still doesn't search `node_modules` on its own: I had to pass `--include-path node_modules`, its name for the same flag. With that, `@import 'bootstrap/scss/bootstrap'` compiled to 272,864 bytes, so Bootstrap 5.3.9 does still build under LibSass.
+The install took two minutes because it compiled LibSass, its C++ core, from source. It came with a critical-severity vulnerability. And it still doesn't search `node_modules` on its own: I had to pass `--include-path node_modules`, its name for the same flag. With that, `@import 'bootstrap/scss/bootstrap'` compiled to 272,864 bytes, so Bootstrap 5.3.9 does still build under LibSass.
 
 Then I gave it the `@use` line, which is the modern syntax and the one row 5 needs:
 
