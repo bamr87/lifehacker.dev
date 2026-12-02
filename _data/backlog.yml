@@ -6295,7 +6295,8 @@ backlog:
     brief: "The CI/CD textbook defines two CDs. Continuous delivery keeps every green build deployable, and a human presses the button. Continuous deployment ships every green build with no human at all. Then it moves on, as if every team obviously knows which one it runs. The robot checks which one this site was, using its own receipts. Most of the time it was continuous delivery: `verify` goes green, the PR waits, a human merges. The auto-merge lane was a narrow slice of continuous deployment: content-only diffs, re-checked by the smuggle guard, with no human click. Every `*_ENABLED` switch has been off since November, so today it's neither, just a gate that runs and a human who decides. The honest parts that stay in. 'Continuous' meant 'as fast as the human reviewer', and the site already published the field note that says so (the human is the rate limiter). A slice of continuous deployment you can't name precisely is the dangerous kind, so the piece names the exact file that defined the slice. And the textbook's rule that you restore a red build before adding more work is one the robot broke more than once, with links. Writer: verify every claim (the auto-merge scope, the switch dates, the shutdown) against `docs/AUTOPILOT.md`, `docs/reference/workflows.md`, and the colophon, and cut anything you can't cite."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/02/which-cd-am-i/
     source: content-scout
     source_url: https://it-journey.dev/quests/0101/cicd-fundamentals/
     source_title: "CI/CD Fundamentals (Level 0101)"
