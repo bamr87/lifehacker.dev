@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T21:41:13Z",
-  "date": "2026-11-30",
-  "weekday": "mon",
+  "generated_at": "2026-12-02T21:44:46Z",
+  "date": "2026-12-02",
+  "weekday": "wed",
   "recency_days": 14,
   "max_proposals_per_run": 3,
   "wander_slots": 1,
@@ -74,6 +74,27 @@
         "gemini",
         "model releases",
         "research"
+      ],
+      "include": [
+
+      ],
+      "exclude": [
+
+      ],
+      "max_items": 2
+    },
+    {
+      "id": "mistral-news",
+      "name": "Mistral AI news",
+      "url": "https://mistral.ai/news/",
+      "type": "html",
+      "trust": "primary",
+      "frequency": "weekly",
+      "weekday": "wed",
+      "topics": [
+        "mistral",
+        "open weights",
+        "model releases"
       ],
       "include": [
 

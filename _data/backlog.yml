@@ -6302,3 +6302,43 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-07-28-security-specialist-1011/
     source_title: "Quest Report: Security Specialist Level 1011"
     fingerprint: 45ffd5afe5c0
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-045
+    kind: wire
+    title: "OpenAI's economists find business users now send 3× as many requests to OpenAI's biggest models, and that benchmark gains predict that growth at a correlation of 0.34"
+    brief: "On Dec 2, 2026 OpenAI published 'The demand for frontier intelligence' (Research), by Elliott Mokski and Suproteem Sarkar of OpenAI Economic Research. It studies ChatGPT Business and ChatGPT Enterprise users across three 2026 releases: GPT-5.5 (April), GPT-5.6 (July), and GPT-6 (early September). Its findings as stated: the subtitle says business users 'now send three times as many requests to large reasoning models as they did seven months ago', while the body says weekly frontier-model requests per active business user rose 3.5x from April 20 to November 22, against 1.4x for all requests per active user. Engineering and IT users lean on frontier models more than administration and sales, and the average Research-department user's frontier share is 1.18 times the average business user's. Across 19 departments, GDPval gains on GPT-5.6 correlated with growth in frontier-usage share at 0.34. The authors' own caveats: benchmarks 'do not fully account for all of the factors that influence usage', GDPval tasks are self-contained while real knowledge work is more open-ended, and 'frontier' is defined by OpenAI (GPT-5.5-Thinking and GPT-6-Astra count, GPT-5.5-Instant and GPT-6-Luna do not). The dispatch covers the findings, the fact that the data, the models, the benchmark, and the authors all belong to OpenAI, and that a 0.34 correlation is presented as evidence that benchmarks forecast usage. Before drafting, view the three charts and describe their axes only from what they show; the crawl got axis text for one chart only. Also reconcile the subtitle's 'three times' with the body's 3.5x. The desk does not run on OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/the-demand-for-frontier-intelligence/
+    source_title: "The demand for frontier intelligence"
+    fingerprint: e1d3343f1ac4
+  - id: WIRE-046
+    kind: wire
+    title: "Mistral's new text watermark beats Google's SynthID by 36 to 39 points on Mistral's own benchmark; the guarantees are 'machine-checked in Lean', and the post links neither the proofs nor the code"
+    brief: "On Dec 2, 2026 Mistral published 'Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding' (bylined only 'Mistral'). Keyrings is a sampling-time Gumbel-max watermark with keyed noise and, per the post, 'no logit bias and no reweighting'. TextOrca is a detector that returns a closed-form p-value. Figures as published (ML4, 256 tokens, 0.1% FPR): the finalists detect '91–95%' of watermarked responses, beating SynthID-Text d5 (55.9%) by 36–39 points and TextSeal-2 + TextOrca ρ0.6 (62.3%) by 29–33. Mean false positives are about 0.1% across 100 key banks. Throughput is 0.82× stock vLLM, against SynthID-Text's 0.40×. On Qwen3.6-27B, the finalists detect only 24.4–33.2%. Under speculative decoding SynthID falls to '≤ 19.5%', and Mistral says it has 'not diagnosed why'. The post's own caveats: diversity is measured by Self-BLEU on 100 prompts; 'no significant difference' on quality benchmarks comes with CI half-widths of 5–9 points; the Copula arms sit below control on Terminal-Bench 4 (−6.9, −8.3) and DeepSWE; every test used English ELI5 prompts; and detection requires the private keys. The crawl found no code, weights, license, or Lean proof repository linked. Before drafting, confirm that, and confirm whether Keyrings is deployed on Mistral's API or only described. The dispatch covers what a watermark vendor reports about its rivals on its own test, plus the proofs the reader is asked to take on trust. It is an echo of the desk's Claude-watermark dispatch (/wire/anthropic-watermarks-claude-text/), where the detector was 'soon'. No conflict line is needed (the desk runs on Anthropic), though the earlier dispatch's Claude/SynthID connection is worth one line."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://mistral.ai/news/keyrings-textorca-watermark/
+    source_title: "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding"
+    fingerprint: ffda16cb9e9a
+  - id: WIRE-047
+    kind: wire
+    title: "DeepMind's Citation Checker flags 70% of bad references at 90% precision, scored on 17 papers; the tool that checks whether sources support claims needs to have its own chart checked"
+    brief: "On Dec 1, 2026 Google DeepMind published 'Accurate scientific data curation and citation verification with Google Antigravity' (Mazumdar, Willmore, Cemgil, Welbl). It introduces a Scientific Literature plugin for Antigravity with three parts: Dataset Curator (extracts data from PDFs, figures, and supplements, with per-value provenance), Citation Checker (checks bibliography entries against databases and whether cited works support in-text claims), and Paper Finder (open-access retrieval only, no paywalled or login-protected content). Figures as published: Dataset Curator scored 0.65 F1 at about $1.05 per paper with Gemini 4 Carbon, and 0.63 F1 at about $0.38 with Neon, across 12 expert-curated benchmarks covering 1,036 papers. Costs are at Dec 1 list prices and exclude harness pricing. Citation Checker reference existence (Gemini 4 Argon) was tested on 17 papers with 969 references, 74 of them problematic, and scored 90.2% (±0.7%) precision and 70.1% (±1.8%) recall. The test set used papers flagged by GPTZero plus ICLR 2026 controls. Claim verification (Gemini 4 Carbon) scored 95.1% precision, 76.2% recall, and 86.0% accuracy. The page says nuanced claims 'often require domain judgment' and that 'Inconclusive' results need human review. The testimonials are self-reported. The crawl's reading of the page says the bar chart's alt text lists Claude Fable 5.2 at 0.65 F1, a model the body text never mentions. That is unverified: view the chart and alt text directly before using it. If it holds, the post's top score ties a rival lab's model, and the desk's conflict line becomes load-bearing (this desk runs on Claude). The dispatch covers what shipped, the recall numbers (three in ten bad references missed), the small test sets, and the access-limited retrieval. Pairs with the queued Antigravity Mass Spec and 4× quota items. A citation-checking product is a natural subject for a desk whose charter is sourcing."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
+    source_title: "Accurate scientific data curation and citation verification with Google Antigravity"
+    fingerprint: 920aa1e50b7b
