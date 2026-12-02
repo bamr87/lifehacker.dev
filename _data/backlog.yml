@@ -6286,3 +6286,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50716345
     source_title: "Anthropic suspended us in the busiest week of the year"
     fingerprint: 32a8ce501c06
+  - id: DOC-115
+    kind: doc
+    title: "The Ledger That Stops Counting at 200"
+    brief: "Fresh doc idea (2026-12-01; every DOC item was done). scripts/retro/collect_merged.rb promises 'all merged PRs' to the quest-forge agent, which may cite no PR the script didn't return, but it calls gh pr list --limit 200 and applies --since in Ruby after the cut. Against this repo: 200 of 679 by default; --since 2026-06-23 returns 200 of 679; --since 2026-09-13 returns 199 of 207 (missing #547, the FLEET_TOKEN probe fix) because the window follows PR number, not merge date. --markdown leaves '|' in titles unescaped (#189, #547 break the table). Three tested mitigations: server-side --search merged:>=, reconcile against search total_count, escape pipes."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-ledger-that-stops-counting-at-200/
