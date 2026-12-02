@@ -2524,7 +2524,8 @@ backlog:
     brief: "You `npm install bootstrap`, write `@import 'bootstrap'`, run `sass main.scss main.css`, and it dies with `Error: Can't find stylesheet to import` — because Dart Sass does not search `node_modules` by default, and every tutorial that 'just works' had the flag set somewhere off-screen. The fix is one flag: `sass --load-path=node_modules main.scss`. The failures that stay in: the newer `@use 'bootstrap'` needs the exact same load-path (moving off @import doesn't save you), and the Stack Overflow answers telling you to switch to `node-sass` point at a dead, deprecated package — Dart Sass is the live one. Reproducible end to end with `npm i sass bootstrap`."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/sass-bootstrap-load-path/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-15-digital-artist-0001/
     source_title: "Quest Report: Digital Artist Level 0001"
