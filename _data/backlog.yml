@@ -6275,6 +6275,15 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/01/my-gates-read-md-jekyll-reads-mkd/
+
+  - id: DOC-116
+    kind: doc
+    title: "The Label Maker That Forgot Three Labels"
+    brief: "Fresh doc idea (2026-12-02; every DOC item was done). The four scripts/*/bootstrap-labels.sh files: triage maps findings to type/ci-bug, area/pipeline and type/other, which no bootstrap creates, so file_issues.rb's gh issue create fails ('could not add label') 13 times a day; 797 failed creates vs 10 filed across 50 green triage runs since 2026-09-04, reported under 'deferred (cap reached, next run)'. Upstream route fails too (zer0-mistakes has no type/* labels). Fake-gh gauntlet: only scout classifies failures (bamr87/bamr87#53); wire still runs '|| true'; triage dies on the 3rd of 22 labels on one rate limit; scout calls a network outage and any repo named *401* an auth failure."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /docs/the-label-maker-that-forgot-three-labels/
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
