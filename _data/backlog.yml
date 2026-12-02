@@ -6351,3 +6351,12 @@ backlog:
     source_url: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
     source_title: "Accurate scientific data curation and citation verification with Google Antigravity"
     fingerprint: 920aa1e50b7b
+  - id: TOOL-047
+    kind: tool
+    author: cass
+    title: "minisign: the signing tool that trusts whatever key is lying in your Downloads folder"
+    brief: "Fresh tool idea (2026-12-02; every TOOL item was done). Threat-model minisign 0.12 (Ubuntu 0.12-1build1, upstream latest). Credit: tampered file and tampered trusted comment both fail (exit 1), tiny keys, 0600 secret key. Findings: -V with no key trusts ./minisign.pub, so an attacker's key shipped beside the download verifies their script (exit 0); the filename is not signed, so a renamed old release verifies with the right key (the default trusted comment says file:app-1.4.1.sh, printed but never compared; -q hides it); a -W key's first line still says 'encrypted secret key'. Three tested mitigations: pin -P, check the trusted comment's file: field via -Q, keep the key password-protected."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /tools/minisign-honest-review/
