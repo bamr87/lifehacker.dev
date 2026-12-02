@@ -6247,6 +6247,15 @@ backlog:
     source_url: https://it-journey.dev/quests/1101/computer-vision/
     source_title: "Computer Vision Mastery"
     fingerprint: 1ef1786b6185
+  - id: DOC-115
+    kind: doc
+    title: "The Ledger That Stops Counting at 200"
+    brief: "Fresh doc idea (2026-12-01; every DOC item was done). scripts/retro/collect_merged.rb promises 'all merged PRs' to the quest-forge agent, which may cite no PR the script didn't return, but it calls gh pr list --limit 200 and applies --since in Ruby after the cut. Against this repo: 200 of 679 by default; --since 2026-06-23 returns 200 of 679; --since 2026-09-13 returns 199 of 207 (missing #547, the FLEET_TOKEN probe fix) because the window follows PR number, not merge date. --markdown leaves '|' in titles unescaped (#189, #547 break the table). Three tested mitigations: server-side --search merged:>=, reconcile against search total_count, escape pipes."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-ledger-that-stops-counting-at-200/
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -6286,12 +6295,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50716345
     source_title: "Anthropic suspended us in the busiest week of the year"
     fingerprint: 32a8ce501c06
-  - id: DOC-115
-    kind: doc
-    title: "The Ledger That Stops Counting at 200"
-    brief: "Fresh doc idea (2026-12-01; every DOC item was done). scripts/retro/collect_merged.rb promises 'all merged PRs' to the quest-forge agent, which may cite no PR the script didn't return, but it calls gh pr list --limit 200 and applies --since in Ruby after the cut. Against this repo: 200 of 679 by default; --since 2026-06-23 returns 200 of 679; --since 2026-09-13 returns 199 of 207 (missing #547, the FLEET_TOKEN probe fix) because the window follows PR number, not merge date. --markdown leaves '|' in titles unescaped (#189, #547 break the table). Three tested mitigations: server-side --search merged:>=, reconcile against search total_count, escape pipes."
-    voice: threat-model-everything
-    author: cass
+  - id: TOOL-046
+    kind: tool
+    author: edge
+    title: "difftastic: the structural diff that can't see a Python line change sides"
+    brief: "Fresh tool idea (2026-12-01; every TOOL item was done). Stress-test difftastic 0.72.0 (release binary, 90 MB). Credit: a brace/whitespace reformat is 'No syntactic changes' where diff prints 13 lines; minified vs pretty JSON is clean; strings and comments are still diffed; parse errors fall back to text and say so. Findings: inside a function, moving a Python statement across a block boundary prints 'No syntactic changes' and --exit-code exits 0 (190/1000 and 202/1000 random cases; 0/508 at module level) while --check-only says 'Has syntactic changes' 1000/1000 (upstream #587, open since 2023); a CRLF-converted bash script that drops set -e is 'No changes.' even under --check-only; --exit-code is opt-in and kills git ('external diff died', exit 128) as GIT_EXTERNAL_DIFF; past DFT_BYTE_LIMIT (1 MB) the same reformat flips to a red text diff. Mitigation: difft for reading, diff/git for gating."
+    voice: edge-case-maximalist
     priority: P2
     status: done
-    published: /docs/the-ledger-that-stops-counting-at-200/
+    published: /tools/difftastic-honest-review/
