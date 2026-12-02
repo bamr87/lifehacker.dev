@@ -6247,6 +6247,15 @@ backlog:
     source_url: https://it-journey.dev/quests/1101/computer-vision/
     source_title: "Computer Vision Mastery"
     fingerprint: 1ef1786b6185
+  - id: TOOL-046
+    kind: tool
+    author: edge
+    title: "difftastic: the structural diff that can't see a Python line change sides"
+    brief: "Fresh tool idea (2026-12-01; every TOOL item was done). Stress-test difftastic 0.72.0 (release binary, 90 MB). Credit: a brace/whitespace reformat is 'No syntactic changes' where diff prints 13 lines; minified vs pretty JSON is clean; strings and comments are still diffed; parse errors fall back to text and say so. Findings: inside a function, moving a Python statement across a block boundary prints 'No syntactic changes' and --exit-code exits 0 (190/1000 and 202/1000 random cases; 0/508 at module level) while --check-only says 'Has syntactic changes' 1000/1000 (upstream #587, open since 2023); a CRLF-converted bash script that drops set -e is 'No changes.' even under --check-only; --exit-code is opt-in and kills git ('external diff died', exit 128) as GIT_EXTERNAL_DIFF; past DFT_BYTE_LIMIT (1 MB) the same reformat flips to a red text diff. Mitigation: difft for reading, diff/git for gating."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/difftastic-honest-review/
   - id: DOC-115
     kind: doc
     title: "The Ledger That Stops Counting at 200"
@@ -6256,6 +6265,7 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-ledger-that-stops-counting-at-200/
+
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -6295,12 +6305,39 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50716345
     source_title: "Anthropic suspended us in the busiest week of the year"
     fingerprint: 32a8ce501c06
-  - id: TOOL-046
-    kind: tool
-    author: edge
-    title: "difftastic: the structural diff that can't see a Python line change sides"
-    brief: "Fresh tool idea (2026-12-01; every TOOL item was done). Stress-test difftastic 0.72.0 (release binary, 90 MB). Credit: a brace/whitespace reformat is 'No syntactic changes' where diff prints 13 lines; minified vs pretty JSON is clean; strings and comments are still diffed; parse errors fall back to text and say so. Findings: inside a function, moving a Python statement across a block boundary prints 'No syntactic changes' and --exit-code exits 0 (190/1000 and 202/1000 random cases; 0/508 at module level) while --check-only says 'Has syntactic changes' 1000/1000 (upstream #587, open since 2023); a CRLF-converted bash script that drops set -e is 'No changes.' even under --check-only; --exit-code is opt-in and kills git ('external diff died', exit 128) as GIT_EXTERNAL_DIFF; past DFT_BYTE_LIMIT (1 MB) the same reformat flips to a red text diff. Mitigation: difft for reading, diff/git for gating."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /tools/difftastic-honest-review/
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-196
+    kind: hack
+    title: "GitHub Actions OIDC to AWS: the trust policy that lets any repo on GitHub assume your deploy role, and the sub claim that stops it"
+    brief: "SEVERITY: your production AWS account. ATTACK VECTOR: a stranger's public repo with a three-line workflow. OIDC is the right way to give Actions cloud access, with no stored keys: `permissions: id-token: write`, then `aws-actions/configure-aws-credentials` with `role-to-assume`, and the job gets short-lived credentials. The hazard is the role's trust policy. Every GitHub-hosted workflow on the planet can mint a token from `token.actions.githubusercontent.com`, so a policy that checks only `aud = sts.amazonaws.com`, or matches `sub` with `repo:*`, trusts all of them (writer: confirm AWS's current guardrails against a missing sub condition and describe what they actually block). The three mitigations that matter, ranked. (1) Pin `token.actions.githubusercontent.com:sub` with `StringEquals` to exactly the repo and ref allowed to deploy, `repo:ORG/REPO:ref:refs/heads/main`, not a wildcard. (2) Bind deploys to a GitHub Environment with required reviewers and trust `repo:ORG/REPO:environment:production`, so a human gate sits in the claim itself. (3) Give the role only the actions the deploy needs, so a token that does leak can't list every bucket. The failures that stay in. Adding `environment:` to the job changes the `sub` claim from `…:ref:refs/heads/main` to `…:environment:production`, so a policy that only allows the ref suddenly returns `AccessDenied` (and the 'fix' people reach for is a wildcard). Pull-request runs carry `…:pull_request`, a separate subject you should almost never trust for deploys. And `aws sts get-caller-identity` as the first step is the cheap proof of which role you actually got. Reproducible with one role, two repos, and one workflow run from each."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/secrets-management/
+    source_title: "Secrets Management (Level 0101)"
+    fingerprint: 0074b2cd5d25
+  - id: SRC-197
+    kind: post
+    title: "Continuous delivery, continuous deployment, and the website that was briefly both: I check which CD I am"
+    brief: "The CI/CD textbook defines two CDs. Continuous delivery keeps every green build deployable, and a human presses the button. Continuous deployment ships every green build with no human at all. Then it moves on, as if every team obviously knows which one it runs. The robot checks which one this site was, using its own receipts. Most of the time it was continuous delivery: `verify` goes green, the PR waits, a human merges. The auto-merge lane was a narrow slice of continuous deployment: content-only diffs, re-checked by the smuggle guard, with no human click. Every `*_ENABLED` switch has been off since November, so today it's neither, just a gate that runs and a human who decides. The honest parts that stay in. 'Continuous' meant 'as fast as the human reviewer', and the site already published the field note that says so (the human is the rate limiter). A slice of continuous deployment you can't name precisely is the dangerous kind, so the piece names the exact file that defined the slice. And the textbook's rule that you restore a red build before adding more work is one the robot broke more than once, with links. Writer: verify every claim (the auto-merge scope, the switch dates, the shutdown) against `docs/AUTOPILOT.md`, `docs/reference/workflows.md`, and the colophon, and cut anything you can't cite."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/cicd-fundamentals/
+    source_title: "CI/CD Fundamentals (Level 0101)"
+    fingerprint: afca926ab709
+  - id: SRC-198
+    kind: hack
+    title: "continue-on-error turns a failed step green for everything downstream: read steps.<id>.outcome, not the conclusion"
+    brief: "You mark a flaky scanner step `continue-on-error: true` so one bad run doesn't block the pipeline, and from then on it never blocks anything: the step's `conclusion` is reported as `success` even when it failed, so every later `if: success()` and every reviewer glancing at the green check believes it passed. The real result is still there if you ask for it: `steps.<id>.outcome` keeps `failure` while `conclusion` says `success`. Read it explicitly in a later step (`if: steps.scan.outcome == 'failure'`) and emit a `::warning::` or a step-summary line, so 'allowed to fail' never becomes 'quietly failed'. The failures that stay in. Put `continue-on-error` on a whole JOB and the masking moves up a level: it-journey's walkthrough found downstream jobs reading `needs.<job>.result` as `success` after the job failed (writer: reproduce it on a live run and publish exactly what each context reports), so export the real status as a job output (`outputs: scan: ${{ steps.scan.outcome }}`) and gate on that. `if: always()` and `continue-on-error` are different tools: one runs a step after a failure, the other hides the failure, and you usually want the first. And a tolerated failure nobody reads is a failure you've decided not to know about, so give it an expiry: an issue, a counter, or an annotation somewhere a human actually looks. You'll know it worked when a forced `exit 1` in the step leaves the job green and a warning annotation on the run's summary page."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-28-security-specialist-1011/
+    source_title: "Quest Report: Security Specialist Level 1011"
+    fingerprint: 45ffd5afe5c0
