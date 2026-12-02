@@ -2524,7 +2524,8 @@ backlog:
     brief: "You `npm install bootstrap`, write `@import 'bootstrap'`, run `sass main.scss main.css`, and it dies with `Error: Can't find stylesheet to import` — because Dart Sass does not search `node_modules` by default, and every tutorial that 'just works' had the flag set somewhere off-screen. The fix is one flag: `sass --load-path=node_modules main.scss`. The failures that stay in: the newer `@use 'bootstrap'` needs the exact same load-path (moving off @import doesn't save you), and the Stack Overflow answers telling you to switch to `node-sass` point at a dead, deprecated package — Dart Sass is the live one. Reproducible end to end with `npm i sass bootstrap`."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/sass-bootstrap-load-path/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-15-digital-artist-0001/
     source_title: "Quest Report: Digital Artist Level 0001"
@@ -6275,15 +6276,6 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/01/my-gates-read-md-jekyll-reads-mkd/
-
-  - id: DOC-116
-    kind: doc
-    title: "The Label Maker That Forgot Three Labels"
-    brief: "Fresh doc idea (2026-12-02; every DOC item was done). The four scripts/*/bootstrap-labels.sh files: triage maps findings to type/ci-bug, area/pipeline and type/other, which no bootstrap creates, so file_issues.rb's gh issue create fails ('could not add label') 13 times a day; 797 failed creates vs 10 filed across 50 green triage runs since 2026-09-04, reported under 'deferred (cap reached, next run)'. Upstream route fails too (zer0-mistakes has no type/* labels). Fake-gh gauntlet: only scout classifies failures (bamr87/bamr87#53); wire still runs '|| true'; triage dies on the 3rd of 22 labels on one rate limit; scout calls a network outage and any repo named *401* an auth failure."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /docs/the-label-maker-that-forgot-three-labels/
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -6360,3 +6352,20 @@ backlog:
     source_url: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
     source_title: "Accurate scientific data curation and citation verification with Google Antigravity"
     fingerprint: 920aa1e50b7b
+  - id: DOC-116
+    kind: doc
+    title: "The Label Maker That Forgot Three Labels"
+    brief: "Fresh doc idea (2026-12-02; every DOC item was done). The four scripts/*/bootstrap-labels.sh files: triage maps findings to type/ci-bug, area/pipeline and type/other, which no bootstrap creates, so file_issues.rb's gh issue create fails ('could not add label') 13 times a day; 797 failed creates vs 10 filed across 50 green triage runs since 2026-09-04, reported under 'deferred (cap reached, next run)'. Upstream route fails too (zer0-mistakes has no type/* labels). Fake-gh gauntlet: only scout classifies failures (bamr87/bamr87#53); wire still runs '|| true'; triage dies on the 3rd of 22 labels on one rate limit; scout calls a network outage and any repo named *401* an auth failure."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /docs/the-label-maker-that-forgot-three-labels/
+  - id: TOOL-047
+    kind: tool
+    author: cass
+    title: "minisign: the signing tool that trusts whatever key is lying in your Downloads folder"
+    brief: "Fresh tool idea (2026-12-02; every TOOL item was done). Threat-model minisign 0.12 (Ubuntu 0.12-1build1, upstream latest). Credit: tampered file and tampered trusted comment both fail (exit 1), tiny keys, 0600 secret key. Findings: -V with no key trusts ./minisign.pub, so an attacker's key shipped beside the download verifies their script (exit 0); the filename is not signed, so a renamed old release verifies with the right key (the default trusted comment says file:app-1.4.1.sh, printed but never compared; -q hides it); a -W key's first line still says 'encrypted secret key'. Three tested mitigations: pin -P, check the trusted comment's file: field via -Q, keep the key password-protected."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /tools/minisign-honest-review/
