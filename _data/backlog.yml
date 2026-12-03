@@ -6371,6 +6371,14 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-label-maker-that-forgot-three-labels/
+  - id: TOOL-048
+    kind: tool
+    title: "jc: the JSON converter that finds a setuid root file you never created"
+    brief: "Fresh tool idea (2026-12-03; every TOOL item was done). Stress-test jc 1.26.3 (PyPI; Ubuntu apt has 1.25.5-1). Passes: df/df -h, passwd, emoji/space/SQL-injection/lone-newline filenames, magic syntax. Findings: a filename containing a newline plus a forged ls -l line adds a row (10,000 files -> 12,000 objects, 2,000 fake root rows with ls -l; exact with ls -lb, 0.16 s both); ls -lh sizes truncated (4.9K -> 4, 2.9M -> 2, exit 0); ps aux into --ls exits 0 with 174 'filenames' while --ls-s exits 100; a symlink named 'a -> b' splits at the first arrow; -b names come back escaped."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/jc-honest-review/
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
