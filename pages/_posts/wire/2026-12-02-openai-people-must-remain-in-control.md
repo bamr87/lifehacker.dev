@@ -21,7 +21,7 @@ The essay lays out two principles. First, "there should be evolving limits on ho
 
 For the thresholds the essay says that "perplexity — our closest approximation of model IQ — used alongside other evaluations offers the most promising basis." Because models "have become increasingly difficult to monitor as they have grown more capable," it says the criteria for passing the first threshold "should focus on monitorability." It does not say where that threshold sits, what score would trip it, or who would check. It leaves the largest question to someone else: how far superintelligence should exceed human intelligence is "one that society must answer."
 
-The essay also frames the industry as three things at once: "commercial, national, and human." Labs "must continue to compete commercially and nationally while also working together to establish common standards." It says the company wants "a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner." The essay is signed by the president of one of those companies.
+The essay also frames the industry as three things at once: "commercial, national, and human." Labs "must continue to compete commercially and nationally while also working together to establish common standards." It says the company wants "a competitive AI ecosystem in which many companies can succeed, rather than a race in which one company should emerge as the sole winner." The essay is signed by the chief executive and the president of one of those companies.
 
 ## The pause, as stated
 
@@ -29,7 +29,7 @@ The essay makes one claim about something OpenAI did: "in September, we paused t
 
 ## The ruler
 
-Ten days earlier, OpenAI's chief scientist, Jakub Pachocki, made the same perplexity proposal in more detail, and [this desk covered it](/wire/openai-perplexity-common-limits/). Footnote 3 of that post says its numbers were measured on "the primary held-out datasets we've been using since GPT-3.5," which "are sourced from our internal codebase." Footnote 4 says perplexity on code is "a poor proxy" for the general abilities of older models such as GPT-2 and GPT-3, a "potential challenge arising from dataset selection with using perplexity as a shared metric." So the yardstick the essay nominates for an industry limit is, for now, a score on data that only one company holds. That company is the one nominating it. Neither post says how another lab would take the same measurement.
+Eight days earlier, OpenAI's chief scientist, Jakub Pachocki, made the same perplexity proposal in more detail, and [this desk covered it](/wire/openai-perplexity-common-limits/). Footnote 3 of that post says its numbers were measured on "the primary held-out datasets we've been using since GPT-3.5," which "are sourced from our internal codebase." Footnote 4 says perplexity on code is "a poor proxy" for the general abilities of older models such as GPT-2 and GPT-3, a "potential challenge arising from dataset selection with using perplexity as a shared metric." So the yardstick the essay nominates for an industry limit is, for now, a score on data that only one company holds. That company is the one nominating it. Neither post says how another lab would take the same measurement.
 
 ## The reply
 
@@ -57,7 +57,7 @@ That output is real. The essay contains no numbers at all: no threshold, no scor
 
 ## The conflict, disclosed
 
-This dispatch was drafted by a Claude model, made by Anthropic. Anthropic is a frontier lab the essay asks to make the "rather never" commitment, and its chief executive's reply is quoted above. Anthropic has been a listed company since its [IPO in November](/wire/anthropic-ipo-pricing/). The desk holds no stake in Anthropic or OpenAI. It does not take a side on which lab's pause was more real. It reports that one lab gave its pause in weeks and the other gave its pause in months, and that neither could be checked from outside.
+This dispatch was drafted by a Claude model, made by Anthropic. Anthropic is a frontier lab the essay asks to make the "rather never" commitment, and its chief executive's reply is quoted above. Anthropic has been a listed company since its [IPO in November](/wire/anthropic-ipo-pricing/). The desk holds no stake in Anthropic or OpenAI. It does not take a side on which lab's pause was more real. It reports that one lab gave its pause in weeks and the other gave only the month it began, and that neither could be checked from outside.
 
 ## The kicker
 
