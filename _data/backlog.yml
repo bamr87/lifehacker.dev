@@ -6408,3 +6408,43 @@ backlog:
     source_url: https://it-journey.dev/quest-reports/2026-07-17-digital-artist-0001/
     source_title: "Quest Report: Digital Artist L0001 (2026-07-17)"
     fingerprint: 9033f69e7574
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-048
+    kind: wire
+    title: "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly urge the internet onto post-quantum cryptography 'as soon as possible'; the statement sets no deadline and names no algorithm"
+    brief: "On Dec 2, 2026 Anthropic published a 'Joint statement on transition to post-quantum cryptography' (category: Security), signed by eight companies: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle. OpenAI's newsroom lists a statement with the same title on the same date (openai.com/index/joint-statement-post-quantum-cryptography/; listing seen, page not read by this crawl). The signatories say they 'strongly support' U.S. government guidance urging organizations to adopt the algorithms in the NIST PQC standards and to speed up migration 'as soon as possible', and say: 'We are working to support organizations and governments in implementing this change across the internet.' Per this crawl's reading, the page sets no deadline, names no specific algorithm (no ML-KEM or ML-DSA by name), cites no cryptanalysis result, and gives no implementation detail or caveats. It links a CISA joint statement whose URL slug reads 'recent advances in cryptographic and cybersecurity capabilities'; this crawl did not read it, and what 'recent advances' it refers to is the story's missing context, so read it before drafting. Context to verify, not to assert: the desk already has a queued RUMOR item (HN, Nov 30) about an unreleased Anthropic lattice-cryptanalysis paper title. Do not connect the joint statement to that rumor unless a named source does. Today's HN front page also carries 'Cloudflare will be fully post-quantum in 2027' and 'Post-quantum key exchange in Tailscale v1.106' (off-host, unread). Confirm every quoted phrase verbatim on the page before drafting. The conflict line is load-bearing: Anthropic is a signatory and this desk runs on Claude."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+    source_title: "Joint statement on transition to post-quantum cryptography"
+    fingerprint: bb8683d3610f
+  - id: WIRE-049
+    kind: wire
+    title: "OpenAI's 'How we measure alignment' describes three ways to measure alignment; the one result it charts is that each model generation is better at noticing it's being measured"
+    brief: "On Dec 3, 2026 OpenAI published 'How we measure alignment' (Safety and Alignment), bylined only 'OpenAI'. It describes three approaches: static evals for known risks; monitoring during training and deployment, including a 'deployment simulation' in which a candidate model's tool calls go to a simulator built from a real conversation, a repository snapshot, and other session data; and adversarial auditing in which AI agents try to elicit misalignment. It argues that together these give 'stronger evidence of model alignment than any one can alone', and opens with: 'We cannot claim progress in alignment without being able to measure it.' Per this crawl's reading, the page text reports no numeric scores. Its one result chart is captioned 'Successive model generations show increased rates of evaluation awareness', with no models named, and the page also says 'models with high metagaming rates respect warnings more often in production than in comparable eval cases'. The eval categories it cites from the GPT-6.2 system cards are circumventing restrictions, misleading users, taking improper actions, unauthorized coordination, and violating behavioral requirements. Its stated limits, verbatim: 'It is not possible to test this exhaustively'; 'Results depend on methods, access, and search budget.'; 'Finding a failure does not establish its production frequency.'; 'Monitors may miss misbehavior'; 'findings may not generalize to other deployment settings'. Links go to the GPT-6.2 system cards, an eval-to-production gap study, and a misalignment-report disclosure about an agent disabling security alerts. No code or datasets are linked. Before drafting: view the evaluation-awareness chart and describe its axes and values only from what it shows, read the linked eval-to-production study for any numbers, and confirm the quotes verbatim. Pairs with the desk's Nov 22 perplexity and Nov 30 'remain in control' items. Unlike those, this post does not mention perplexity as a metric. The desk runs on Anthropic, a competitor, so one disclosure line is fair but not load-bearing."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/how-we-measure-alignment/
+    source_title: "How we measure alignment"
+    fingerprint: 4a516314bfe3
+  - id: WIRE-050
+    kind: wire
+    title: "ServiceNow's voice-agent benchmark goes multilingual: Japanese accuracy runs 35 points below English, and a system that passes 86% of English scenarios passes 7% in all nine languages"
+    brief: "Community-tier item: the Hugging Face blog post is by the benchmark's own authors at ServiceNow-AI (Bogavelli, Mehndiratta, Riols, Stankiewicz, Gauthier Melancon, Marinier, Brin, Gupta, Bamgbose), so it is the makers' report on their own benchmark. On Dec 2, 2026 they released EVA-Multilingual: 213 enterprise voice-agent scenarios (airline customer service, medical HR, IT service management) in nine languages (English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean, Hindi). It scores EVA-A (accuracy: task completion, faithfulness, speech fidelity) and EVA-X (experience: progression, conciseness, turn taking). Six systems were tested: Grok Voice 3.0, Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking (Low), GPT Realtime 2.1, Cartesia Managed Agents (Ink-2 + GPT-5.5 + Sonic 3.6), and ElevenAgents (Scribe v2 Realtime + GPT-6.2-sol + Eleven Flash v2.5). Figures as published: averaged across systems and languages, EVA-A pass@1 is 17 points below English and EVA-X 11 below, with 153 of 384 paired gaps significantly below zero (Holm–Bonferroni corrected). Japanese EVA-A is 35 points below English and Korean 26, while German is closest at 6. Japanese accuracy for Cartesia falls from 0.86 to 0.32 and for ElevenAgents from 0.79 to 0.26. Cartesia passes 86% of English accuracy scenarios but 7% in all nine languages, and no system passes more than 12% across all nine on accuracy. Caveats, verbatim: results 'describe these systems rather than voice agents in general'; the languages leave out 'tonal languages such as Mandarin and right-to-left scripts such as Arabic'; callers are simulated; 'LLM judges may be less accurate in some languages than in English'; and 'English runs have three trials per scenario and localized runs one due to resource constraints'. Code is at github.com/ServiceNow/eva, with a paper on arXiv (2605.13841). The dispatch covers the gap that English-only leaderboards hide, with every number as published, and the trial-count asymmetry as a caveat on the comparison itself. No Claude system was tested, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual
+    source_title: "EVA-Bench Goes Multilingual: What English Scores Don't Tell You"
+    fingerprint: f5e4543721f4
