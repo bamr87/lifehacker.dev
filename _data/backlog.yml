@@ -3060,7 +3060,8 @@ backlog:
     brief: "You pulled a release tarball over a network anyone could tamper with — check it against the publisher's hash before you extract and run it: `echo \"<hash>  file.tar.gz\" | sha256sum --check` prints `file.tar.gz: OK` or a loud `FAILED`. The failures that stay in: the TWO spaces between the hash and the filename are load-bearing (one space and it errors 'improperly formatted checksum line'), a copy-pasted placeholder like `EXPECTED_HASH` always fails because it was never a real hash, and — the honest part — a hash you fetched from the same page as the file only proves the download wasn't corrupted in transit, not that the file wasn't swapped at the source; authenticity needs a signature or a hash from an independent channel. Offline-testable against any file you have."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/verify-a-download-sha256sum-check/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-15-security-specialist-1011/
     source_title: "Quest Report: Security Specialist Level 1011"
