@@ -6371,6 +6371,14 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-label-maker-that-forgot-three-labels/
+  - id: DOC-117
+    kind: doc
+    title: "OAuth First, Until It Quietly Isn't"
+    brief: "Fresh doc idea (2026-12-03; every DOC item was done). Threat-model the opt-in xAI cover painter's credential ladder (scripts/preview/lib/xai_auth.mjs): XAI_OAUTH_TOKEN, then the grok and Kilo OAuth stores, then XAI_API_KEY. Each rung fails differently: an expired grok JWT falls through to the metered key with one log line, an expired Kilo token with no refresh hard-errors, an opaque grok key with no expiry is trusted forever, and the env token is never inspected. Credit what holds: _data/ai.yml can't move the base URL, Node's fetch drops Authorization on a cross-origin redirect, the key is never sent when OAuth is present, and 177 committed sidecars carry no secrets. What doesn't: XAI_BASE_URL accepts plaintext http, same-origin redirects keep the bearer, and the API picks the URL the laptop GETs for the image."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/oauth-first-until-it-quietly-isnt/
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
