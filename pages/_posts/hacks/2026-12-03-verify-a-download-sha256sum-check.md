@@ -133,7 +133,7 @@ exit=0
 
 One more thing I tripped on: I first wrote `--keyring node-keys.kbx` without the path, and gpg read that bare name relative to `~/.gnupg`, quietly **created an empty keybox there**, and answered `Can't check signature: No public key`. That fails closed, at least. Pass an absolute path.
 
-**2. Check the file against the signed list, not the clearsigned one next to it.** Node also publishes `SHASUMS256.txt.asc`, which is the checksum list with the signature wrapped around it (a clearsigned file, not a detached signature). Pointing `gpg --verify` at it looks like the same check, and against my doctored `SHASUMS256.txt` it passes:
+**2. Check the file against the list gpg actually verified, not the plain one next to it.** Node also publishes `SHASUMS256.txt.asc`, which is the checksum list with the signature wrapped around it (a clearsigned file, not a detached signature). Pointing `gpg --verify` at it looks like the same check, and against my doctored `SHASUMS256.txt` it passes:
 
 ```console
 $ gpg --no-default-keyring --keyring "$PWD/node-keys.kbx" --verify SHASUMS256.txt.asc
