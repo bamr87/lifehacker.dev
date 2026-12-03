@@ -6371,3 +6371,40 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-label-maker-that-forgot-three-labels/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-199
+    kind: hack
+    title: "2>&1 order matters: why `cmd 2>&1 > out.log` still prints your errors to the screen"
+    brief: "Redirections run left to right, so `cmd 2>&1 > out.log` points stderr at wherever stdout was pointing AT THAT MOMENT (your terminal), then moves stdout to the file. The errors you most wanted logged are the ones that escape. The working form is `cmd > out.log 2>&1` (or bash's `&>out.log` shorthand), and `cmd 2>&1 | tee out.log` is the pipe version. Gotchas to keep in: `&>` and `|&` are bash/zsh-only and do something different under `#!/bin/sh` (dash parses `&>` as 'background, then truncate'); and `> out.log 2> out.log` opens the file twice, so the two streams overwrite each other's bytes. Show it with a three-line script that writes to both streams, then `cat` the log after each ordering."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0000/terminal-fundamentals/
+    source_title: "Terminal Fundamentals"
+    fingerprint: a65ed16f93ba
+  - id: SRC-200
+    kind: hack
+    title: "xcrun: error: invalid active developer path — the macOS upgrade that quietly uninstalled git"
+    brief: "After a major macOS update, `git`, `make` and `clang` die with `xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools)`. Your repos are fine. The update removed the Command Line Tools those commands are thin shims for. Fix: `xcode-select --install`, confirm with `xcode-select -p` and `git --version`. If the path points at a deleted Xcode.app, run `sudo xcode-select --reset`. Failures to keep in: the GUI installer pop-up doesn't appear over SSH or in a headless session (`softwareupdate --list` then `softwareupdate --install` with the CLT label is the remote route); and Homebrew's own git keeps working while Apple's `/usr/bin/git` shim fails, so `which -a git` tells you which one you were actually running."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0000/hello-macos/
+    source_title: "Hello macOS (Level 0000 quest)"
+    fingerprint: 9ef8ddcd3d8f
+  - id: SRC-201
+    kind: hack
+    title: "JEKYLL_ENV=production doesn't minify anything: what it actually switches, and the two settings that do"
+    brief: "Plenty of guides imply that `JEKYLL_ENV=production` makes your site 'production-ready'. All it does is set `jekyll.environment`, a string your templates can test (`{% if jekyll.environment == 'production' %}` to load analytics, for example). Jekyll ships no HTML minifier and won't shrink a byte on its own. What does shrink output: `sass: style: compressed` in `_config.yml` for CSS, and for HTML a pure-Liquid compress layout (jekyll-compress-html), which works on GitHub Pages because it's a layout, not a plugin. Gotchas to keep in: the compress layout can mangle whitespace-sensitive `<pre>` blocks and inline JavaScript that leans on line breaks, so diff the built `_site/` before and after; and measure with `du -sh _site` and `wc -c` instead of trusting the env var."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-17-digital-artist-0001/
+    source_title: "Quest Report: Digital Artist L0001 (2026-07-17)"
+    fingerprint: 9033f69e7574
