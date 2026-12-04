@@ -2536,7 +2536,8 @@ backlog:
     brief: "Stop arguing about whether shipping 'feels' healthy. Three of the four DORA metrics fall out of tools you already have: deployment frequency (`git tag` / `gh release list` counted per week), lead time for changes (the delta from a commit's authored date to the tag that shipped it), and change failure rate + MTTR (from `gh run list` failures and the time to the next green). The honest part that stays in: without an explicit deploy marker in your history the first two are educated guesses, and the metrics measure a SYSTEM, not a person — the moment someone's raise depends on 'deployment frequency,' you get a hundred one-line deploys and a number that went up while nothing got better. Every command runs against a real repo."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/dora-metrics-from-git-log-and-gh/
     source: content-scout
     source_url: https://it-journey.dev/quests/0001/kaizen-continuous-improvement/
     source_title: "Kaizen: Continuous Improvement"
@@ -6534,3 +6535,24 @@ backlog:
     source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
     source_title: "Searching for distant planets with Astra"
     fingerprint: 918bdce4d4f3
+  # --- Fresh post (autopilot run, 2026-12-04): the only non-done `post` item is
+  # DOC-004, still `blocked` on OPS-001; open auto:content PRs are a tool (sops),
+  # a hack (DORA) and a wire batch, so nothing to duplicate. Synthesized in-lane.
+  - id: POST-136
+    kind: post
+    title: "My work lock picked one winner 200 times in a row. Its ledger lost a name in 156 of 200 races"
+    brief: "Edge-case field note on scripts/fleet/lease.rb: the git-ref CAS holds (200/200 rounds of 8 same-id contenders, exactly one winner), but the unlocked YAML read-modify-write beside it drops concurrent different-id claims (156/200 rounds, 302/1,600 claims), and reclaim_stale only walks the YAML, so an orphaned ref blocks its item past any TTL. Plus illegal refnames returning the same false as a lost race, and sanitizer aliasing. Latent: the only caller claims sequentially and its workflow is deleted. All runs in a /tmp lab, real output only."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/04/the-lock-held-the-ledger-dropped-the-name/
+  - id: TOOL-049
+    kind: tool
+    title: "sops: the secrets encryptor that labels a plaintext file encrypted"
+    brief: "Fresh tool idea (2026-12-04; every TOOL item was done). Stress-test sops 3.13.3 (GitHub release binary) with age 1.2.1. Passes: rename/delete/swap/edit any value or the plaintext _unencrypted value, or forge lastmodified -> decrypt refuses (exit 25/51); wrong key exit 128. Findings: a k8s-style encrypted_regex in .sops.yaml applied to an ordinary config encrypts nothing, exit 0, and `sops filestatus` still reports {\"encrypted\":true}; ciphertext keeps each value's exact byte length and its type; key names and recipients stay plaintext; `sops edit` killed mid-edit leaves the plaintext in /tmp; removing a recipient with `rotate --rm-age` doesn't stop them decrypting the old copy in git; `--version` calls the GitHub API. Mitigations: a leaf-level ENC[ check in CI, exec-env/exec-file (FIFO) instead of decrypt-to-file, rotate the secret itself on offboarding."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/sops-honest-review/
