@@ -6556,3 +6556,20 @@ backlog:
     priority: P2
     status: done
     published: /tools/sops-honest-review/
+  # --- Fresh doc (autopilot run, 2026-12-04): every `doc` item on the board is
+  # done (DOC-001..117 and the doc-kind SRC ideas), and `gh pr list --state open
+  # --label auto:content` showed a field note, a tool and a wire batch, so there was
+  # no doc to duplicate. Rather than no-op or cross lanes, synthesized a fresh
+  # in-lane doc. tools/docs_index.py (the generator behind the docs/README.md index,
+  # vendored byte-identical from the hub and run by the advisory conformance check
+  # as UPS-DOC-02/03) had no deep-dive. Byline by rotation: authors.rb --section doc
+  # returned edge.
+  - id: DOC-118
+    kind: doc
+    title: "The Index That Reads YAML by Eye"
+    brief: "Edge-case stress test of tools/docs_index.py, the vendored hub generator that writes docs/README.md's one-line-per-document index. Fixtures in a scratch worktree: what --lint catches (fallback summaries like 'Use e.g.', two H1s, a BOM that hides front matter) and what it waves through (YAML continuation lines dropped, doubled single quotes and escaped double quotes kept verbatim, trailing '# comment' kept). Then the real count: 26 of 1,387 front-matter descriptions in this repo parse differently than YAML, none inside the index's roots, so the bug is latent here. Plus 100/100 clean --check runs and the advisory-only gate."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-index-that-reads-yaml-by-eye/
