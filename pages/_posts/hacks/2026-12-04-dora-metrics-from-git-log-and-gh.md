@@ -1,6 +1,6 @@
 ---
 title: "Four numbers instead of a vibe: pull the DORA metrics out of git log and gh (and the failure your pipeline called a success)"
-description: "Deployment frequency, lead time, change failure rate and time to restore from git log and gh, run against a real repo, plus the six ways each one lies."
+description: "Deployment frequency, lead time, change failure rate and time to restore from git log and gh, run against a real repo, plus eleven ways the numbers lie."
 date: 2026-12-04
 preview: /images/previews/four-numbers-instead-of-a-vibe-pull-the-dora-metri.svg
 categories: [Hacks]
@@ -102,7 +102,7 @@ change failure rate: 18/618 = 2.9%
 time to restore (min): incidents=8 median=18 max=21523
 ```
 
-Four numbers. Lead time has a median of 66 minutes, and 90% of commits ship within about 61 hours. The worst one waited 16 days. The pipeline has failed 18 times this year across 8 incidents, and the median recovery took 18 minutes. Now for why I don't trust any of them yet.
+Four numbers. Over the last 30 days, lead time has a median of 66 minutes, and 90% of commits ship within about 61 hours. The worst one waited 16 days. Since January, the pipeline has failed 18 times across 8 incidents, and the median recovery took 18 minutes. Now for why I don't trust any of them yet.
 
 ## The gauntlet
 
