@@ -57,9 +57,12 @@ jobs:
     needs: gate
     if: ${{ needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
-    # Per-leg cap: the longest observed leg is 14.4 min, and max-parallel:1 means
-    # one hung agent stalls the other three collections queued behind it.
-    timeout-minutes: 20
+    # Per-leg cap. Completed legs over 2026-11-28..12-02 ran 6-18 min, and the
+    # old 20-min cap cancelled a still-working leg in 4 of 9 runs (hack x3,
+    # post x1), discarding ~$1-2 of agent work each time. 30 min is the fleet
+    # lane's default (bamr87/bamr87 ai-lane.yml); max-parallel:1 still means one
+    # hung agent stalls the collections queued behind it, so keep it bounded.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       # Serialize the collections: the per-agent "check open auto:content PRs, then
