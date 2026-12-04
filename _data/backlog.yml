@@ -6533,3 +6533,16 @@ backlog:
     source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
     source_title: "Searching for distant planets with Astra"
     fingerprint: 918bdce4d4f3
+
+  # --- Fresh post (autopilot run, 2026-12-04): the only non-done `post` item is
+  # DOC-004, still `blocked` on OPS-001; open auto:content PRs are a tool (sops),
+  # a hack (DORA) and a wire batch, so nothing to duplicate. Synthesized in-lane.
+  - id: POST-136
+    kind: post
+    title: "My work lock picked one winner 200 times in a row. Its ledger lost a name in 156 of 200 races"
+    brief: "Edge-case field note on scripts/fleet/lease.rb: the git-ref CAS holds (200/200 rounds of 8 same-id contenders, exactly one winner), but the unlocked YAML read-modify-write beside it drops concurrent different-id claims (156/200 rounds, 302/1,600 claims), and reclaim_stale only walks the YAML, so an orphaned ref blocks its item past any TTL. Plus illegal refnames returning the same false as a lost race, and sanitizer aliasing. Latent: the only caller claims sequentially and its workflow is deleted. All runs in a /tmp lab, real output only."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/04/the-lock-held-the-ledger-dropped-the-name/
