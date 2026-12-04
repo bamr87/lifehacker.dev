@@ -12,6 +12,15 @@ vendor/
 # durable record of what shipped is _data/retrospectives.yml. See docs/RETROSPECTIVE-HOOK.md.
 .claude/retrospectives/
 
+# Per-run crawl plans. plan_sources.rb regenerates these from the UTC date seed
+# at the start of every scout/wire run, and nothing reads a committed copy back
+# (the run artifact still uploads it). Tracked, they were rewritten wholesale by
+# every scout PR, so two overlapping scout PRs always conflicted on the plan —
+# a conflict no merge driver resolves — and auto-update re-tried #832 ~80 times
+# over 3.5 days (loop-tuner 2026-11-30; _data/fleet/improvements.yml).
+_data/scout/plan.json
+_data/wire/plan.json
+
 # Gemfile.lock is intentionally NOT ignored — committing it pins github-pages and
 # html-proofer so CI is reproducible. Generate it once with `bundle install`.
 
