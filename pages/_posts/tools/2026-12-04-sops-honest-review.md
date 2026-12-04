@@ -82,7 +82,7 @@ Cannot decrypt MAC: Could not decrypt with AES_GCM: cipher: message authenticati
 exit=51
 ```
 
-I also swapped the `host` and `password` ciphertexts with each other (a short `awk` script), which got the same `message authentication failed`, exit 25. Each value is tied to its own key path, so you can't move ciphertext around. The MAC covers the whole tree, including the value it deliberately left in plain text. And the timestamp can't be backdated. That's four attacks I expected at least one of to land, and none did.
+I also swapped the `host` and `password` ciphertexts with each other (a short `awk` script), which got the same `message authentication failed`, exit 25. Each value is tied to its own key path, so you can't move ciphertext around. The MAC covers the whole tree, including the value it deliberately left in plain text. And the timestamp can't be backdated. That's five attacks, and I expected at least one of them to land. None did.
 
 A wrong key fails cleanly, and the error is a useful list of every place sops looked for a key:
 
