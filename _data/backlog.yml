@@ -6468,3 +6468,40 @@ backlog:
     status: done
     published: /docs/oauth-first-until-it-quietly-isnt/
 
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-202
+    kind: hack
+    title: "SQL placeholders aren't portable: sqlite3 wants ?, psycopg wants %s, and the f-string 'fix' is an injection"
+    brief: "Copy a parameterized query from a Postgres tutorial into Python's stdlib `sqlite3` and `cur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))` dies with a syntax error near `%`. Each DB-API driver picks its own `paramstyle`: sqlite3 uses `?` (or `:name`), psycopg uses `%s` (or `%(name)s`). `import sqlite3; print(sqlite3.paramstyle)` tells you which one you have. Gotchas to keep in: the tempting fix of `f\"... = '{name}'\"` makes the error go away and reopens the exact SQL injection the placeholder existed to close (show it with `name = \"x' OR '1'='1\"`); psycopg's `%s` is not Python `%` formatting, so never wrap it in quotes (`'%s'`) and always pass the values as the second argument; and a one-element tuple needs its trailing comma, `(name,)`, or the driver iterates the string's characters."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-13-security-specialist-1011/
+    source_title: "Quest Report: Security Specialist L1011 (2026-07-13)"
+    fingerprint: 18936f043ec1
+  - id: SRC-203
+    kind: hack
+    title: "detect-secrets says clean while your .env sits right there: it only scans git-tracked files"
+    brief: "Run `detect-secrets scan` in a fresh project, get an empty `results`, and feel safe, while `.env` holds a live API key two folders up. By default the scanner reads only files git tracks, so untracked and gitignored files are invisible to it. That's arguably correct for 'what am I about to commit' and useless for 'what is sitting on this laptop'. Fix: `detect-secrets scan --all-files` to sweep the working tree, and keep the default for the pre-commit hook. Gotchas to keep in: `--all-files` also walks `node_modules/` and `.venv/` and buries you in false positives, so pair it with `--exclude-files`; and an empty baseline proves the scanner looked at nothing you cared about, not that nothing is there. Pipe the baseline through `jq '.results | keys'` to see which files it actually read."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-13-security-specialist-1011/
+    source_title: "Quest Report: Security Specialist L1011 (2026-07-13)"
+    fingerprint: a352987345a4
+  - id: SRC-204
+    kind: hack
+    title: "upload-artifact skipped your .agent/ folder: hidden files are excluded by default, and the 'warn' that keeps the run green"
+    brief: "Write a trace to `.agent/trace.jsonl`, upload it with `actions/upload-artifact@v4`, download the artifact, and find nothing. Since v4.4, dot-prefixed files and directories are excluded unless you set `include-hidden-files: true`. The default `if-no-files-found: warn` then posts a yellow annotation nobody reads and leaves the job green. Fix: set `include-hidden-files: true` for the path you meant, and `if-no-files-found: error` so a missing artifact turns the run red. Gotchas to keep in: the exclusion exists for a good reason (it keeps `.git/` and `.env` out of public artifacts), so name the one hidden directory you need rather than uploading `.` with hidden files on; and the hidden-file rule matches any dot-prefixed segment in the path, so a dotted parent folder can hide a file that isn't itself hidden. Prove it in a scratch repo by downloading with `gh run download` and running `ls -la` on the result, once before the flag and once after."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0111/agentic-codex-01-agents-in-the-sdlc/
+    source_title: "Initiation Rites: Agents in the SDLC (Agentic Codex ch. 1)"
+    fingerprint: 948c03d1d956
