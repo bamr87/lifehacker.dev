@@ -2536,7 +2536,8 @@ backlog:
     brief: "Stop arguing about whether shipping 'feels' healthy. Three of the four DORA metrics fall out of tools you already have: deployment frequency (`git tag` / `gh release list` counted per week), lead time for changes (the delta from a commit's authored date to the tag that shipped it), and change failure rate + MTTR (from `gh run list` failures and the time to the next green). The honest part that stays in: without an explicit deploy marker in your history the first two are educated guesses, and the metrics measure a SYSTEM, not a person — the moment someone's raise depends on 'deployment frequency,' you get a hundred one-line deploys and a number that went up while nothing got better. Every command runs against a real repo."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/dora-metrics-from-git-log-and-gh/
     source: content-scout
     source_url: https://it-journey.dev/quests/0001/kaizen-continuous-improvement/
     source_title: "Kaizen: Continuous Improvement"
@@ -6533,7 +6534,6 @@ backlog:
     source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
     source_title: "Searching for distant planets with Astra"
     fingerprint: 918bdce4d4f3
-
   - id: TOOL-049
     kind: tool
     title: "sops: the secrets encryptor that labels a plaintext file encrypted"
