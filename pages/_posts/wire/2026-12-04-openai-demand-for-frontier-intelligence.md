@@ -44,7 +44,7 @@ final week: frontier 3.5 vs all requests 1.43 -> frontier share up 2.45 x
 3.5x stated as three times: 16.7 % left off the subtitle
 ```
 
-That output is real, and the full command is in the [Sources](#sources) note below. The chart's points reproduce OpenAI's 0.34. A correlation of 0.341 means the benchmark gain accounts for about 12% of the variation in usage growth across the 19 departments. Ranked instead of measured, the correlation drops to 0.298. It also depends heavily on single points. Drop the department the scatter labels "Admin," which had the second-smallest benchmark gain and tied for the fastest usage growth, and the correlation rises to 0.517. Drop IT, at the bottom of both axes, and it falls to 0.203.
+That output is real, and the full command is in the [Sources](#sources) note below. The chart's points reproduce OpenAI's 0.34. A correlation of 0.341 means the benchmark gain accounts for about 12% of the variation in usage growth across the 19 departments. Ranked instead of measured, the correlation drops to 0.298. It also depends heavily on single points. Drop the department the scatter labels "Admin," which had the second-smallest benchmark gain and tied for the fastest usage growth, and the correlation rises to 0.517. Drop IT, last on benchmark gain and second-last on usage growth, and it falls to 0.203.
 
 The three departments whose frontier usage grew slowest on the scatter are Engineering, IT and Research. Those are the same three departments that lead the second chart in frontier use. The heaviest users grew the least. The post does not discuss this. A likely reason is that they started high, but the post does not say so either, and the desk is not going to say it for them.
 
