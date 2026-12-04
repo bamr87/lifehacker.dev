@@ -6546,3 +6546,12 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/04/the-lock-held-the-ledger-dropped-the-name/
+  - id: TOOL-049
+    kind: tool
+    title: "sops: the secrets encryptor that labels a plaintext file encrypted"
+    brief: "Fresh tool idea (2026-12-04; every TOOL item was done). Stress-test sops 3.13.3 (GitHub release binary) with age 1.2.1. Passes: rename/delete/swap/edit any value or the plaintext _unencrypted value, or forge lastmodified -> decrypt refuses (exit 25/51); wrong key exit 128. Findings: a k8s-style encrypted_regex in .sops.yaml applied to an ordinary config encrypts nothing, exit 0, and `sops filestatus` still reports {\"encrypted\":true}; ciphertext keeps each value's exact byte length and its type; key names and recipients stay plaintext; `sops edit` killed mid-edit leaves the plaintext in /tmp; removing a recipient with `rotate --rm-age` doesn't stop them decrypting the old copy in git; `--version` calls the GitHub API. Mitigations: a leaf-level ENC[ check in CI, exec-env/exec-file (FIFO) instead of decrypt-to-file, rotate the secret itself on offboarding."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/sops-honest-review/
