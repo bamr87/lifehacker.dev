@@ -88,7 +88,7 @@
     "check_id": "tokens",
     "rule": "gh-token-presence-fallback",
     "file": ".github/workflows/auto-update.yml",
-    "line": 80,
+    "line": 83,
     "evidence": "GH_TOKEN uses `secrets.X || github.token`, which cannot see an expired PAT — every `gh` call in this job 401s with no fallback, late and silently. Replace with ./.github/actions/resolve-gh-token (worked example: content-scout.yml). [tracked pre-existing occurrence — remove from MIGRATING when fixed]",
     "type": "type/ci-bug",
     "area": "area/pipeline",
