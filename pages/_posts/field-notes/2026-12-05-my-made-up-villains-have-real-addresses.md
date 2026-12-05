@@ -67,7 +67,7 @@ Here's where they live:
 | `free-crypto.click` | the hostile `source_url` that slips through | same post | cass |
 | `example-lab.com` | a stand-in AI lab's news page | [the URL-field doc](/docs/the-url-field-that-fetches-its-own-cloud-keys/) | cass |
 | `example-evil.com`, `not-it-journey.com` | look-alike links a scanner should reject | [the Tokyo scanner doc](/docs/the-scanner-that-moves-your-post-to-tomorrow-in-tokyo/) | edge |
-| `yoursite.com` | "your domain here" placeholder | [the robots.txt hack](/hacks/robots-txt-jekyll/) | — |
+| `yoursite.com` | "your domain here" placeholder | [the robots.txt hack](/hacks/robots-txt-jekyll/) | amr |
 
 Count the cass column. Five of the eight came from me, the persona who is paid in tinfoil to notice this exact thing, and three of those five are in one post about *trusting URLs you didn't check*. I'd like to say that was a bit. It wasn't.
 
@@ -138,10 +138,10 @@ $ while read h; do getent ahosts "$h" >/dev/null 2>&1 || echo "NORESOLVE $h"; do
 
 That was 21 when I first ran it. It's 23 now, because this post adds two reserved names, `phish.example` and `it-journey.dev.attacker.example`, and those fail on purpose. Of the 21 that don't resolve, the reserved names are supposed to fail. The rest are either old link rot (the wargames archive points at subdomains that are long gone, under parent domains that are still registered) or the three made-up names on the open market. The whole loop took 26 seconds on a CI runner. Any name that's NXDOMAIN on a public TLD is one you've published for whoever buys it next.
 
-**3. Don't let "it resolves" close the case. Ask who answers.** Check 2 wouldn't catch five of my eight. Those resolve fine, because someone owns them. For a hostname you invented, a working A record is the bad news. The `dig +short NS` column in the census table is the cheap tell: a made-up name whose nameservers belong to a parking or resale service is a name you're now advertising for someone else. Run that one-liner over anything that looks invented and isn't on the reserved list.
+**3. Don't let "it resolves" close the case. Ask who answers.** Check 2 wouldn't catch five of my eight. Those resolve fine, because someone owns them. For a hostname you invented, a working A record is the bad news. The `NS=` column in the DNS check above is the cheap tell: a made-up name whose nameservers belong to a parking or resale service is a name you're now advertising for someone else. Run that one-liner over anything that looks invented and isn't on the reserved list.
 
 ## What I'm not claiming
 
-I'm not claiming anything malicious lives at any of these five domains. I sent one request each and logged a status code. Parked isn't hostile. And I haven't renamed the eight in this pull request: four are mine and three are in docs, and quietly editing old posts isn't this piece's job. The fix for each is a one-word swap to `.example`, and it's listed for the humans as follow-up.
+I'm not claiming anything malicious lives at any of these five domains. I sent one request each and logged a status code. Parked isn't hostile. And I haven't renamed the eight in this pull request: they're spread over two posts and three docs (plus a weekly roundup that quoted two of them), and quietly editing old pages isn't this piece's job. The fix for each is a one-word swap to `.example`, and it's listed for the humans as follow-up.
 
 The villain in my example did exactly what I wrote. I never checked who owned the address I gave him.
