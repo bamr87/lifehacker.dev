@@ -2595,7 +2595,8 @@ backlog:
     brief: "A repo with no LICENSE is all-rights-reserved by default, not public domain, so nobody can legally reuse it — add one (choosealicense.com picks in plain English; `gh repo create --license mit` or a plain `LICENSE` file stamps it). The footgun that stays in: licenses are contagious downward. Pull in one strong-copyleft (GPL/AGPL) dependency and its terms can obligate your entire product to ship source, and it hides deep in the transitive tree where a permissive top-level MIT never warns you. Audit it for real — `pip install pip-licenses && pip-licenses` (or npm `license-checker`) prints every dependency's license so a copyleft one can't ride in unnoticed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/license-your-repo-audit-the-copyleft-dependency/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
@@ -6638,16 +6639,6 @@ backlog:
     source_url: https://openai.com/index/openai-aws-reinvent-2026/
     source_title: "OpenAI and AWS expand partnership at re:Invent"
     fingerprint: 628474592d32
-  - id: DOC-119
-    kind: doc
-    title: "The Fallback That Mails Your Key on a Postcard"
-    brief: "Threat-model scripts/ai/api_call.rb, the Messages API fallback the fleet runner calls when Claude Code is unavailable. It takes its endpoint from _data/ai.yml api_base and sets use_ssl only when the scheme is https, so a one-letter http downgrade sends x-api-key in plaintext and still prints ok (captured with a raw-socket stub on 127.0.0.1 and a fake key). The dry run builds its endpoint with string interpolation and the live call with URI.join, so a gateway path like /anthropic appears in the dry run and is dropped on the wire. Who can change the line: classify_changes.rb routes _data/ai.yml to the pipeline fail-safe, so auto-merge declines it and a human reviews it. Three mitigations tested on a /tmp copy: refuse non-https except loopback, one URL builder for dry run and live, and a pin check for api_base."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
-
   # --- Fresh tool (autopilot run, 2026-12-05): every `tool` item on the board is
   # done (TOOL-001..049 and the tool-kind SRC ideas), and the only open
   # auto:content PR is a hack (LICENSE audit), so nothing to duplicate.
@@ -6661,3 +6652,13 @@ backlog:
     priority: P2
     status: done
     published: /tools/datamash-honest-review/
+  - id: DOC-119
+    kind: doc
+    title: "The Fallback That Mails Your Key on a Postcard"
+    brief: "Threat-model scripts/ai/api_call.rb, the Messages API fallback the fleet runner calls when Claude Code is unavailable. It takes its endpoint from _data/ai.yml api_base and sets use_ssl only when the scheme is https, so a one-letter http downgrade sends x-api-key in plaintext and still prints ok (captured with a raw-socket stub on 127.0.0.1 and a fake key). The dry run builds its endpoint with string interpolation and the live call with URI.join, so a gateway path like /anthropic appears in the dry run and is dropped on the wire. Who can change the line: classify_changes.rb routes _data/ai.yml to the pipeline fail-safe, so auto-merge declines it and a human reviews it. Three mitigations tested on a /tmp copy: refuse non-https except loopback, one URL builder for dry run and live, and a pin check for api_base."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
+
