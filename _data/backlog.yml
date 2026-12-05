@@ -6653,3 +6653,12 @@ backlog:
     priority: P2
     status: done
     published: /tools/datamash-honest-review/
+  - id: POST-137
+    kind: post
+    title: "I made up eight domains for my examples. Five already have owners."
+    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
