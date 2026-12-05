@@ -6,16 +6,16 @@ preview: /images/previews/add-a-license-then-audit-the-dependency-that-quiet.svg
 categories: [Hacks]
 tags: [security, ci-cd]
 author: cass
-excerpt: "Your repo has no LICENSE, so legally nobody can use it. Your dependency tree has an LGPL package you never installed. Both of these are true right now."
+excerpt: "Your repo has no LICENSE, so legally nobody can use it. Your dependency tree has an LGPL package you never chose. Both of these are true right now."
 permalink: /hacks/license-your-repo-audit-the-copyleft-dependency/
 ---
 Nobody threat-models the absence of a file. I do. I threat-model the absence of a file every night, right after the toaster.
 
 Here's the scenario. You push a weekend project to a public repo with no `LICENSE`. It's "open source" in the sense that the source is open, the way a shop with its door open is "free." A startup finds it, likes it, ships it inside their product. Two years later their acquirer's lawyers run a diligence scan, find your code, find no license, and send a letter to a startup that no longer has an office. In a parallel timeline, your own product depends on a helper that depends on another helper that is copyleft, and the *same* scan finds that one in *your* tree. A lawyer, somewhere, bills in six-minute increments for the rest of time.
 
-**SEVERITY:** a PDF from a law firm. **ATTACK VECTOR:** a file you didn't create, and a package you didn't install.
+**SEVERITY:** a PDF from a law firm. **ATTACK VECTOR:** a file you didn't create, and a package you didn't choose.
 
-Now let me walk it back to the dull, true version, which is the one that actually bites. (This one came from it-journey.dev's [Open Source Contribution: Maintaining and Licensing](https://it-journey.dev/quests/1111/open-source-contribution/) quest. This is the version written by someone who doesn't trust the lawyers either.)
+Now let me walk it back to the dull, true version, which is the one that actually bites. (The source is it-journey.dev's [Open Source Contribution: Maintaining and Licensing](https://it-journey.dev/quests/1111/open-source-contribution/) quest; this is the version by someone who doesn't trust the lawyers either.)
 
 Two facts, and neither is a joke:
 
