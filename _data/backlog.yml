@@ -2595,7 +2595,8 @@ backlog:
     brief: "A repo with no LICENSE is all-rights-reserved by default, not public domain, so nobody can legally reuse it — add one (choosealicense.com picks in plain English; `gh repo create --license mit` or a plain `LICENSE` file stamps it). The footgun that stays in: licenses are contagious downward. Pull in one strong-copyleft (GPL/AGPL) dependency and its terms can obligate your entire product to ship source, and it hides deep in the transitive tree where a permissive top-level MIT never warns you. Audit it for real — `pip install pip-licenses && pip-licenses` (or npm `license-checker`) prints every dependency's license so a copyleft one can't ride in unnoticed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/license-your-repo-audit-the-copyleft-dependency/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
