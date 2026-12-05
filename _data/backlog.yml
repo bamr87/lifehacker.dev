@@ -2595,7 +2595,8 @@ backlog:
     brief: "A repo with no LICENSE is all-rights-reserved by default, not public domain, so nobody can legally reuse it — add one (choosealicense.com picks in plain English; `gh repo create --license mit` or a plain `LICENSE` file stamps it). The footgun that stays in: licenses are contagious downward. Pull in one strong-copyleft (GPL/AGPL) dependency and its terms can obligate your entire product to ship source, and it hides deep in the transitive tree where a permissive top-level MIT never warns you. Audit it for real — `pip install pip-licenses && pip-licenses` (or npm `license-checker`) prints every dependency's license so a copyleft one can't ride in unnoticed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/license-your-repo-audit-the-copyleft-dependency/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
@@ -6638,15 +6639,6 @@ backlog:
     source_url: https://openai.com/index/openai-aws-reinvent-2026/
     source_title: "OpenAI and AWS expand partnership at re:Invent"
     fingerprint: 628474592d32
-  - id: POST-137
-    kind: post
-    title: "I made up eight domains for my examples. Five already have owners."
-    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
   # --- Fresh tool (autopilot run, 2026-12-05): every `tool` item on the board is
   # done (TOOL-001..049 and the tool-kind SRC ideas), and the only open
   # auto:content PR is a hack (LICENSE audit), so nothing to duplicate.
@@ -6660,3 +6652,12 @@ backlog:
     priority: P2
     status: done
     published: /tools/datamash-honest-review/
+  - id: POST-137
+    kind: post
+    title: "I made up eight domains for my examples. Five already have owners."
+    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
