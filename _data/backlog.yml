@@ -6573,3 +6573,40 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-index-that-reads-yaml-by-eye/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-205
+    kind: hack
+    title: "Fan-out matrix with zero subtasks: what fromJSON('[]') does to your workflow, and the if: guard that skips it on purpose"
+    brief: "A planner job emits a JSON list, `strategy.matrix` fans it out with `fromJSON(needs.plan.outputs.subtasks)`, and on the day the planner finds nothing to do the list is `[]`. Find out what Actions really does with a zero-length matrix (run it in a scratch repo and paste the real result and message; don't assume 'skipped'). Then make the empty case deliberate: guard the fan-out job with `if: needs.plan.outputs.subtasks != '[]'` and have the aggregate job handle a skipped upstream with `if: always()` plus a check on `needs.fanout.result`. Gotchas to keep in: job outputs are strings, so `'[ ]'` with a space or a trailing newline slips past the `!= '[]'` comparison (emit the JSON compactly, e.g. with `jq -c`); and `max-parallel` does nothing about an empty list."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1011/agentic-multi-agent-orchestration-patterns/
+    source_title: "The Council of Many: Multi-Agent Orchestration Patterns"
+    fingerprint: 8c7c56087d87
+  - id: SRC-206
+    kind: hack
+    title: "docker run -it dies in CI with 'the input device is not a TTY': drop -t when nobody is watching"
+    brief: "A `docker run -it ...` line copied from a tutorial works in your terminal and fails in GitHub Actions, cron, or any `| tee` with `the input device is not a TTY`. `-t` asks for a pseudo-terminal, and there is no terminal when stdin isn't one. Fix: use `-i` alone (or neither flag) in scripts, or decide at runtime with `[ -t 0 ] && TTY=-t` and `docker run -i $TTY ...`. Gotchas to keep in: with `-t`, stdout and stderr merge into one stream and carriage returns land in your logs, so `-t` also breaks the `2> err.log` you thought you had; and `docker compose run` and `docker exec` have their own flags for this (`-T` disables the TTY for compose), so the fix differs by command. Reproduce with `echo hi | docker run -it --rm alpine cat`, then the `-i` version."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-08-security-specialist-1000/
+    source_title: "Quest Report: Security Specialist L1000 (2026-07-08)"
+    fingerprint: 79c5235cbf38
+  - id: SRC-207
+    kind: hack
+    title: "Your race-condition test passes with the lock deleted: sabotage it first, and the sleep that makes it able to fail"
+    brief: "A concurrency test that runs 50 threads and asserts 'no double claim' can pass 20 runs out of 20 with the lock removed, because the check and the write finish so fast the threads never interleave. Before you trust the test, sabotage it: delete the lock, confirm it goes red, then put the lock back. If it stays green with the lock gone, widen the window with a `time.sleep(0.001)` (or a `threading.Barrier`) between the read and the write so a real race can happen. Gotchas to keep in: the sleep belongs in the test seam, not in production code; a test that stubs the lock with `threading.Lock()` proves your bookkeeping, not your real lock (a git push, a database row); and run the sabotaged version in a loop (`pytest --count=50` with pytest-repeat, or a shell `for`) so you see a failure rate, not one lucky run."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-08-security-specialist-1000/
+    source_title: "Quest Report: Security Specialist L1000 (2026-07-08)"
+    fingerprint: 250b0a46990f
