@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T21:40:51Z",
-  "date": "2026-12-04",
-  "weekday": "fri",
+  "generated_at": "2026-12-05T21:41:25Z",
+  "date": "2026-12-05",
+  "weekday": "sat",
   "recency_days": 14,
   "max_proposals_per_run": 3,
   "wander_slots": 1,
@@ -54,47 +54,6 @@
         "gpt",
         "model releases",
         "research"
-      ],
-      "include": [
-
-      ],
-      "exclude": [
-
-      ],
-      "max_items": 2
-    },
-    {
-      "id": "deepmind-blog",
-      "name": "Google DeepMind blog",
-      "url": "https://deepmind.google/discover/blog/",
-      "type": "html",
-      "trust": "primary",
-      "frequency": "weekdays",
-      "topics": [
-        "gemini",
-        "model releases",
-        "research"
-      ],
-      "include": [
-
-      ],
-      "exclude": [
-
-      ],
-      "max_items": 2
-    },
-    {
-      "id": "simonwillison",
-      "name": "Simon Willison's weblog",
-      "url": "https://simonwillison.net/",
-      "type": "html",
-      "trust": "reputable",
-      "frequency": "weekly",
-      "weekday": "fri",
-      "topics": [
-        "llm tooling",
-        "model reviews",
-        "prompt injection"
       ],
       "include": [
 
