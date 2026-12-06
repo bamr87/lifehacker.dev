@@ -2607,7 +2607,8 @@ backlog:
     brief: "MAJOR.MINOR.PATCH is a promise — breaking changes bump MAJOR, features bump MINOR, fixes bump PATCH — and a dependency that ships a breaking change as a 'patch' is the bug you feel three deploys later. The footgun that stays in: the default `^1.2.3` caret range in package.json auto-installs any newer 1.x, so a lockfile-less `npm install` on a fresh machine silently pulls a different minor than your teammate's — and the part everyone gets wrong, `^0.2.3` does NOT allow 0.3.0, because below 1.0 the caret pins to the leftmost non-zero digit (0.x means 'no stability promised'). Commit the lockfile, run `npm ci`, and read the range operator before you trust it. Reproducible with `npm install <pkg>@^0.2.0` and checking what actually landed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/semver-caret-range-zero-x-lies/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
@@ -6682,7 +6683,8 @@ backlog:
     brief: "The fleet claims work by pushing a git ref with `--force-with-lease=ref:` (create only if absent), documented in 'The Lock With No Lock Server'. it-journey's version of the same pattern notes the hole: if two runners push the SAME commit, the second gets `Everything up-to-date` and exit 0, so both think they hold the lease. Check whether lifehacker's lease mints a unique commit per attempt, reproduce the tie against a local bare repo (two clones, same HEAD, both push), and paste the real exit codes. Also audit the two quieter failures the sister page shows: a `2>/dev/null` on the push turns a network or permission error into 'someone else has it', and a `|| true` on release leaves a dead runner's lease standing forever. Only real output; if ours is already safe, say so and show the line that makes it safe."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/06/two-runners-one-lease-both-won/
     source: content-scout
     source_url: https://it-journey.dev/quests/1000/self-operating-website-03-the-war-machine/
     source_title: "The War Machine: Dispatch, Leasing, and a Fifty-Case Simulation"
@@ -6710,15 +6712,6 @@ backlog:
     source_title: "Kubernetes Fundamentals (Level 1001 quest)"
     fingerprint: a9a0f3abe7b6
 
-  - id: TOOL-051
-    kind: tool
-    title: "shred: the file wiper that overwrites in place on a filesystem that doesn't"
-    brief: "Fresh tool idea (2026-12-06; every TOOL item was done). Stress-test shred on Ubuntu 26.04: default /usr/bin/shred is uutils 0.10.0, GNU 9.7 ships as gnushred. Loopback ext4/xfs/btrfs images, grep the raw image after shred -u. Passes: ext4 and xfs clean. Findings: btrfs (CoW) keeps every copy, inline and 64 KiB, both impls, exit 0; no -u leaves a 4096-byte noise file; sed -i rewrites to a new inode so the old plaintext survives shred on ext4; git's staged copy survives; uutils refuses block devices ('Not a file', uutils#15873) while gnushred wipes the device. Mitigations: LUKS (raw image never holds plaintext), tmpfs for transient secrets, device-level gnushred for retired disks."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /tools/shred-honest-review/
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -6746,3 +6739,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50785466
     source_title: "Mid-conversation system instructions in the Gemini API"
     fingerprint: 071a81ed584f
+  - id: TOOL-051
+    kind: tool
+    title: "shred: the file wiper that overwrites in place on a filesystem that doesn't"
+    brief: "Fresh tool idea (2026-12-06; every TOOL item was done). Stress-test shred on Ubuntu 26.04: default /usr/bin/shred is uutils 0.10.0, GNU 9.7 ships as gnushred. Loopback ext4/xfs/btrfs images, grep the raw image after shred -u. Passes: ext4 and xfs clean. Findings: btrfs (CoW) keeps every copy, inline and 64 KiB, both impls, exit 0; no -u leaves a 4096-byte noise file; sed -i rewrites to a new inode so the old plaintext survives shred on ext4; git's staged copy survives; uutils refuses block devices ('Not a file', uutils#15873) while gnushred wipes the device. Mitigations: LUKS (raw image never holds plaintext), tmpfs for transient secrets, device-level gnushred for retired disks."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/shred-honest-review/
