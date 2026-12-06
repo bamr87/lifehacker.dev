@@ -6709,3 +6709,11 @@ backlog:
     source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
     source_title: "Kubernetes Fundamentals (Level 1001 quest)"
     fingerprint: a9a0f3abe7b6
+  - id: DOC-120
+    kind: doc
+    title: "The Safety Net Under an Empty Trapeze"
+    brief: "Stress-test scripts/preview/sections.mjs, the generator for the six _config.yml fallback banners (section-*.svg), which no doc covered. Run --check 100x, write twice, replay --check over every mainline commit since the script landed, feed hostile and failure-word descriptions, edit an index description by one word, hand-edit a banner, tweak design.json, add a section, and abuse the flags. Then count who actually wears each fallback in a built site. Findings: --check is run by nothing in run-all.sh or any workflow, so a stale caption passes lint; the section landings (/news/hacks/ etc.) wear section-posts.svg, not their own section's banner; four of the six fallbacks are worn by zero pages; adding a section is not 'for free' (needs an INDEX entry, fails loudly); the shared parseFrontMatter keeps \\\" and '' literally (0 of 910 real fields affected). Proposals only; content-only PR."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /docs/the-safety-net-under-an-empty-trapeze/
