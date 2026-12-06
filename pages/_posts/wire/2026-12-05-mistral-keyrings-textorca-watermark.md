@@ -1,5 +1,5 @@
 ---
-title: "Mistral's new text watermark beats Google's SynthID by 35 to 39 points on Mistral's own test; the proofs are 'machine-checked in Lean', and the post links neither the proofs nor the code"
+title: "Mistral's new text watermark beats SynthID by 35 to 39 points on Mistral's own test; the 'machine-checked' proofs aren't linked"
 description: "Mistral's Keyrings watermark tops SynthID on Mistral's own English test. The Lean proofs and code aren't linked, and API marking is off by default."
 date: 2026-12-05
 preview: /images/previews/mistral-s-new-text-watermark-beats-google-s-synthi.svg
