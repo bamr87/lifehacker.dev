@@ -6662,3 +6662,13 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
+  - id: DOC-119
+    kind: doc
+    title: "The Fallback That Mails Your Key on a Postcard"
+    brief: "Threat-model scripts/ai/api_call.rb, the Messages API fallback the fleet runner calls when Claude Code is unavailable. It takes its endpoint from _data/ai.yml api_base and sets use_ssl only when the scheme is https, so a one-letter http downgrade sends x-api-key in plaintext and still prints ok (captured with a raw-socket stub on 127.0.0.1 and a fake key). The dry run builds its endpoint with string interpolation and the live call with URI.join, so a gateway path like /anthropic appears in the dry run and is dropped on the wire. Who can change the line: classify_changes.rb routes _data/ai.yml to the pipeline fail-safe, so auto-merge declines it and a human reviews it. Three mitigations tested on a /tmp copy: refuse non-https except loopback, one URL builder for dry run and live, and a pin check for api_base."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
+
