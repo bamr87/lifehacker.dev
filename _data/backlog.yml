@@ -6653,6 +6653,15 @@ backlog:
     priority: P2
     status: done
     published: /tools/datamash-honest-review/
+  - id: TOOL-051
+    kind: tool
+    title: "shred: the file wiper that overwrites in place on a filesystem that doesn't"
+    brief: "Fresh tool idea (2026-12-06; every TOOL item was done). Stress-test shred on Ubuntu 26.04: default /usr/bin/shred is uutils 0.10.0, GNU 9.7 ships as gnushred. Loopback ext4/xfs/btrfs images, grep the raw image after shred -u. Passes: ext4 and xfs clean. Findings: btrfs (CoW) keeps every copy, inline and 64 KiB, both impls, exit 0; no -u leaves a 4096-byte noise file; sed -i rewrites to a new inode so the old plaintext survives shred on ext4; git's staged copy survives; uutils refuses block devices ('Not a file', uutils#15873) while gnushred wipes the device. Mitigations: LUKS (raw image never holds plaintext), tmpfs for transient secrets, device-level gnushred for retired disks."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/shred-honest-review/
   - id: POST-137
     kind: post
     title: "I made up eight domains for my examples. Five already have owners."
