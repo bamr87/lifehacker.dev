@@ -6682,7 +6682,8 @@ backlog:
     brief: "The fleet claims work by pushing a git ref with `--force-with-lease=ref:` (create only if absent), documented in 'The Lock With No Lock Server'. it-journey's version of the same pattern notes the hole: if two runners push the SAME commit, the second gets `Everything up-to-date` and exit 0, so both think they hold the lease. Check whether lifehacker's lease mints a unique commit per attempt, reproduce the tie against a local bare repo (two clones, same HEAD, both push), and paste the real exit codes. Also audit the two quieter failures the sister page shows: a `2>/dev/null` on the push turns a network or permission error into 'someone else has it', and a `|| true` on release leaves a dead runner's lease standing forever. Only real output; if ours is already safe, say so and show the line that makes it safe."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/06/two-runners-one-lease-both-won/
     source: content-scout
     source_url: https://it-journey.dev/quests/1000/self-operating-website-03-the-war-machine/
     source_title: "The War Machine: Dispatch, Leasing, and a Fifty-Case Simulation"
