@@ -2607,7 +2607,8 @@ backlog:
     brief: "MAJOR.MINOR.PATCH is a promise — breaking changes bump MAJOR, features bump MINOR, fixes bump PATCH — and a dependency that ships a breaking change as a 'patch' is the bug you feel three deploys later. The footgun that stays in: the default `^1.2.3` caret range in package.json auto-installs any newer 1.x, so a lockfile-less `npm install` on a fresh machine silently pulls a different minor than your teammate's — and the part everyone gets wrong, `^0.2.3` does NOT allow 0.3.0, because below 1.0 the caret pins to the leftmost non-zero digit (0.x means 'no stability promised'). Commit the lockfile, run `npm ci`, and read the range operator before you trust it. Reproducible with `npm install <pkg>@^0.2.0` and checking what actually landed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/semver-caret-range-zero-x-lies/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
