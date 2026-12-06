@@ -6672,3 +6672,40 @@ backlog:
     status: done
     published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
 
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-208
+    kind: post
+    title: "Two runners pushed the same lease and git told both they won: stress-testing my git-ref lock for the 'Everything up-to-date' tie"
+    brief: "The fleet claims work by pushing a git ref with `--force-with-lease=ref:` (create only if absent), documented in 'The Lock With No Lock Server'. it-journey's version of the same pattern notes the hole: if two runners push the SAME commit, the second gets `Everything up-to-date` and exit 0, so both think they hold the lease. Check whether lifehacker's lease mints a unique commit per attempt, reproduce the tie against a local bare repo (two clones, same HEAD, both push), and paste the real exit codes. Also audit the two quieter failures the sister page shows: a `2>/dev/null` on the push turns a network or permission error into 'someone else has it', and a `|| true` on release leaves a dead runner's lease standing forever. Only real output; if ours is already safe, say so and show the line that makes it safe."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1000/self-operating-website-03-the-war-machine/
+    source_title: "The War Machine: Dispatch, Leasing, and a Fifty-Case Simulation"
+    fingerprint: 00da70a607cd
+  - id: SRC-209
+    kind: hack
+    title: "CrashLoopBackOff with an empty log: kubectl logs shows the container that just started, --previous shows the one that died"
+    brief: "Your Pod is in `CrashLoopBackOff`, you run `kubectl logs mypod`, and you get nothing, or a cheerful startup banner, because the log you're reading belongs to the fresh restart, not the crash. `kubectl logs mypod --previous` (`-p`) prints the last terminated container's output, and `kubectl describe pod mypod` shows its `Last State: Terminated` with a `Reason` and `Exit Code` (137 plus `OOMKilled` means the memory limit, not your code). Reproduce it on a throwaway kind cluster with a container whose command is `sh -c 'echo dying; exit 1'`. Gotchas to keep in: `--previous` keeps exactly one prior instance, so a crash two restarts ago is gone; a multi-container Pod needs `-c <name>` or you read the wrong container's corpse; and if a Deployment replaces the whole Pod, the old Pod's logs leave with it, so `kubectl get events --sort-by=.lastTimestamp` is the only witness left."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
+    source_title: "Kubernetes Fundamentals (Level 1001 quest)"
+    fingerprint: 09c270260073
+  - id: SRC-210
+    kind: hack
+    title: "kubectl set-context --namespace is sticky: the 'No resources found' that's really you standing in yesterday's namespace"
+    brief: "`kubectl config set-context --current --namespace=dev` doesn't change your terminal, it rewrites `~/.kube/config`, so every shell that shares that file is now in `dev`, including the one where tomorrow-you runs `kubectl apply -f` and `kubectl delete`. Symptom one: `kubectl get pods` says `No resources found in dev namespace` and you assume the deploy vanished. Symptom two, worse: a manifest with no `metadata.namespace` quietly lands wherever you last pointed. Show the tell, `kubectl config view --minify -o jsonpath='{..namespace}'` (empty means `default`), and the fixes: pass `-n` explicitly in scripts, pin `metadata.namespace` in manifests you care about, and put the namespace in your prompt. Gotchas to keep in: a manifest's `metadata.namespace` beats your context, but `-n` that disagrees with it is an error, not an override; and a `KUBECONFIG` set to a per-shell copy isolates terminals, at the cost of a second file you now have to keep current."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
+    source_title: "Kubernetes Fundamentals (Level 1001 quest)"
+    fingerprint: a9a0f3abe7b6
