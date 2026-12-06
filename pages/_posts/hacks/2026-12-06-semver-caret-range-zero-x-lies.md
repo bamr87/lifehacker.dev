@@ -40,7 +40,7 @@ So the caret is the default, and nobody types it on purpose. Here's what it, the
 Three things in that table matter:
 
 - **`^1.2.3` accepts 1.99.0.** That's ninety-seven minor releases you agreed to in advance. If the maintainer slips a breaking change into a minor, the caret installs it anyway, because the caret trusts the version number and not the code.
-- **`^0.2.3` refuses 0.3.0.** Below 1.0, the caret pins to the leftmost *non-zero* digit, so `^0.2.3` behaves exactly like `~0.2.3`. The semver spec says 0.x means "anything may change at any time," and npm treats every 0.x minor as if it were a major. If you expected `^0.2.3` to float like `^1.2.3` does, you're wrong, and the result is that you never receive the 0.3.0 fix.
+- **`^0.2.3` refuses 0.3.0.** Below 1.0, the caret pins to the leftmost *non-zero* digit, so `^0.2.3` behaves exactly like `~0.2.3`. The semver spec says 0.x means "anything may change at any time," and npm treats every 0.x minor as if it were a major. If you expected `^0.2.3` to float like `^1.2.3` does, so did I, and that expectation is how you never receive the 0.3.0 fix.
 - **`^0.0.3` accepts nothing but 0.0.3 itself.** Not even `0.0.3-beta.1` (I checked: `false`). It's an exact pin dressed up as a range.
 
 ### The 10,000-case gauntlet
