@@ -6342,7 +6342,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/mistral-keyrings-textorca-watermark/
     source: wire-scout
     source_url: https://mistral.ai/news/keyrings-textorca-watermark/
     source_title: "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding"
@@ -6652,6 +6653,15 @@ backlog:
     priority: P2
     status: done
     published: /tools/datamash-honest-review/
+  - id: POST-137
+    kind: post
+    title: "I made up eight domains for my examples. Five already have owners."
+    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
   - id: DOC-119
     kind: doc
     title: "The Fallback That Mails Your Key on a Postcard"
@@ -6662,12 +6672,3 @@ backlog:
     status: done
     published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
 
-  - id: POST-137
-    kind: post
-    title: "I made up eight domains for my examples. Five already have owners."
-    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
