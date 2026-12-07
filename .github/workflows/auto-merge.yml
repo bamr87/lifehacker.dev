@@ -23,11 +23,14 @@ name: auto-merge
 
 on:
   workflow_run:
-    workflows: [pipeline]
+    # Both, because the sweep needs EVERY check green and site-quality usually
+    # finishes 2-3 minutes after pipeline. On pipeline alone the sweep saw a
+    # pending check, skipped, and nothing fired again when it passed (#943).
+    workflows: [pipeline, site-quality]
     types: [completed]
   schedule:
-    # Backstop sweep only. The workflow_run trigger above already fires at every
-    # moment a PR can newly turn green (pipeline completion), so a */30 cron was
+    # Backstop sweep only. The workflow_run triggers above already fire when the
+    # slow checks finish, the moment a PR can newly turn green, so a */30 cron was
     # ≥85% no-op (~250 runs/5 days for ~6 bot PRs/day). 6/day catches stragglers.
     - cron: '13 6 * * *'  # daily backstop (was every 4h); workflow_run covers real events
   workflow_dispatch:

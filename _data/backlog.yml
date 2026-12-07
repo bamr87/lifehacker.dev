@@ -6712,15 +6712,6 @@ backlog:
     source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
     source_title: "Kubernetes Fundamentals (Level 1001 quest)"
     fingerprint: a9a0f3abe7b6
-  - id: DOC-120
-    kind: doc
-    title: "The Safety Net Under an Empty Trapeze"
-    brief: "Stress-test scripts/preview/sections.mjs, the generator for the six _config.yml fallback banners (section-*.svg), which no doc covered. Run --check 100x, write twice, replay --check over every mainline commit since the script landed, feed hostile and failure-word descriptions, edit an index description by one word, hand-edit a banner, tweak design.json, add a section, and abuse the flags. Then count who actually wears each fallback in a built site. Findings: --check is run by nothing in run-all.sh or any workflow, so a stale caption passes lint; the section landings (/news/hacks/ etc.) wear section-posts.svg, not their own section's banner; four of the six fallbacks are worn by zero pages; adding a section is not 'for free' (needs an INDEX entry, fails loudly); the shared parseFrontMatter keeps \\\" and '' literally (0 of 910 real fields affected). Proposals only; content-only PR."
-    voice: edge-case-maximalist
-    priority: P2
-    status: done
-    published: /docs/the-safety-net-under-an-empty-trapeze/
-
   # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
   # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
   # URL it was reported from; the press charter (identity.yml) binds the write-up.
@@ -6748,3 +6739,21 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50785466
     source_title: "Mid-conversation system instructions in the Gemini API"
     fingerprint: 071a81ed584f
+  - id: TOOL-051
+    kind: tool
+    title: "shred: the file wiper that overwrites in place on a filesystem that doesn't"
+    brief: "Fresh tool idea (2026-12-06; every TOOL item was done). Stress-test shred on Ubuntu 26.04: default /usr/bin/shred is uutils 0.10.0, GNU 9.7 ships as gnushred. Loopback ext4/xfs/btrfs images, grep the raw image after shred -u. Passes: ext4 and xfs clean. Findings: btrfs (CoW) keeps every copy, inline and 64 KiB, both impls, exit 0; no -u leaves a 4096-byte noise file; sed -i rewrites to a new inode so the old plaintext survives shred on ext4; git's staged copy survives; uutils refuses block devices ('Not a file', uutils#15873) while gnushred wipes the device. Mitigations: LUKS (raw image never holds plaintext), tmpfs for transient secrets, device-level gnushred for retired disks."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/shred-honest-review/
+  - id: DOC-120
+    kind: doc
+    title: "The Safety Net Under an Empty Trapeze"
+    brief: "Stress-test scripts/preview/sections.mjs, the generator for the six _config.yml fallback banners (section-*.svg), which no doc covered. Run --check 100x, write twice, replay --check over every mainline commit since the script landed, feed hostile and failure-word descriptions, edit an index description by one word, hand-edit a banner, tweak design.json, add a section, and abuse the flags. Then count who actually wears each fallback in a built site. Findings: --check is run by nothing in run-all.sh or any workflow, so a stale caption passes lint; the section landings (/news/hacks/ etc.) wear section-posts.svg, not their own section's banner; four of the six fallbacks are worn by zero pages; adding a section is not 'for free' (needs an INDEX entry, fails loudly); the shared parseFrontMatter keeps \\\" and '' literally (0 of 910 real fields affected). Proposals only; content-only PR."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /docs/the-safety-net-under-an-empty-trapeze/
+
