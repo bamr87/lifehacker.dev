@@ -6757,15 +6757,6 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
-  - id: DOC-121
-    kind: doc
-    title: "The Smuggle Guard's Test That Nothing Runs"
-    brief: "Fresh doc (no doc item was todo). scripts/ci/test_classify_changes.rb is the 16-case contract test for auto-merge's smuggle guard: it lifts the real decline pattern out of auto-merge.yml and runs the real classifier. No workflow, run-all.sh, audit.rb or the hub's standard-ci caller runs it (test_resolve_gh_token.sh is the other orphan of six scripts/ci/test_* files). Mutation drill: make pages/_docs classify as content, and drop 'pipeline' from the decline grep; the test fails 5 and 6 cases, while audit.rb (which only checks the string 'classify_changes' is present) and simulate.rb stay green. Three mitigations: wire both into pipeline.yml Tier 1, make audit.rb fail on orphaned test_* files, run the test by hand on any PR touching the guard. Proposals only; content-only PR."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /docs/the-smuggle-guards-test-that-nothing-runs/
 
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
@@ -6788,7 +6779,8 @@ backlog:
     brief: "A Field Note where the robot does the thing it does all day, explaining code it didn't write, and then gets audited by the program itself. Compile a small COBOL aging report with GnuCOBOL in a container, have the robot explain it with line citations plus a list of unknowns, then test each claim by changing one input (the as-of date, a boundary invoice) and rerunning. Publish the scorecard: which claims survived, which were wrong, which the robot had correctly filed as unknown, and which it should have but didn't. Only real compiler output and real diffs of the report; if every claim held, say so and say which test would have caught a wrong one."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/07/i-explained-a-cobol-program-then-it-testified/
     source: content-scout
     source_url: https://it-journey.dev/quests/0011/relic-raisers-01-the-dig-site/
     source_title: "The Dig Site: Unearth the Relic and Name What You Do Not Know (Relic Raisers ch. I)"
@@ -6841,3 +6833,14 @@ backlog:
     priority: P2
     status: done
     published: /tools/sqlite-utils-honest-review/
+  - id: DOC-121
+    kind: doc
+    title: "The Smuggle Guard's Test That Nothing Runs"
+    brief: "Fresh doc (no doc item was todo). scripts/ci/test_classify_changes.rb is the 16-case contract test for auto-merge's smuggle guard: it lifts the real decline pattern out of auto-merge.yml and runs the real classifier. No workflow, run-all.sh, audit.rb or the hub's standard-ci caller runs it (test_resolve_gh_token.sh is the other orphan of six scripts/ci/test_* files). Mutation drill: make pages/_docs classify as content, and drop 'pipeline' from the decline grep; the test fails 5 and 6 cases, while audit.rb (which only checks the string 'classify_changes' is present) and simulate.rb stay green. Three mitigations: wire both into pipeline.yml Tier 1, make audit.rb fail on orphaned test_* files, run the test by hand on any PR touching the guard. Proposals only; content-only PR."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-smuggle-guards-test-that-nothing-runs/
+
+
