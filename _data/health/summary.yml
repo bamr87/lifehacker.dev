@@ -1,16 +1,16 @@
-generated_at: '2026-12-06T07:56:27Z'
-queue_size: 14
+generated_at: '2026-12-07T07:55:41Z'
+queue_size: 13
 by_severity:
   sev2: 1
-  sev3: 10
+  sev3: 9
   sev4: 3
 by_type:
   type/content-bug: 1
-  type/ci-bug: 10
+  type/ci-bug: 9
   type/other: 2
   type/link-rot: 1
 by_route:
-  local: 13
+  local: 12
   upstream: 1
 top:
 - severity: sev2
@@ -40,11 +40,6 @@ top:
   repo: bamr87/lifehacker.dev
 - severity: sev3
   type: type/ci-bug
-  title: "[sev3] ci-bug: gh-token-presence-fallback (.github/workflows/content-factory.yml)"
-  score: 1.4
-  repo: bamr87/lifehacker.dev
-- severity: sev3
-  type: type/ci-bug
   title: "[sev3] ci-bug: gh-token-presence-fallback (.github/workflows/loop-tuner.yml)"
   score: 1.4
   repo: bamr87/lifehacker.dev
@@ -61,6 +56,11 @@ top:
 - severity: sev3
   type: type/ci-bug
   title: "[sev3] ci-bug: gh-token-presence-fallback (.github/workflows/weekly-epic.yml)"
+  score: 1.4
+  repo: bamr87/lifehacker.dev
+- severity: sev3
+  type: type/ci-bug
+  title: "[sev3] ci-bug: gh-token-presence-fallback (.github/workflows/wire-scout.yml)"
   score: 1.4
   repo: bamr87/lifehacker.dev
 analytics_stale: true
