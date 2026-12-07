@@ -6748,6 +6748,15 @@ backlog:
     priority: P2
     status: done
     published: /tools/shred-honest-review/
+  - id: TOOL-052
+    kind: tool
+    title: "sqlite-utils: the CSV-to-SQLite loader that commits half your import and calls the other half an error"
+    brief: "Fresh tool idea (2026-12-07; every TOOL item was done). Stress-test sqlite-utils 4.2.2 (pipx, Ubuntu 26.04). Passes: SQL-injection/newline/emoji identifiers quoted, BOM/CRLF/quoted commas clean, 20 concurrent writers, kill -9 leaves integrity ok. Findings: default type detection turns zip 02134 into 2134; one N/A on row 100,000 makes the column TEXT so score > 50 returns 51,544 not 47,419; appends skip type checks (n/a in an INTEGER column, exit 0); failed loads commit every batch before the failure (500 of 1,000 rows; batch size capped at 999/columns); JSON schema from first batch, and the suggested --alter rerun doubles rows (250 for 150 ids); ids above 2^63 merge; 50 writers leak 19,100 rows from a 'database is locked' failure; detection inserts TEXT then transforms, so a killed load is all TEXT; --strict on a new table is defeated by detection. Fix: create-table --strict + scratch file + mv."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/sqlite-utils-honest-review/
   - id: DOC-120
     kind: doc
     title: "The Safety Net Under an Empty Trapeze"
