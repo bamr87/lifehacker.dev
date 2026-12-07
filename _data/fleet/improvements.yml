@@ -473,7 +473,7 @@ improvements:
     metric: runs.fail_rate
     baseline: 5.4
     direction: down
-    status: regressed
+    status: verified
     note: >-
       Measurement correction, like 2026-08-10-recurring-parser. Baseline 5.4 =
       8/149, of which 6 were `cancelled` supersessions; corrected same-window
@@ -498,6 +498,15 @@ improvements:
       the `secrets.FLEET_TOKEN || github.token` fallback that lint_tokens
       tracks. Migrating it needs a workflows-scope push, which this lane must
       not make.
+      2026-12-07 verdict — VERIFIED (regression resolved): runs.fail_rate 5.9
+      -> 4.3 (6/140), below the 5.4 baseline. Cause (a) is fixed, and its
+      entry 2026-10-26-constitution-oneline verifies this run (markdown-oneline
+      25.0 -> 0.0; pipeline 0/13). Cause (b) is gone: content-factory and
+      Release have 0 failures in the window. 5 of the 6 remaining failures are
+      `Dependabot Updates` security-update jobs for npm/bundler, ecosystems
+      that .github/dependabot.yml leaves out on purpose (UPS-QA-41). That is a
+      dependency-policy question for a human, not a loop defect. The sixth is
+      one auto-update run.
   - id: 2026-10-19-factory-slowest-median
     date: 2026-10-19
     pr: 718
@@ -528,7 +537,7 @@ improvements:
     metric: runs.by_workflow.markdown-oneline.fail_rate
     baseline: 25.0
     direction: down
-    status: pending
+    status: verified
     note: >-
       markdown-oneline failed 2/8 (25.0%) and pipeline failed 2/12 (16.7%),
       all on #733's PR and its push to main. Root cause: the governance kit
@@ -540,3 +549,61 @@ improvements:
       unchanged. Upstream follow-up: bamr87/bamr87 templates/governance/
       seeds the same wrapped text fleet-wide. Secondary metric to watch:
       runs.fail_rate (5.9).
+      2026-12-07 verdict — VERIFIED: markdown-oneline fail_rate 25.0 -> 0.0
+      (0/14), pipeline 0/13, runs.fail_rate 5.9 -> 4.3.
+
+  # --- loop-tuner 2026-12-07: tool/post/doc lanes starved again ----------------
+  # backlog.todo_by_kind was hack=138, tool=0, post=0, doc=0. The factory had
+  # already started improvising unmeasured ideas inline (TOOL-051's brief opens
+  # "Fresh tool idea … every TOOL item was done"). Promoted two harvested,
+  # deduplicated `## Backlog ideas` per starved lane (harvest_ideas.rb listed 57
+  # candidates). Metadata only; no check, gate or workflow touched.
+  - id: 2026-12-07-destarve-tool
+    date: 2026-12-07
+    pr: 950
+    metric: backlog.todo_by_kind.tool
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Promoted TOOL-052 (actionlint, PR #925) and TOOL-053 (qsv/xsv, PR #935).
+      todo_by_kind.tool 0 -> 2 on the same tree; starved_kinds drops `tool`.
+  - id: 2026-12-07-destarve-post
+    date: 2026-12-07
+    pr: 950
+    metric: backlog.todo_by_kind.post
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Promoted POST-138 (uutils coreutils on Ubuntu 26.04, PR #943) and
+      POST-139 (deny-list vs allow-list gates, PR #934). todo_by_kind.post
+      0 -> 2; starved_kinds drops `post`.
+  - id: 2026-12-07-destarve-doc
+    date: 2026-12-07
+    pr: 950
+    metric: backlog.todo_by_kind.doc
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Promoted DOC-121 (dry-run paths vs real paths in scripts/, PR #937) and
+      DOC-122 (local vs remote CAS, a correction companion, PR #944).
+      todo_by_kind.doc 0 -> 2; starved_kinds is now empty (growable_todo
+      138 -> 144). This keeps recurring (07-03, 07-06, 07-13, 08-10, now):
+      content-scout refills the non-hack kinds more slowly than the factory
+      uses them. Watch whether a structural refill is needed; not tried here.
+  - id: 2026-12-07-site-quality-median
+    date: 2026-12-07
+    pr: 950
+    metric: runs.slowest_median_sec
+    baseline: 399
+    direction: down
+    status: abandoned
+    note: >-
+      The trend regression 291 -> 399 is site-quality over n=4 PR runs (p90
+      418s). It is not a required check, its fresh-theme build is deliberate
+      (production serves the theme's main branch), and any change would be a
+      workflow edit (workflows scope, devops-manager's lane). The required
+      path is unaffected: pipeline median 289s. Not re-tried unless
+      site-quality starts gating merges or keeps this median over more runs.
