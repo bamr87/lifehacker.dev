@@ -17,7 +17,11 @@ One build, four tiers, each gating the next so feedback is fast and the build's 
 ```
 TIER 1  fast         ── ruby scripts/devops/audit.rb   (pipeline wiring + guardrails)
         (no build,      ruby scripts/sim/simulate.rb   (E2E contract: 15 scenarios)
-         seconds)       ruby scripts/ci/test_auto_update_gate.rb
+         seconds)       ruby scripts/ci/test_auto_update_sweep.rb
+                                                       (auto-update's sweep, executed: a refused push)
+                        ruby scripts/ci/test_usage_report.rb
+                                                       (failed AI calls are visible and labelled)
+                        ruby scripts/ci/test_auto_update_gate.rb
                                                        (auto-update's Gate, executed: 4 token states)
                         └▶ if this is red, stop before paying for a build
             │
@@ -124,8 +128,8 @@ A daily, opt-in loop that generates content, reviews it, tests the live site, an
 | `content-factory.yml` | daily cron, manual | `CONTENT_FACTORY_ENABLED` + key | One `grow-lifehacker` run per collection → one `auto:content` PR each. |
 | `weekly-epic.yml` | weekly cron (Mon, before the factory), manual | `WEEKLY_EPIC_ENABLED` + key | One `weekly-epic` run → the illustrated recap of the prior week's publications, `_data/top_story.yml` repointed → one `auto:content` + `weekly-epic` PR that becomes the homepage hero on merge. |
 | `content-review` (in `pipeline.yml`) | content PRs | key | The `content-reviewer` agent improves the draft and backlogs bigger ideas. |
-| `auto-merge.yml` | after `pipeline`, sweep, manual | `AUTO_MERGE_ENABLED` | Squash-merges green `auto:content` PRs — **only** content-only diffs (the smuggle guard refuses deps/pipeline). |
-| `auto-update.yml` | after `pipeline`, sweep, manual | `AUTO_UPDATE_ENABLED` + `FLEET_TOKEN` | Merges `main` into each open `auto:content` PR in a runner (where the `_data/backlog.yml` `merge=backlog` driver actually fires — GitHub's merge button never runs it) and pushes, so colliding siblings stay mergeable. Real conflicts, duplicate backlog ids, and any merge that fails `lint_artifacts.rb` → `needs-human`, never pushed. Its `Gate` tests the token's **validity**, not merely its presence: a `FLEET_TOKEN` that is set but rejected fails the run with an `::error::` naming expiry, instead of passing the gate and dying in `Checkout` with `could not read Username`. `scripts/ci/test_auto_update_gate.rb` executes that Gate through all four token states in Tier 1. |
+| `auto-merge.yml` | after `pipeline` and `site-quality`, sweep, manual | `AUTO_MERGE_ENABLED` | Squash-merges green `auto:content` PRs — **only** content-only diffs (the smuggle guard refuses deps/pipeline). |
+| `auto-update.yml` | after `pipeline`, sweep, manual | `AUTO_UPDATE_ENABLED` + `FLEET_TOKEN` | Merges `main` into each open `auto:content` PR in a runner (where the `_data/backlog.yml` `merge=backlog` driver actually fires — GitHub's merge button never runs it) and pushes, so colliding siblings stay mergeable. Real conflicts, duplicate backlog ids, and any merge that fails `lint_artifacts.rb` → `needs-human`, never pushed. Its `Gate` tests the token's **validity**, not merely its presence: a `FLEET_TOKEN` that is set but rejected fails the run with an `::error::` naming expiry, instead of passing the gate and dying in `Checkout` with `could not read Username`. `scripts/ci/test_auto_update_gate.rb` executes that Gate through all four token states in Tier 1. A push refused because the PR merged mid-sweep is skipped without recreating the branch; any other refused push fails the run, but only after the remaining PRs are synced (`scripts/ci/test_auto_update_sweep.rb`). |
 | `auto-fix.yml` | `pipeline` failure | `AUTO_FIX_ENABLED` + key | `fleet-bugfix` attempts a content-only fix; after 3 tries, labels `needs-human`. |
 
 **The smuggle guard** is the load-bearing safety: `auto-merge.yml` re-classifies every candidate PR's diff and declines (labels `needs-human`) anything touching `deps`/`pipeline`, even if it's labeled `auto:content`. Each file is classified on its own, so a human-gated file (an agency tree, `docs/`, `features/`, or a `pages/_docs/` or promoted-agency page) reads as the fail-safe `pipeline` and is declined even beside content. So auto-merge can only ever ship pure content; dependency, pipeline, workflow, doc and agency changes are **always** human-gated (amendment 0005). `scripts/ci/test_classify_changes.rb` executes the guard's decline pattern against the classifier. `scripts/devops/audit.rb` enforces both the per-workflow `*_ENABLED` gates and the smuggle guard, so these invariants fail CI if they regress.

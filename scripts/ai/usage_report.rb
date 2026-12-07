@@ -13,7 +13,10 @@
 #   2. CONSUME    — move records.jsonl to a reported-*.jsonl file (so a second
 #                   AI step in the same job never double-reports) and print
 #                   `file=` / `name=` to $GITHUB_OUTPUT for the artifact upload.
-#   3. SUMMARIZE  — append a per-call table to $GITHUB_STEP_SUMMARY.
+#   3. SUMMARIZE  — append a per-call table to $GITHUB_STEP_SUMMARY, and raise
+#                   one ::warning:: per failed call. A call nested inside an
+#                   agent prints its own ::error:: into the agent's shell, where
+#                   GitHub never sees it; this step is where it can surface.
 #   4. COMMENT    — upsert ONE sticky "AI usage & cost" comment on the PR,
 #                   found by its <!-- lh-ai-usage --> marker (never
 #                   `--edit-last`, which grabs whatever the bot said last).
@@ -54,7 +57,18 @@ end
 src = AIUsage.records_path
 records = File.exist?(src) ? File.read(src, encoding: 'UTF-8').split("\n").map { |l| JSON.parse(l) rescue nil }.compact : []
 if records.empty?
-  warn '[usage_report] no AI usage records this job — nothing to report.'
+  # An earlier AI step in this job may already have reported. If none did, do not
+  # imply "no spend": a job killed mid-call (timeout, cancel) never writes a record.
+  if Dir.glob(File.join(AIUsage.dir, 'reported-*.jsonl')).empty?
+    warn '[usage_report] no AI usage records this job — usage unknown if a call was cut off.'
+    if ENV['GITHUB_STEP_SUMMARY']
+      File.open(ENV['GITHUB_STEP_SUMMARY'], 'a') do |io|
+        io.puts("## 🤖 AI usage (this job)\n\n**Usage unknown.** No AI call was recorded: either none was made, or the job was stopped mid-call and its spend was lost.\n\n")
+      end
+    end
+  else
+    warn '[usage_report] no new AI usage records since the last report in this job.'
+  end
   File.open(ENV['GITHUB_OUTPUT'], 'a') { |io| io.puts('file='); io.puts('name=') } if ENV['GITHUB_OUTPUT']
   exit 0
 end
@@ -96,6 +110,21 @@ end
 fmt_usd = ->(v) { format('$%.4f', v.to_f) }
 fmt_tok = ->(v) { v.to_i >= 10_000 ? "#{(v.to_i / 1000.0).round}k" : v.to_i.to_s }
 
+# The exit code, not the CLI's `subtype`: a refused login comes back as subtype
+# "success" with is_error set, which used to print as "failed (success)".
+failures = records.select { |r| r['status'] == 'error' }.map do |r|
+  e = r['error'] || {}
+  { 'who' => r['agent'].to_s.empty? ? 'unnamed call' : r['agent'],
+    'why' => e['message'].to_s.empty? ? 'no reason recorded' : e['message'],
+    'how' => e['exit_code'].to_i.zero? ? 'error result' : "exit #{e['exit_code']}" }
+end
+if ENV['GITHUB_ACTIONS'] == 'true'
+  failures.each do |f|
+    text = "AI call failed: #{f['who']} (#{f['how']}): #{f['why']}"
+    puts "::warning::#{text.gsub('%', '%25').gsub("\r", '%0D').gsub("\n", '%0A')}"
+  end
+end
+
 # --- 4. step summary --------------------------------------------------------------
 if ENV['GITHUB_STEP_SUMMARY']
   total = records.sum { |r| r['cost_usd'].to_f }
@@ -114,10 +143,8 @@ if ENV['GITHUB_STEP_SUMMARY']
   lines << ''
   # A failed call bills nothing, so it is invisible in the table above — spell
   # out what the model refused, right where the operator is already looking.
-  records.select { |r| r['error'] }.each do |r|
-    e = r['error']
-    lines << "> ❌ **#{r['agent'].to_s.empty? ? 'AI call' : r['agent']} failed** " \
-             "(`#{e['subtype'].to_s.empty? ? "exit #{e['exit_code']}" : e['subtype']}`): #{e['message']}"
+  failures.each do |f|
+    lines << "> ❌ **#{f['who']} failed** (#{f['how']}): #{f['why']}"
     lines << ''
   end
   lines << "**Job total: #{fmt_usd.call(total)}** (API-equivalent#{records.any? { |r| r['cost_source'] == 'estimated' } ? '; * = estimated from _data/ai_pricing.yml' : ''})."
@@ -183,7 +210,9 @@ total    = all.sum { |r| r['c'].to_f } + (folded ? folded['c'].to_f : 0.0)
 creation = all.select { |r| r['ps'] == 'created' }.sum { |r| r['c'].to_f }
 downstream = total - creation
 estimated = all.any? { |r| r['s'] == 'estimated' }
-oauth_only = all.all? { |r| r['au'] == 'oauth' }
+failed   = all.count { |r| r['st'] == 'error' }
+# Which credential paid: a call refused before it reached a model paid nothing.
+billed   = all.reject { |r| r['st'] == 'error' && r['c'].to_f.zero? }
 
 body = []
 body << MARKER
@@ -198,14 +227,20 @@ body << "| _earlier_ | _#{folded['n']} older call(s), folded_ | | | #{fmt_tok.ca
 all.last(MAX_TABLE_ROWS).each do |r|
   run_link = r['r'].to_s.empty? ? (r['w'].to_s.empty? ? 'local' : r['w']) : "[#{r['w']} · #{r['j']}](https://github.com/#{repo}/actions/runs/#{r['r']})"
   body << "| #{r['t'].to_s[5, 11]} | #{run_link} | #{r['a'].to_s.empty? ? '—' : r['a']}#{r['ps'] == 'created' ? ' 🌱' : ''} " \
-          "| #{r['m']} | #{fmt_tok.call(r['to'])} | #{fmt_usd.call(r['c'])}#{r['s'] == 'estimated' ? '*' : ''} |"
+          "| #{r['st'] == 'error' ? "❌ failed #{r['m']}".strip : r['m']} | #{fmt_tok.call(r['to'])} | #{fmt_usd.call(r['c'])}#{r['s'] == 'estimated' ? '*' : ''} |"
 end
 body << "| | _…#{all.size - MAX_TABLE_ROWS} more in the ledger_ | | | | |" if all.size > MAX_TABLE_ROWS
 body << ''
 notes = ['🌱 = the run that opened this PR (creation cost).']
 notes << '\\* = estimated from `_data/ai_pricing.yml` (that path reports tokens, not dollars).' if estimated
-notes << (oauth_only ? 'All calls ran on Claude Code subscription auth (OAuth) — $0 marginal spend; the figure is what these tokens would bill at API list prices.' \
-                     : 'Some calls used a metered API key — those dollars are real.')
+notes << "❌ = the call failed (#{failed}); the reason is in that run's job summary." if failed.positive?
+if billed.any? { |r| r['au'] == 'api_key' }
+  notes << 'Some calls used a metered API key — those dollars are real.'
+elsif billed.any? { |r| r['au'] != 'oauth' }
+  notes << 'Some calls did not record which credential they used.'
+elsif billed.any?
+  notes << 'Every call that reached a model ran on Claude Code subscription auth (OAuth) — $0 marginal spend; the figure is what these tokens would bill at API list prices.'
+end
 notes << 'Updated automatically after every AI job; full history at [/docs/ai-usage/](https://lifehacker.dev/docs/ai-usage/).'
 body << notes.map { |n| "_#{n}_" }.join(' ')
 body << ''
