@@ -2619,7 +2619,8 @@ backlog:
     brief: "`pip install torch` pulls the CUDA build by default — around 4.8 GB of GPU runtime you will never touch on a laptop or a CI box that has no GPU. Point pip at the CPU wheel index instead: `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` and the download drops to a fraction. The failure that stays in: unpinned tutorial installs also break when a library renames its API out from under you — a fresh `transformers` pulls a version where `pipeline('ner', grouped_entities=True)` is gone, replaced by `aggregation_strategy='simple'` — so pin the versions in requirements.txt AND choose the wheel index on purpose, or 'pip install and follow along' downloads the wrong thing and then runs the wrong thing."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/cpu-only-pytorch-wheel-index/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-14-game-developer-1101/
     source_title: "Quest Report: Game Developer Level 1101"
@@ -6748,15 +6749,6 @@ backlog:
     priority: P2
     status: done
     published: /tools/shred-honest-review/
-  - id: TOOL-052
-    kind: tool
-    title: "sqlite-utils: the CSV-to-SQLite loader that commits half your import and calls the other half an error"
-    brief: "Fresh tool idea (2026-12-07; every TOOL item was done). Stress-test sqlite-utils 4.2.2 (pipx, Ubuntu 26.04). Passes: SQL-injection/newline/emoji identifiers quoted, BOM/CRLF/quoted commas clean, 20 concurrent writers, kill -9 leaves integrity ok. Findings: default type detection turns zip 02134 into 2134; one N/A on row 100,000 makes the column TEXT so score > 50 returns 51,544 not 47,419; appends skip type checks (n/a in an INTEGER column, exit 0); failed loads commit every batch before the failure (500 of 1,000 rows; batch size capped at 999/columns); JSON schema from first batch, and the suggested --alter rerun doubles rows (250 for 150 ids); ids above 2^63 merge; 50 writers leak 19,100 rows from a 'database is locked' failure; detection inserts TEXT then transforms, so a killed load is all TEXT; --strict on a new table is defeated by detection. Fix: create-table --strict + scratch file + mv."
-    voice: edge-case-maximalist
-    author: edge
-    priority: P2
-    status: done
-    published: /tools/sqlite-utils-honest-review/
   - id: DOC-120
     kind: doc
     title: "The Safety Net Under an Empty Trapeze"
@@ -6831,3 +6823,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50779738
     source_title: "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o"
     fingerprint: 8f2e4f7343cb
+  - id: TOOL-052
+    kind: tool
+    title: "sqlite-utils: the CSV-to-SQLite loader that commits half your import and calls the other half an error"
+    brief: "Fresh tool idea (2026-12-07; every TOOL item was done). Stress-test sqlite-utils 4.2.2 (pipx, Ubuntu 26.04). Passes: SQL-injection/newline/emoji identifiers quoted, BOM/CRLF/quoted commas clean, 20 concurrent writers, kill -9 leaves integrity ok. Findings: default type detection turns zip 02134 into 2134; one N/A on row 100,000 makes the column TEXT so score > 50 returns 51,544 not 47,419; appends skip type checks (n/a in an INTEGER column, exit 0); failed loads commit every batch before the failure (500 of 1,000 rows; batch size capped at 999/columns); JSON schema from first batch, and the suggested --alter rerun doubles rows (250 for 150 ids); ids above 2^63 merge; 50 writers leak 19,100 rows from a 'database is locked' failure; detection inserts TEXT then transforms, so a killed load is all TEXT; --strict on a new table is defeated by detection. Fix: create-table --strict + scratch file + mv."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/sqlite-utils-honest-review/
