@@ -3,17 +3,17 @@
 
 > The latest triage run's ranked queue of site-health findings — counts by severity and route, then the top of the queue.
 
-_Last triage: 2026-12-06T07:56:27Z_  ·  **14** item(s) in the queue. _Analytics not yet connected — ranking by severity only._
+_Last triage: 2026-12-07T07:55:41Z_  ·  **13** item(s) in the queue. _Analytics not yet connected — ranking by severity only._
 
 ## By severity
 
 - **sev2**: 1
-- **sev3**: 10
+- **sev3**: 9
 - **sev4**: 3
 
 ## By route
 
-- **local**: 13
+- **local**: 12
 - **upstream**: 1
 
 ## Top of the queue
@@ -25,7 +25,6 @@ _Last triage: 2026-12-06T07:56:27Z_  ·  **14** item(s) in the queue. _Analytics
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/agent-review.yml` | local | bamr87/lifehacker.dev |
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/auto-fix.yml` | local | bamr87/lifehacker.dev |
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/auto-update.yml` | local | bamr87/lifehacker.dev |
-| 1.4 | sev3 | type/ci-bug | `.github/workflows/content-factory.yml` | local | bamr87/lifehacker.dev |
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/loop-tuner.yml` | local | bamr87/lifehacker.dev |
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/loop-tuner.yml` | local | bamr87/lifehacker.dev |
 | 1.4 | sev3 | type/ci-bug | `.github/workflows/quest-forge.yml` | local | bamr87/lifehacker.dev |
