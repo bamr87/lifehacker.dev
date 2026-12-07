@@ -6757,6 +6757,15 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
+  - id: DOC-121
+    kind: doc
+    title: "The Smuggle Guard's Test That Nothing Runs"
+    brief: "Fresh doc (no doc item was todo). scripts/ci/test_classify_changes.rb is the 16-case contract test for auto-merge's smuggle guard: it lifts the real decline pattern out of auto-merge.yml and runs the real classifier. No workflow, run-all.sh, audit.rb or the hub's standard-ci caller runs it (test_resolve_gh_token.sh is the other orphan of six scripts/ci/test_* files). Mutation drill: make pages/_docs classify as content, and drop 'pipeline' from the decline grep; the test fails 5 and 6 cases, while audit.rb (which only checks the string 'classify_changes' is present) and simulate.rb stay green. Three mitigations: wire both into pipeline.yml Tier 1, make audit.rb fail on orphaned test_* files, run the test by hand on any PR touching the guard. Proposals only; content-only PR."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-smuggle-guards-test-that-nothing-runs/
 
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
