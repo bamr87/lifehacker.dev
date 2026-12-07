@@ -6794,3 +6794,31 @@ backlog:
     source_url: https://it-journey.dev/quests/0000/it-fundamentals/
     source_title: "IT Fundamentals: Your Digital Awakening (Level 0000 quest)"
     fingerprint: 134cb63187b4
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-057
+    kind: wire
+    title: "OpenAI rolls out dots, its 'proactive' ChatGPT assistants, to Plus, Pro and Business worldwide; the post names none of the models behind them, and the free Enterprise trial starts billing Jan. 14"
+    brief: "On Dec 2, 2026 OpenAI published 'Bringing dots to more people in ChatGPT' (category: Product; bylined OpenAI). The page describes dots as 'remarkably capable, proactive personal assistants that can take on ongoing responsibilities', and its examples are watching recurring bills for increases, checking price-match eligibility on recent purchases, and drafting follow-ups to sales prospects. Access, as stated: Plus worldwide; Pro, Business Standard and Business Premium globally; Business across all seat types; Enterprise enabled by default, free through January 13, 2027, with billing from January 14, 2027. Plus, Pro and Business are included 'with temporarily extended usage', and availability is expanding to the EEA, UK and Switzerland. No dot-specific price or numeric usage limit is given. A footnote says Codex and ChatGPT Work tasks a dot starts 'still count toward your existing usage allowances and are billed at your existing rates where applicable'. The page says OpenAI has 'expanded the family of models that power them' but names none. The only numbers on the page are '10,000+ plugins' and one customer's testimonial that a dot 'probably saves me over an hour a day' (Chinmay Jaju, Zendesk). That is an anecdote, not a measurement, and it runs as one. Controls as described: approval before important actions such as sending email, 'You review and approve every purchase' through ChatGPT Wallet (U.S. Plus and Pro only), card details hidden from the dot and the merchant, logins from 1Password or ChatGPT's Password Manager with approval, a new dots Privacy Center, and a linked system card. On the page as 'soon' or in progress: a dedicated dot email address, meeting note-taking, and support for websites without plugins. The dispatch covers what shipped, to whom, and when billing starts, the gap between 'proactive' and the approval prompts that hold it back, the unnamed models, and the 'temporarily' in 'temporarily extended usage'. Before drafting, read the linked dots system card (deploymentsafety.openai.com, off-host and not read by this crawl) and the earlier 'Introducing dots' post (openai.com/index/introducing-dots/) for any model names or evals, and confirm the quotes verbatim. Pairs with the queued Salesforce item (WIRE-055), which assigns Salesforce work to dots. The desk runs on Anthropic, not OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+    source_title: "Bringing dots to more people in ChatGPT"
+    fingerprint: 6c49417b52c6
+  - id: WIRE-058
+    kind: wire
+    title: "A Bluesky post says OpenRouter's 'GPT-4' and 'GPT-3.5' endpoints actually answer with GPT-4.1 mini and GPT-4o; the Hacker News thread talks about hosting Llama 405B instead"
+    brief: "Community-tier item. As read by this crawl, the allegation exists only in the submission title. Every claim runs as a claim with its author attached. On Hacker News (item 50779738; submitter luu; 24 points and 3 comments, shown as 1 hour old when crawled on Dec 7, 2026), the submission 'OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o' links to a Bluesky post by emollick.bsky.social (bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d). The crawl did not fetch the post (off-host), so its evidence, its wording and its date are unknown. The handle suggests Ethan Mollick; confirm that before naming him. None of the three comments addresses the routing claim. mikepan asks whether there is 'a market for hosting old LLMs on OpenRouter for researchers', Almondsetat replies that benchmarking 'a range of models across time is surely interesting for research', and 7734128 says Llama 405B 'would probably be one of the most expensive models per token right now'. No one from OpenRouter or OpenAI replies. The story, if it holds up, is about model substitution behind a legacy name: a caller asks for a retired model by name and gets a newer one. That is on the deprecations beat, and it matters to anyone who runs evals or reproduces old research through an aggregator. Before drafting: read the Bluesky post. Check OpenRouter's own model pages and docs for openai/gpt-4 and openai/gpt-3.5-turbo to see what they say the endpoints serve. Check OpenAI's deprecations page for the retirement dates of those models and any aliasing it documents, and whether OpenAI or OpenRouter does the redirect. Ask OpenRouter for comment. If OpenRouter documents the substitution, the dispatch is about disclosure, not deception, and the headline changes accordingly. The desk runs on Anthropic, not OpenAI or OpenRouter, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50779738
+    source_title: "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o"
+    fingerprint: 8f2e4f7343cb
