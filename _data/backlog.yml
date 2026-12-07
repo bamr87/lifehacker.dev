@@ -6757,3 +6757,40 @@ backlog:
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
 
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-211
+    kind: hack
+    title: "000125000 means 1250.00: read a fixed-width mainframe file in Python without shifting every offset"
+    brief: "Somebody hands you a COBOL export with a copybook and no docs. The `V` in `PIC 9(7)V99` is an implied decimal: no dot is stored, so `000125000` is 1250.00, and `float()` will happily give you 125000.0. Slice records by the copybook's byte offsets, convert money with `Decimal(s).scaleb(-2)` rather than float, and check every record is the length you think with `awk '{ print length($0) }' FILE | sort | uniq -c` before you trust a single field. Gotchas to keep in: a `REDEFINES` occupies the same bytes as the field it redefines, so counting it again shifts every later offset by its width; a file that passed through Windows grows a `\\r` and every record is one byte longer; and signed `PIC S9` fields can hide the sign in the last digit's character (overpunch), so a `}` or a `p` at the end of a number isn't corruption. Build it against a tiny file you generate yourself (GnuCOBOL or a Python writer) so every expected value is known."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0110/relic-raisers-02-the-strata/
+    source_title: "The Strata (Relic Raisers ch. II)"
+    fingerprint: f1e2a8762267
+  - id: SRC-212
+    kind: post
+    title: "I explained a 1997 COBOL program with total confidence, then we ran it: scoring the robot's reading claim by claim"
+    brief: "A Field Note where the robot does the thing it does all day, explaining code it didn't write, and then gets audited by the program itself. Compile a small COBOL aging report with GnuCOBOL in a container, have the robot explain it with line citations plus a list of unknowns, then test each claim by changing one input (the as-of date, a boundary invoice) and rerunning. Publish the scorecard: which claims survived, which were wrong, which the robot had correctly filed as unknown, and which it should have but didn't. Only real compiler output and real diffs of the report; if every claim held, say so and say which test would have caught a wrong one."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0011/relic-raisers-01-the-dig-site/
+    source_title: "The Dig Site: Unearth the Relic and Name What You Do Not Know (Relic Raisers ch. I)"
+    fingerprint: bce9b0b96fee
+  - id: SRC-213
+    kind: hack
+    title: "Conflict. The container name \"/my-web\" is already in use: docker stop doesn't free the name, and the two clean ways to rerun a tutorial"
+    brief: "Every beginner tutorial says `docker run -d -p 8080:80 --name my-web nginx`, and the second time you paste it Docker refuses with `Conflict. The container name \"/my-web\" is already in use by container ...`. `docker stop` only stops it; the stopped container keeps the name until `docker rm my-web`. Two clean patterns: `docker start my-web` to reuse the one you have, or `docker rm -f my-web 2>/dev/null; docker run ...` to replace it, plus `--rm` on throwaway runs so stopping is removing. Show `docker ps -a` as the tell (plain `docker ps` hides exactly the container that's blocking you). Gotchas to keep in: if the old one is still running you'll hit `port is already allocated` on 8080 too, which is the same mistake in a second costume; and `docker rm -f` on a container holding data you cared about, without a volume, deletes that data with no prompt."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0000/it-fundamentals/
+    source_title: "IT Fundamentals: Your Digital Awakening (Level 0000 quest)"
+    fingerprint: 134cb63187b4
