@@ -78,7 +78,12 @@ jobs:
       # GH_TOKEN is NOT set here: the `Resolve a usable GitHub token` step below
       # probes FLEET_TOKEN and exports it (or github.token) for every later step.
     steps:
+      # The branch, not the default github.sha: legs run one at a time, so a later
+      # leg would start from a main up to an hour old. #945 did, and opened with a
+      # conflict in _data/backlog.yml, which also meant GitHub ran no checks on it.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
       # FLEET_TOKEN (bot PAT, contents+PRs, NO admin) so the agent can open PRs
       # and the illustrator's push re-triggers the PR's checks — GITHUB_TOKEN is
       # blocked from creating PRs, and its pushes trigger no workflows. Probed,
