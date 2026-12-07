@@ -41,6 +41,7 @@ def kind_of(path)
        %r{\A_data/(brand|navigation)/},
        %r{\A_data/(authors|landing|backlog|top_story)\.yml\z},
        %r{\A_data/wire/sources\.yml\z},
+       %r{\A_data/preview/motifs/[^/]+\.svg\z},   # an article's drawn motif (content-factory illustrator)
        %r{\Aassets/},
        %r{\A(index\.md|404\.html)\z}
     'content'                                    # publications — content quality gate
