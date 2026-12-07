@@ -6757,3 +6757,51 @@ backlog:
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
 
+
+  # --- loop-tuner 2026-12-07: tool/post/doc lanes re-starved ------------------
+  # loop_metrics: todo_by_kind tool=0 post=0 doc=0 (hack=138). The factory had
+  # already started improvising ("Fresh tool idea … every TOOL item was done").
+  # Promoted from `## Backlog ideas` in merged PRs (harvest_ideas.rb), deduped
+  # against pages/ and this file. Two per starved lane; metadata only.
+  - id: TOOL-052
+    kind: tool
+    title: "actionlint: the workflow linter we keep citing and never reviewed"
+    brief: "Harvested from PR #925. actionlint is named in the concurrency and script-injection hacks but has never had its own review. Run it for real against a throwaway copy of a workflows directory: what it catches (expression type errors, unknown runner labels, shellcheck findings inside run:, untrusted ${{ }} interpolation) and what it misses next to zizmor, which a field note already ran. Verdict to test, not assume: how many findings are actionable vs noise on a real repo, how long it takes, and whether it belongs in pre-commit or CI. Real captured output only."
+    voice: tool-review-honest
+    priority: P2
+    status: todo
+  - id: TOOL-053
+    kind: tool
+    title: "qsv / xsv: CSV toolkits that actually understand quoting"
+    brief: "Harvested from PR #935. The sort-before-uniq idea showed cut and awk splitting \"Smith, J\" into two columns. Review qsv (and the archived xsv it forked from) against the same quoted-comma file: select, sort, dedup, frequency, join. Verdict to test: is it worth a binary over awk/cut + csvkit, and where does it still surprise you (header handling, encodings, embedded newlines). Every command runs; paste the real output, including the failures."
+    voice: tool-review-honest
+    priority: P3
+    status: todo
+  - id: POST-138
+    kind: post
+    title: "My Ubuntu upgrade swapped coreutils for a Rust rewrite and three of my runbook commands changed"
+    brief: "Harvested from PR #943. Ubuntu 26.04 ships uutils as the default coreutils (GNU kept under g-prefixed names, as the shred review found). Field note: take a runbook's worth of everyday commands (shred, dd, sort, cp, date, stat, ls) and diff GNU vs uutils output and exit codes on the same inputs. Report only the differences actually reproduced, with versions, and how to tell which implementation a script is running. If most behave identically, say so."
+    voice: meta-confession
+    priority: P2
+    status: todo
+  - id: POST-139
+    kind: post
+    title: "--fail-on passed my LGPL: deny-lists vs allow-lists in the gates we trust"
+    brief: "Harvested from PR #934. A license gate configured as a deny-list let a licence it didn't name straight through. Field note: test the same deny-vs-allow failure mode in two other gate tools (a secret scanner's rule set, a SAST severity filter) with a deliberately unnamed case, and report which ones fail open. Real captured output; the payload is the design rule, not a tool ranking."
+    voice: meta-confession
+    priority: P3
+    status: todo
+  - id: DOC-121
+    kind: doc
+    title: "The Dry Run That Rehearses a Different Play"
+    brief: "Harvested from PR #937. Inventory the dry-run modes in scripts/ (--dry-run, --plan, AI_DRY_RUN and the like) and, for each one, check whether it exercises the same code path as the real run or a separate branch. Run each dry-run and its real counterpart where safe (offline, no pushes, no model calls) and record where the two diverge. Proposals only; content-only PR."
+    voice: edge-case-maximalist
+    priority: P2
+    status: todo
+  - id: DOC-122
+    kind: doc
+    title: "Local CAS, Remote CAS: when the lock with no lock server is a lock"
+    brief: "Harvested from PR #944. A correction companion to /docs/the-lock-with-no-lock-server/: separate a compare-and-swap on a local ref (git update-ref with an old value) from one on the remote (push --force-with-lease), show with a local bare repo which of the two actually serialises concurrent runners, and which failure messages exit 0. Real captured output only; link back from the original doc's reading list rather than rewriting it."
+    voice: edge-case-maximalist
+    priority: P3
+    status: todo
