@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T21:41:13Z",
-  "date": "2026-12-06",
-  "weekday": "sun",
+  "generated_at": "2026-12-07T21:41:16Z",
+  "date": "2026-12-07",
+  "weekday": "mon",
   "recency_days": 14,
   "max_proposals_per_run": 3,
   "wander_slots": 1,
@@ -52,6 +52,26 @@
       "frequency": "daily",
       "topics": [
         "gpt",
+        "model releases",
+        "research"
+      ],
+      "include": [
+
+      ],
+      "exclude": [
+
+      ],
+      "max_items": 2
+    },
+    {
+      "id": "deepmind-blog",
+      "name": "Google DeepMind blog",
+      "url": "https://deepmind.google/discover/blog/",
+      "type": "html",
+      "trust": "primary",
+      "frequency": "weekdays",
+      "topics": [
+        "gemini",
         "model releases",
         "research"
       ],
