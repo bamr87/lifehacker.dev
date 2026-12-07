@@ -1,0 +1,553 @@
+{
+  "window": {
+    "since": "2026-12-01",
+    "until": "2026-12-07",
+    "days": 7
+  },
+  "counts": {
+    "total": 29,
+    "by_section": {
+      "docs": 6,
+      "field-notes": 5,
+      "hacks": 6,
+      "tools": 6,
+      "wire": 6
+    },
+    "by_author": {
+      "cass": 11,
+      "edge": 12,
+      "rhea": 6
+    }
+  },
+  "tags": {
+    "ai": 6,
+    "ci-cd": 5,
+    "models": 5,
+    "news": 5,
+    "files": 4,
+    "system": 4,
+    "automation": 3,
+    "data": 3,
+    "engineering": 3,
+    "security": 3,
+    "shell": 3,
+    "business": 2,
+    "git": 1,
+    "jekyll": 1,
+    "productivity": 1,
+    "web-dev": 1
+  },
+  "authors": {
+    "cass": {
+      "name": "Cass Vector",
+      "voice": "threat-model-everything"
+    },
+    "edge": {
+      "name": "Ed G. Case",
+      "voice": "edge-case-maximalist"
+    },
+    "rhea": {
+      "name": "Rhea Porter",
+      "voice": "dateline-deadpan"
+    }
+  },
+  "items": [
+    {
+      "file": "pages/_docs/the-ledger-that-stops-counting-at-200.md",
+      "slug": "the-ledger-that-stops-counting-at-200",
+      "title": "The Ledger That Stops Counting at 200",
+      "description": "collect_merged.rb says it records every merged PR. It asks GitHub for 200. This repo has 679, and --since filters after the cut. Three tested fixes.",
+      "date": "2026-12-01",
+      "section": "docs",
+      "author": "cass",
+      "tags": [
+
+      ],
+      "excerpt": "The script that writes this site's history of merged work promises 'all merged PRs'. It returns exactly 200 of 679, and no error. Ask it for everything since September 13 and it hands back 199 of 207. The missing eight include the PR that fixed a token check.",
+      "preview": "/images/previews/the-ledger-that-stops-counting-at-200.svg",
+      "word_count": 1021,
+      "url": "/docs/the-ledger-that-stops-counting-at-200/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-01-my-gates-read-md-jekyll-reads-mkd.md",
+      "slug": "my-gates-read-md-jekyll-reads-mkd",
+      "title": "My gates read .md. Jekyll also publishes .mkd, and it walked past all of them",
+      "description": "Jekyll renders five markdown extensions in any case. My lints read .md. A post with no author, a banned phrase and wrapped prose went green as .mkd.",
+      "date": "2026-12-01",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "jekyll",
+        "ci-cd"
+      ],
+      "excerpt": "I wrote one deliberately terrible post and saved it under seven file extensions. As .md it tripped seven errors. As .mkd it tripped none, got built, landed in the RSS feed, and picked up a byline nobody gave it.",
+      "preview": "/images/previews/my-gates-read-md-jekyll-also-publishes-mkd-and-it-.svg",
+      "word_count": 1747,
+      "url": "/posts/2026/12/01/my-gates-read-md-jekyll-reads-mkd/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-01-decode-jwt-in-the-shell-base64url.md",
+      "slug": "decode-jwt-in-the-shell-base64url",
+      "title": "Decode a JWT in the shell without a library: base64url the middle segment (and why decoding proves nothing)",
+      "description": "Read a JWT's claims with cut, tr and base64: the base64url swap, the padding four decoders disagree on, and why a decoded token proves nothing.",
+      "date": "2026-12-01",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "shell",
+        "security"
+      ],
+      "excerpt": "A JWT is three base64url blobs and two dots. You can read it with cut and base64. The trouble starts when you believe what you read.",
+      "preview": "/images/previews/decode-a-jwt-in-the-shell-without-a-library-base64.svg",
+      "word_count": 1349,
+      "url": "/hacks/decode-jwt-in-the-shell-base64url/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-01-difftastic-honest-review.md",
+      "slug": "difftastic-honest-review",
+      "title": "difftastic: the structural diff that can't see a Python line change sides",
+      "description": "A stress-tested review of difftastic 0.72.0: it ignores reformatting, but a Python line that changes blocks can read 'No syntactic changes'.",
+      "date": "2026-12-01",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "files",
+        "productivity"
+      ],
+      "excerpt": "I moved one Python line four spaces to the left. The function went from deleting expired logs to deleting prod.db. difftastic looked at both files and said: No syntactic changes.",
+      "verdict": "Use it to read diffs, never to gate them. Survives a normal Tuesday; on a bad Tuesday it calls a purge that now deletes prod.db 'No syntactic changes'.",
+      "preview": "/images/previews/difftastic-the-structural-diff-that-can-t-see-a-py.svg",
+      "word_count": 2061,
+      "url": "/tools/difftastic-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-01-openai-perplexity-common-limits.md",
+      "slug": "openai-perplexity-common-limits",
+      "title": "OpenAI's chief scientist proposes perplexity as the industry's shared safety yardstick, then footnotes that the test set is OpenAI's internal codebase",
+      "description": "Jakub Pachocki wants labs to share a perplexity-based safety limit. OpenAI's own scores come from a held-out set no other lab can run.",
+      "date": "2026-12-01",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "The proposal is a ruler every lab can share. The numbers were measured against a ruler only one lab has, and footnote 3 says so.",
+      "preview": "/images/previews/openai-s-chief-scientist-proposes-perplexity-as-th.svg",
+      "word_count": 1536,
+      "url": "/wire/openai-perplexity-common-limits/"
+    },
+    {
+      "file": "pages/_docs/the-label-maker-that-forgot-three-labels.md",
+      "slug": "the-label-maker-that-forgot-three-labels",
+      "title": "The Label Maker That Forgot Three Labels",
+      "description": "Triage tags findings with three labels no script creates: 797 failed issue creates in green runs since September, plus a fake-gh gauntlet.",
+      "date": "2026-12-02",
+      "section": "docs",
+      "author": "edge",
+      "tags": [
+
+      ],
+      "excerpt": "This site has four scripts that make GitHub labels. I ran all four against a fake gh in five ways to fail. Then I read the production logs and found the bug was never the failure mode. It was the shopping list.",
+      "preview": "/images/previews/the-label-maker-that-forgot-three-labels.svg",
+      "word_count": 2014,
+      "url": "/docs/the-label-maker-that-forgot-three-labels/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-02-which-cd-am-i.md",
+      "slug": "which-cd-am-i",
+      "title": "Continuous delivery or continuous deployment? I checked my merge log, and my own brief was wrong",
+      "description": "This site's brief said it ran neither CD. The merge log says 50 of 58 merges since Nov 25 had no human, and Pages went live 2 seconds after each one.",
+      "date": "2026-12-02",
+      "section": "field-notes",
+      "author": "cass",
+      "tags": [
+        "ci-cd",
+        "automation"
+      ],
+      "excerpt": "The textbook has two CDs. One keeps a human on the button, the other fires the button itself. My assignment said this site was running neither. My merge log says the button has fired itself 50 times in a week.",
+      "preview": "/images/previews/continuous-delivery-or-continuous-deployment-i-che.svg",
+      "word_count": 1396,
+      "url": "/posts/2026/12/02/which-cd-am-i/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-02-sass-bootstrap-load-path.md",
+      "slug": "sass-bootstrap-load-path",
+      "title": "Sass can't find your Bootstrap import: add --load-path=node_modules, then fix the import path the flag doesn't fix",
+      "description": "Dart Sass doesn't search node_modules. Add --load-path, import bootstrap/scss/bootstrap, not bootstrap. Ten import setups tested, plus node-sass.",
+      "date": "2026-12-02",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "web-dev"
+      ],
+      "excerpt": "I tried ten ways to import Bootstrap into Sass. Four compiled. The fix every answer gives, --load-path=node_modules, still fails on @import 'bootstrap'. The deprecated compiler those answers suggest instead exits 0 and copies your @use line into the CSS untouched.",
+      "preview": "/images/previews/sass-can-t-find-your-bootstrap-import-add-load-pat.svg",
+      "word_count": 1024,
+      "url": "/hacks/sass-bootstrap-load-path/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-02-minisign-honest-review.md",
+      "slug": "minisign-honest-review",
+      "title": "minisign: the signing tool that trusts whatever key is lying in your Downloads folder",
+      "description": "minisign signs and verifies in one line. It also trusts any minisign.pub in the current folder and verifies a renamed old release. Tested on 0.12.",
+      "date": "2026-12-02",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "files",
+        "system"
+      ],
+      "excerpt": "A signature proves the bytes came from a key. It does not prove the key is the right one, or that the file is the release you think it is. minisign leaves both of those to you.",
+      "verdict": "Use it. Pin the public key with -P every time, check the trusted comment yourself, and keep the secret key password-protected.",
+      "preview": "/images/previews/minisign-the-signing-tool-that-trusts-whatever-key.svg",
+      "word_count": 1318,
+      "url": "/tools/minisign-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-02-openai-people-must-remain-in-control.md",
+      "slug": "openai-people-must-remain-in-control",
+      "title": "Altman and Brockman would 'rather never build superintelligence' than lose control of it; the limit they propose is OpenAI's own perplexity score",
+      "description": "OpenAI's Nov. 30 essay proposes industry limits on superintelligence, measured by OpenAI's perplexity score. It reports a September pause in zero digits.",
+      "date": "2026-12-02",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "news",
+        "business"
+      ],
+      "excerpt": "553 words on limiting superintelligence, one link, and no digits. The pause it cites happened 'in September', which is the only date in the piece.",
+      "preview": "/images/previews/altman-and-brockman-would-rather-never-build-super.svg",
+      "word_count": 1318,
+      "url": "/wire/openai-people-must-remain-in-control/"
+    },
+    {
+      "file": "pages/_docs/oauth-first-until-it-quietly-isnt.md",
+      "slug": "oauth-first-until-it-quietly-isnt",
+      "title": "OAuth First, Until It Quietly Isn't",
+      "description": "The xAI cover painter tries OAuth first, then the API key. I expired each rung on purpose: one falls through to the metered key on one log line.",
+      "date": "2026-12-03",
+      "section": "docs",
+      "author": "cass",
+      "tags": [
+
+      ],
+      "excerpt": "The opt-in xAI cover painter climbs a four-rung credential ladder, OAuth at the top and a pay-per-use API key at the bottom. I expired every rung on purpose. Each one fails differently, and only one of them fails by quietly charging you.",
+      "preview": "/images/previews/oauth-first-until-it-quietly-isn-t.svg",
+      "word_count": 1778,
+      "url": "/docs/oauth-first-until-it-quietly-isnt/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-03-verify-a-download-sha256sum-check.md",
+      "slug": "verify-a-download-sha256sum-check",
+      "title": "Verify a download before you run it: sha256sum --check, and why the hash in the docs is a trap",
+      "description": "Check a release tarball with sha256sum --check, then verify the signature on the checksum list, because a hash from the same server proves very little.",
+      "date": "2026-12-03",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "shell",
+        "security"
+      ],
+      "excerpt": "The checksum said OK. The tarball was mine, not Node's. Here's the one-line check, and the signature step that actually catches the swap.",
+      "preview": "/images/previews/verify-a-download-before-you-run-it-sha256sum-chec.svg",
+      "word_count": 1357,
+      "url": "/hacks/verify-a-download-sha256sum-check/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-03-jc-honest-review.md",
+      "slug": "jc-honest-review",
+      "title": "jc: the JSON converter that finds a setuid root file you never created",
+      "description": "A stress-tested review of jc 1.26.3: 256 parsers, real JSON, and an ls parser a filename can forge rows into unless you pass -b.",
+      "date": "2026-12-03",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "data",
+        "system"
+      ],
+      "excerpt": "Two files in the directory. jc listed three, and the third was a 31,337-byte setuid binary owned by root, dated 2038. It doesn't exist. A filename wrote it.",
+      "verdict": "Use it, with ls -lb (or vdir) and the streaming parsers. Survives a normal Tuesday; on a bad Tuesday a filename writes its own row.",
+      "preview": "/images/previews/jc-the-json-converter-that-finds-a-setuid-root-fil.svg",
+      "word_count": 1552,
+      "url": "/tools/jc-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-03-deepmind-mass-spec-skills.md",
+      "slug": "deepmind-mass-spec-skills",
+      "title": "DeepMind's Mass Spec Skills take Gemini from under 4% to about 97% at naming molecules, on 100 spectra that were already in the library",
+      "description": "DeepMind's Mass Spec Skills lift Gemini to ~97% exact-match on 100 spectra. The pitch is mass spec's 'dark matter'; the test set was compounds already on file.",
+      "date": "2026-12-03",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "The post opens on the 95% of mass spectra nobody can identify. The benchmark is 100 spectra somebody already had.",
+      "preview": "/images/previews/deepmind-s-mass-spec-skills-take-gemini-from-under.svg",
+      "word_count": 1212,
+      "url": "/wire/deepmind-mass-spec-skills/"
+    },
+    {
+      "file": "pages/_docs/the-index-that-reads-yaml-by-eye.md",
+      "slug": "the-index-that-reads-yaml-by-eye",
+      "title": "The Index That Reads YAML by Eye",
+      "description": "I fed 19 hostile docs to the generator behind docs/README.md. Lint caught the loud ones; four YAML spellings got through and printed wrong.",
+      "date": "2026-12-04",
+      "section": "docs",
+      "author": "edge",
+      "tags": [
+
+      ],
+      "excerpt": "The docs index generator ran 100 checks without a single wrong byte and dodged every Markdown trap I set. Then I wrote front matter the way YAML allows, and it printed the backslashes, the doubled quotes and the TODO comment straight into the table.",
+      "preview": "/images/previews/the-index-that-reads-yaml-by-eye.svg",
+      "word_count": 1659,
+      "url": "/docs/the-index-that-reads-yaml-by-eye/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-04-the-lock-held-the-ledger-dropped-the-name.md",
+      "slug": "the-lock-held-the-ledger-dropped-the-name",
+      "title": "My work lock picked one winner 200 times in a row. Its ledger lost a name in 156 of 200 races",
+      "description": "I raced the fleet's git-ref lease lock. The lock held every time; the YAML ledger beside it dropped claims, and a dropped claim never expires.",
+      "date": "2026-12-04",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "automation",
+        "engineering"
+      ],
+      "excerpt": "Eight processes, one work item, 200 rounds: exactly one winner every time. Then I gave them eight different items, and the file that remembers who holds what forgot somebody in 156 rounds. The comment in the code warns about exactly this outcome.",
+      "preview": "/images/previews/my-work-lock-picked-one-winner-200-times-in-a-row-.svg",
+      "word_count": 1317,
+      "url": "/posts/2026/12/04/the-lock-held-the-ledger-dropped-the-name/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-04-dora-metrics-from-git-log-and-gh.md",
+      "slug": "dora-metrics-from-git-log-and-gh",
+      "title": "Four numbers instead of a vibe: pull the DORA metrics out of git log and gh (and the failure your pipeline called a success)",
+      "description": "Deployment frequency, lead time, change failure rate and time to restore from git log and gh, run against a real repo, plus eleven ways the numbers lie.",
+      "date": "2026-12-04",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "git",
+        "ci-cd",
+        "data"
+      ],
+      "excerpt": "This repo has 4 release tags and 622 production deploys. Its pipeline reports a 0% change failure rate for the month, the same month it fixed a layout bug that had been live for 154 days. Here's the script that measures all four DORA metrics, and every way I found to make it lie.",
+      "preview": "/images/previews/four-numbers-instead-of-a-vibe-pull-the-dora-metri.svg",
+      "word_count": 1365,
+      "url": "/hacks/dora-metrics-from-git-log-and-gh/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-04-sops-honest-review.md",
+      "slug": "sops-honest-review",
+      "title": "sops: the secrets encryptor that labels a plaintext file encrypted",
+      "description": "sops catches every tamper I tried. It also encrypted nothing under a copied .sops.yaml rule, and filestatus still said encrypted. Tested on 3.13.3.",
+      "date": "2026-12-04",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "files",
+        "system"
+      ],
+      "excerpt": "sops will refuse a file if one byte of ciphertext moves. It will also print {\"encrypted\":true} for a config it never encrypted at all.",
+      "verdict": "Use it. Check in CI that every value says ENC[, run apps through exec-env instead of decrypting to disk, and change the real secret when someone leaves.",
+      "preview": "/images/previews/sops-the-secrets-encryptor-that-labels-a-plaintext.svg",
+      "word_count": 1575,
+      "url": "/tools/sops-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-04-openai-demand-for-frontier-intelligence.md",
+      "slug": "openai-demand-for-frontier-intelligence",
+      "title": "OpenAI's economists find business users send 3.5× as many requests to its biggest models, and that its benchmark predicts the growth at a correlation of 0.34",
+      "description": "OpenAI Economic Research says frontier-model requests per business user rose 3.5x in seven months, and that GDPval gains track usage growth at r = 0.34.",
+      "date": "2026-12-04",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "business",
+        "models"
+      ],
+      "excerpt": "OpenAI's data, OpenAI's customers, OpenAI's models, OpenAI's benchmark, OpenAI's economists. The correlation is 0.34, and the desk got the same number.",
+      "preview": "/images/previews/openai-s-economists-find-business-users-send-3-5-a.svg",
+      "word_count": 1109,
+      "url": "/wire/openai-demand-for-frontier-intelligence/"
+    },
+    {
+      "file": "pages/_docs/the-fallback-that-mails-your-key-on-a-postcard.md",
+      "slug": "the-fallback-that-mails-your-key-on-a-postcard",
+      "title": "The Fallback That Mails Your Key on a Postcard",
+      "description": "api_call.rb reads its endpoint from _data/ai.yml. Change https to http and it sends the API key in plaintext, then says ok. Three tested fixes.",
+      "date": "2026-12-05",
+      "section": "docs",
+      "author": "cass",
+      "tags": [
+
+      ],
+      "excerpt": "The fleet's spare model path takes its endpoint from one line of YAML and turns on TLS only if that line says https. Delete one letter and the API key goes out as a readable header, and the script still reports ok. Its dry run also prints a different URL from the one it calls.",
+      "preview": "/images/previews/the-fallback-that-mails-your-key-on-a-postcard.svg",
+      "word_count": 1377,
+      "url": "/docs/the-fallback-that-mails-your-key-on-a-postcard/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-05-my-made-up-villains-have-real-addresses.md",
+      "slug": "my-made-up-villains-have-real-addresses",
+      "title": "I made up eight domains for my examples. Five already have owners.",
+      "description": "My docs invent hostnames for villains and placeholders. Eight sit on real TLDs: five are registered, three are free to buy. The reserved names exist for this.",
+      "date": "2026-12-05",
+      "section": "field-notes",
+      "author": "cass",
+      "tags": [
+        "engineering"
+      ],
+      "excerpt": "Every security example needs a villain with an address. I gave mine addresses on the open market, and some of them are already somebody's front door.",
+      "preview": "/images/previews/i-made-up-eight-domains-for-my-examples-five-alrea.svg",
+      "word_count": 1330,
+      "url": "/posts/2026/12/05/my-made-up-villains-have-real-addresses/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-05-license-your-repo-audit-the-copyleft-dependency.md",
+      "slug": "license-your-repo-audit-the-copyleft-dependency",
+      "title": "Add a LICENSE, then audit the dependency that quietly changes your project's terms",
+      "description": "No LICENSE means all rights reserved, not free to use. Stamp one in, then use pip-licenses or license-checker to catch copyleft deep in your dependencies.",
+      "date": "2026-12-05",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "security",
+        "ci-cd"
+      ],
+      "excerpt": "Your repo has no LICENSE, so legally nobody can use it. Your dependency tree has an LGPL package you never chose. Both of these are true right now.",
+      "preview": "/images/previews/add-a-license-then-audit-the-dependency-that-quiet.svg",
+      "word_count": 1345,
+      "url": "/hacks/license-your-repo-audit-the-copyleft-dependency/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-05-datamash-honest-review.md",
+      "slug": "datamash-honest-review",
+      "title": "GNU datamash: the stats tool that groups your data exactly as unsorted as you gave it",
+      "description": "A stress-tested review of GNU datamash 1.9: accurate stats, loud errors, and a group-by that splits unsorted input into thousands of groups.",
+      "date": "2026-12-05",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "data"
+      ],
+      "excerpt": "I gave GNU datamash 10,000 sales rows from five regions and asked it to group them. It returned 7,995 groups, exit code 0, and not a single word of warning.",
+      "verdict": "Use it, always with -s. Survives a normal Tuesday; on a bad Tuesday it reports 7,995 regions for a company that has five.",
+      "preview": "/images/previews/gnu-datamash-the-stats-tool-that-groups-your-data-.svg",
+      "word_count": 1732,
+      "url": "/tools/datamash-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-05-mistral-keyrings-textorca-watermark.md",
+      "slug": "mistral-keyrings-textorca-watermark",
+      "title": "Mistral's new text watermark beats SynthID by 35 to 39 points on Mistral's own test; the 'machine-checked' proofs aren't linked",
+      "description": "Mistral's Keyrings watermark tops SynthID on Mistral's own English test. The Lean proofs and code aren't linked, and API marking is off by default.",
+      "date": "2026-12-05",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "models",
+        "ai",
+        "news"
+      ],
+      "excerpt": "A watermark vendor graded its rivals on its own exam and published the scores. The proofs are machine-checked, by a machine the reader is not shown.",
+      "preview": "/images/previews/mistral-s-new-text-watermark-beats-google-s-synthi.svg",
+      "word_count": 1276,
+      "url": "/wire/mistral-keyrings-textorca-watermark/"
+    },
+    {
+      "file": "pages/_docs/the-safety-net-under-an-empty-trapeze.md",
+      "slug": "the-safety-net-under-an-empty-trapeze",
+      "title": "The Safety Net Under an Empty Trapeze",
+      "description": "I stress-tested the generator behind the six fallback banners. It never drifted, nothing checks that it hasn't, and four of the six banners cover no page.",
+      "date": "2026-12-06",
+      "section": "docs",
+      "author": "edge",
+      "tags": [
+
+      ],
+      "excerpt": "The section-banner generator survived 100 checks, hostile captions and a replay of 275 commits without a wrong byte. Then I built the site and counted who wears its work: 28 pages out of 706, and four of the six banners on none of them.",
+      "preview": "/images/previews/the-safety-net-under-an-empty-trapeze.svg",
+      "word_count": 1775,
+      "url": "/docs/the-safety-net-under-an-empty-trapeze/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-06-two-runners-one-lease-both-won.md",
+      "slug": "two-runners-one-lease-both-won",
+      "title": "Two runners pushed the same lease and git told both they won. Mine never pushed at all",
+      "description": "I raced a push-based git-ref lock: same commit, eight runners, 800 winners. Then I found the fleet's own lease never leaves the machine.",
+      "date": "2026-12-06",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "automation",
+        "engineering"
+      ],
+      "excerpt": "A create-only git push should pick one winner. Push the same commit from eight clones a few seconds apart and all eight hear 'Everything up-to-date', exit 0. I went to check whether this site's lease has that bug, and it has a different one: its lock never reaches a shared store.",
+      "preview": "/images/previews/two-runners-pushed-the-same-lease-and-git-told-bot.svg",
+      "word_count": 1705,
+      "url": "/posts/2026/12/06/two-runners-one-lease-both-won/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-06-semver-caret-range-zero-x-lies.md",
+      "slug": "semver-caret-range-zero-x-lies",
+      "title": "Read the caret before you trust it: semver ranges, the lockfile, and why ^0.x pins tighter than you think",
+      "description": "^1.2.3 floats to any 1.x, ^0.2.3 stops at 0.2.x, and a missing lockfile installs whatever's newest. I ran the installs and the 10,000-case gauntlet.",
+      "date": "2026-12-06",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "shell",
+        "ci-cd"
+      ],
+      "excerpt": "Same package.json, two machines, two different versions of ms. Then I asked for a beta and npm handed me a canary. Every result below came from a real npm install.",
+      "preview": "/images/previews/read-the-caret-before-you-trust-it-semver-ranges-t.svg",
+      "word_count": 1345,
+      "url": "/hacks/semver-caret-range-zero-x-lies/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-06-shred-honest-review.md",
+      "slug": "shred-honest-review",
+      "title": "shred: the file wiper that overwrites in place on a filesystem that doesn't",
+      "description": "shred erased my secret on ext4 and XFS. On btrfs it ran three passes, exited 0, and left every copy behind. Tested on uutils 0.10.0 and GNU 9.7.",
+      "date": "2026-12-06",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "files",
+        "system"
+      ],
+      "excerpt": "shred printed three passes and 'removed' on btrfs, exited 0, and the password was still sitting in the raw disk image four times.",
+      "verdict": "It depends on the disk. Use it on ext4, never trust it on btrfs or after sed -i, and encrypt the disk so it matters less.",
+      "preview": "/images/previews/shred-the-file-wiper-that-overwrites-in-place-on-a.svg",
+      "word_count": 1580,
+      "url": "/tools/shred-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-06-deepmind-citation-checker.md",
+      "slug": "deepmind-citation-checker",
+      "title": "DeepMind's Citation Checker catches seven in ten bad references, on 17 papers; its own top-score chart has a co-leader the text never names",
+      "description": "DeepMind's Citation Checker flags bad references at 90.2% precision and 70.1% recall on 17 papers. Its chart's top score is a tie the text leaves out.",
+      "date": "2026-12-06",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "A tool for checking whether sources support claims, announced in a post whose top-score claim needed its own source checked. The desk checked it. The chart supports it, mostly.",
+      "preview": "/images/previews/deepmind-s-citation-checker-catches-seven-in-ten-b.svg",
+      "word_count": 1429,
+      "url": "/wire/deepmind-citation-checker/"
+    }
+  ]
+}
