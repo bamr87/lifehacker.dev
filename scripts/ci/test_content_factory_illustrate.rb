@@ -5,8 +5,8 @@
 # content-factory used to tell its claude-run agent to run
 # `node scripts/preview/illustrate.mjs` from the agent's own Bash tool. That
 # nested Claude CLI had no login ("Not logged in"), the prompt said a failure
-# "is fine", and so every factory article from 2026-10-30 on shipped without a
-# motif while the job stayed green (bamr87/lifehacker.dev#842, #846).
+# "is fine", and so no factory article opened after #653 (2026-09-09) has a
+# motif, while the job stayed green (bamr87/lifehacker.dev#842, #846).
 #
 # The fix moves the illustrator into a job step that runs AFTER the agent. This
 # pins both halves:

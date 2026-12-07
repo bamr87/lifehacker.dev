@@ -57,11 +57,12 @@ jobs:
     needs: gate
     if: ${{ needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
-    # Per-leg cap: the longest observed leg is 14.4 min, and max-parallel:1 means
-    # one hung agent stalls the other collections queued behind it. The agent
-    # step keeps its own 18-minute cap; the extra job time is the post-agent
-    # illustrator's bounded budget (`timeout 600` below) plus metering.
-    timeout-minutes: 30
+    # Per-leg cap: max-parallel:1 means one hung agent stalls the other
+    # collections queued behind it. The agent step has its own 28-minute cap: good
+    # legs run up to 18 min (17m55s on 2026-11-28), and the old 20-minute cap
+    # killed four that were still working (#920). The extra job time is the
+    # post-agent illustrator's bounded budget (`timeout 600` below) plus metering.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       # Serialize the collections: the per-agent "check open auto:content PRs, then
@@ -98,7 +99,7 @@ jobs:
       # green skip. The matrix is fail-fast:false, so one collection failing
       # never kills the others.
       - name: Generate one ${{ matrix.collection }} and open a PR (universal AI runner)
-        timeout-minutes: 18
+        timeout-minutes: 28
         uses: bamr87/bamr87/.github/actions/claude-run@v2
         with:
           agent: grow-lifehacker
@@ -117,8 +118,8 @@ jobs:
 
       # ---- The illustrator, AFTER the agent (bamr87/lifehacker.dev#846). ----
       # It used to run inside the agent's Bash tool, where the nested Claude CLI
-      # had no login ("Not logged in"), so every factory article since 2026-10-30
-      # shipped without a motif and the job stayed green. Here it runs as a job
+      # had no login ("Not logged in"), so no factory article opened after
+      # #653 (2026-09-09) has a motif, and the job stayed green. Here it runs as a job
       # step with the job's own CLAUDE_CODE_OAUTH_TOKEN; scripts/ai/run.sh has no
       # AI_RUNNER outside claude-run, so it fetches the hub runner (shim rung 4).
       # Non-fatal by design: the computed Trace Bloom banner already stands, so a
