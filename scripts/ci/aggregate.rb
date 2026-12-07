@@ -22,8 +22,14 @@
 # blocked by pre-existing findings elsewhere. findings.jsonl stays the COMPLETE
 # repo scan. Unset (nightly, triage, push) => full report. The pipeline sets it
 # only for content-only PRs.
+#
+# Known findings: set LH_BASELINE_FINDINGS (a path to the base branch's committed
+# findings.jsonl) and the COMMENT leaves out warnings and info the base already
+# has. Errors always show. The gate, summary.json and findings.jsonl ignore it.
+# The pipeline sets it for the PRs that get the full-repo report.
 #   ruby scripts/ci/aggregate.rb
 #   LH_CHANGED_FILES=changed.txt ruby scripts/ci/aggregate.rb   # scoped
+#   LH_BASELINE_FINDINGS=base.jsonl ruby scripts/ci/aggregate.rb   # new findings only
 # =============================================================================
 require_relative '_lib'
 require 'time'
@@ -138,6 +144,40 @@ summary = {
 }
 File.write(File.join(LH::RESULTS, 'summary.json'), JSON.pretty_generate(summary))
 
+# --- optional baseline (comment only) ----------------------------------------
+# An infra/deps/data PR gets the full-repo report, because it can break any page.
+# That also put the same 13 standing warnings on every such PR. With a baseline,
+# the comment reports only what the base branch does not already have.
+#
+# Compared by COUNT, not presence: a fingerprint has no line number, so a second
+# instance of a known rule in the same file shares it. When the count rises, the
+# whole group is listed, since nothing says which one is new. Severity is part of
+# the key so a known info that becomes a warning counts as new.
+def finding_key(f)
+  [f['fingerprint'], f['severity']]
+end
+
+def count_by_key(list)
+  list.each_with_object(Hash.new(0)) { |f, n| n[finding_key(f)] += 1 }
+end
+
+# Fails noisy: no baseline, or one that will not parse, lists every finding.
+def lh_baseline
+  path = ENV['LH_BASELINE_FINDINGS'].to_s.strip
+  return nil if path.empty?
+  count_by_key(File.readlines(path, encoding: 'UTF-8').reject { |l| l.strip.empty? }.map { |l| JSON.parse(l) })
+rescue StandardError => e
+  warn "[aggregate] baseline unreadable (#{e.class}) — the comment lists every finding"
+  nil
+end
+
+baseline = lh_baseline
+current  = count_by_key(shown)
+reported = shown.select do |f|
+  baseline.nil? || f['severity'] == 'error' || current[finding_key(f)] > baseline[finding_key(f)]
+end
+known = shown.size - reported.size
+
 # --- sticky PR comment -------------------------------------------------------
 # How many rows each section prints before deferring to the artifact. Whenever a
 # cap bites, the comment SAYS so (see the `capped` note below) — a silently
@@ -173,18 +213,22 @@ def capped(shown_rows, total)
 end
 
 verdict = errors.zero? ? 'PASS' : 'FAIL'
-blocking = shown.select { |f| f['severity'] == 'error' }
-notable  = shown.select { |f| f['severity'] == 'warning' }
-quiet    = shown.select { |f| f['severity'] == 'info' }
+blocking = reported.select { |f| f['severity'] == 'error' }
+notable  = reported.select { |f| f['severity'] == 'warning' }
+quiet    = reported.select { |f| f['severity'] == 'info' }
 
 lines = []
 lines << '<!-- lh-test-report -->'
 lines << '## lifehacker.dev test harness'
 lines << ''
-lines << "**Gate: #{verdict}** — #{errors} error, #{by_sev['warning']} warning, #{by_sev['info']} info across #{by_check.size} checks."
+lines << "**Gate: #{verdict}** — #{errors} error, #{notable.size} warning, #{quiet.size} info across #{reported.map { |f| f['check_id'] }.uniq.size} checks."
 if scoped
   lines << ''
   lines << "_Scoped to this PR's #{changed_paths.size} changed file(s); #{hidden} finding(s) on other files hidden (see the `findings.jsonl` artifact for the full repo scan)._"
+end
+if known > 0
+  lines << ''
+  lines << "_#{known} finding(s) already on the base branch hidden (see the `findings.jsonl` artifact for the full repo scan)._"
 end
 lines << ''
 unless blocking.empty?
@@ -228,7 +272,7 @@ unless quiet.empty?
   lines << '</details>'
   lines << ''
 end
-pdc = summary['prime_directive_candidates']
+pdc = reported.count { |f| f['prime_directive_candidate'] }
 lines << "Prime Directive: #{pdc} command block(s) flagged as Field Note candidate(s)." if pdc > 0
 lines << ''
 lines << '_Opened by CI · a human merges. The full machine-readable report is the `findings.jsonl` artifact._'

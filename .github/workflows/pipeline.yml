@@ -78,6 +78,8 @@ jobs:
         run: ruby scripts/devops/audit.rb | tee audit.out
       - name: End-to-end simulation (contract conformance)
         run: ruby scripts/sim/simulate.rb | tee sim.out
+      - name: PR comment baseline contract (hides known findings, never errors)
+        run: ruby scripts/ci/test_aggregate_baseline.rb
       # Executes auto-update's Gate script through all four token states with a
       # stubbed `gh` (no network, no secrets). Pins the fix for the expired-PAT
       # blind spot that burned 135 doomed runs — see bamr87/bamr87#58.
@@ -119,7 +121,11 @@ jobs:
       #     site-wide from an infra/deps change, so only a CONTENT-only PR scopes
       #     the whole report; infra/deps/pipeline PRs keep the full-repo report.
       #     (aggregate.rb reads LH_CHANGED_FILES.)
-      # Both env vars unset (triage, nightly, push to main) => full-repo report.
+      #   * On a full-repo report the COMMENT leaves out warnings and info the base
+      #     branch already has; the gate still reads everything. The list comes from
+      #     the BASE commit, so a PR cannot hide its own findings by editing it.
+      #     (aggregate.rb reads LH_BASELINE_FINDINGS.)
+      # All three unset (triage, nightly, push to main) => full-repo report.
       - name: Scope the report to this PR's changed files
         if: ${{ github.event_name == 'pull_request' }}
         env:
@@ -136,11 +142,19 @@ jobs:
           # Brand: always PR-scoped.
           echo "LH_BRAND_CHANGED_FILES=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"
           # Whole report + gate: content-only PRs.
+          full_report=true
           case " $kinds " in
             *" deps "*|*" pipeline "*) echo "infra/deps PR — full-repo report (brand still PR-scoped)" ;;
-            *" content "*) echo "LH_CHANGED_FILES=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"; echo "-> scoping the whole report to this PR's changed files" ;;
+            *" content "*) full_report=false; echo "LH_CHANGED_FILES=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"; echo "-> scoping the whole report to this PR's changed files" ;;
             *) echo "no content changes detected — full-repo report (brand still PR-scoped)" ;;
           esac
+          if [ "$full_report" = true ]; then
+            if git show "$BASE:_data/health/findings.jsonl" > "$RUNNER_TEMP/baseline.jsonl"; then
+              echo "LH_BASELINE_FINDINGS=$RUNNER_TEMP/baseline.jsonl" >> "$GITHUB_ENV"
+            else
+              echo "no committed findings on the base — the comment lists every finding"
+            fi
+          fi
 
       - name: Build + harness (ONCE; the sev1-on-build-break fail-safe lives in the composite)
         id: bh
