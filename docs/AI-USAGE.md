@@ -47,7 +47,7 @@ for paths that report tokens but not dollars (the raw-API fallback). The estimat
 
 The record: `id` (stable per payload — ingest is idempotent), `ts`, `source`
 (`claude-code` | `api-fallback` | `claude-code-action`), `status`, `agent`
-(the fleet role), `model`, `auth` (`oauth` | `api_key`), `tokens`
+(the fleet role, or the caller's `AI_ROLE`), `model`, `auth` (`oauth` | `api_key` | `none`), `tokens`
 (input/output/cache_read/cache_creation), `model_usage`, `cost_usd`, `cost_source`, `duration_ms`, `num_turns`, `session_id`, the GitHub run context (workflow/job/run_id/event/ref/sha), and `pr` + `pr_source` once attributed.
 
 ### 2. Report (`scripts/ai/usage_report.rb`)
@@ -55,6 +55,8 @@ The record: `id` (stable per payload — ingest is idempotent), `ts`, `source`
 Wired into the **`claude-run` composite** as always-run post-steps, so all its consumers (pipeline's brand-review and content-review, content-factory, fleet-dispatch, explore, brand-sweep, loop-tuner, agent-review, theme-scout, content-scout, quest-forge, devops-audit) meter with zero per-workflow wiring. Two integration points run models outside the composite and carry their own copy of the same steps: `auto-fix.yml` (calls `run.sh` from a clone) and the two gitfactory workflows (`claude-code-action`; the post-step parses the action's `execution_file` output).
 
 PR attribution, in priority order: an explicit `--pr N` (auto-fix knows its PR), the `pull_request` event payload, or the **`pr-result.txt`** file the factory/fleet agents write after opening a PR — those records get `pr_source: "created"`, which is how a PR's *creation* cost is separated from its *downstream* cost.
+
+Each failed call raises a `::warning::` on the run and is marked ❌ in the job summary and the PR comment. The comment mentions a metered key only when a call that reached a model used one. A job with no records says **usage unknown**: a job killed mid-call never writes one.
 
 The sticky comment (marker `<!-- lh-ai-usage -->`) embeds its own base64 data blob and merges new records by id, so it's cumulative across runs and safe to re-run. Concurrent jobs can race the read-merge-write — last writer wins for the *view*; the artifacts and ledger stay authoritative. The pipeline's harness comment was switched from `gh pr comment --edit-last` to a marker-based upsert for the same reason: two bot-authored sticky comments can't share `--edit-last`.
 

@@ -282,6 +282,9 @@ if __FILE__ == $PROGRAM_NAME
     else file ||= a
     end
   end
+  # A caller that runs no named agent (the illustrator) can still name its role,
+  # so its row in the report is not a bare dash.
+  agent = ENV['AI_ROLE'].to_s if agent.empty?
 
   case cmd
   when 'ingest-claude'

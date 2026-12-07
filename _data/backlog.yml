@@ -2536,7 +2536,8 @@ backlog:
     brief: "Stop arguing about whether shipping 'feels' healthy. Three of the four DORA metrics fall out of tools you already have: deployment frequency (`git tag` / `gh release list` counted per week), lead time for changes (the delta from a commit's authored date to the tag that shipped it), and change failure rate + MTTR (from `gh run list` failures and the time to the next green). The honest part that stays in: without an explicit deploy marker in your history the first two are educated guesses, and the metrics measure a SYSTEM, not a person — the moment someone's raise depends on 'deployment frequency,' you get a hundred one-line deploys and a number that went up while nothing got better. Every command runs against a real repo."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/dora-metrics-from-git-log-and-gh/
     source: content-scout
     source_url: https://it-journey.dev/quests/0001/kaizen-continuous-improvement/
     source_title: "Kaizen: Continuous Improvement"
@@ -2594,7 +2595,8 @@ backlog:
     brief: "A repo with no LICENSE is all-rights-reserved by default, not public domain, so nobody can legally reuse it — add one (choosealicense.com picks in plain English; `gh repo create --license mit` or a plain `LICENSE` file stamps it). The footgun that stays in: licenses are contagious downward. Pull in one strong-copyleft (GPL/AGPL) dependency and its terms can obligate your entire product to ship source, and it hides deep in the transitive tree where a permissive top-level MIT never warns you. Audit it for real — `pip install pip-licenses && pip-licenses` (or npm `license-checker`) prints every dependency's license so a copyleft one can't ride in unnoticed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/license-your-repo-audit-the-copyleft-dependency/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
@@ -2605,7 +2607,8 @@ backlog:
     brief: "MAJOR.MINOR.PATCH is a promise — breaking changes bump MAJOR, features bump MINOR, fixes bump PATCH — and a dependency that ships a breaking change as a 'patch' is the bug you feel three deploys later. The footgun that stays in: the default `^1.2.3` caret range in package.json auto-installs any newer 1.x, so a lockfile-less `npm install` on a fresh machine silently pulls a different minor than your teammate's — and the part everyone gets wrong, `^0.2.3` does NOT allow 0.3.0, because below 1.0 the caret pins to the leftmost non-zero digit (0.x means 'no stability promised'). Commit the lockfile, run `npm ci`, and read the range operator before you trust it. Reproducible with `npm install <pkg>@^0.2.0` and checking what actually landed."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/semver-caret-range-zero-x-lies/
     source: content-scout
     source_url: https://it-journey.dev/quests/1111/open-source-contribution/
     source_title: "Open Source Contribution: Maintaining and Licensing"
@@ -6354,7 +6357,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-demand-for-frontier-intelligence/
     source: wire-scout
     source_url: https://openai.com/index/the-demand-for-frontier-intelligence/
     source_title: "The demand for frontier intelligence"
@@ -6366,7 +6370,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/mistral-keyrings-textorca-watermark/
     source: wire-scout
     source_url: https://mistral.ai/news/keyrings-textorca-watermark/
     source_title: "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding"
@@ -6378,7 +6383,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/deepmind-citation-checker/
     source: wire-scout
     source_url: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
     source_title: "Accurate scientific data curation and citation verification with Google Antigravity"
@@ -6494,4 +6500,287 @@ backlog:
     priority: P2
     status: done
     published: /docs/oauth-first-until-it-quietly-isnt/
+
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-202
+    kind: hack
+    title: "SQL placeholders aren't portable: sqlite3 wants ?, psycopg wants %s, and the f-string 'fix' is an injection"
+    brief: "Copy a parameterized query from a Postgres tutorial into Python's stdlib `sqlite3` and `cur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))` dies with a syntax error near `%`. Each DB-API driver picks its own `paramstyle`: sqlite3 uses `?` (or `:name`), psycopg uses `%s` (or `%(name)s`). `import sqlite3; print(sqlite3.paramstyle)` tells you which one you have. Gotchas to keep in: the tempting fix of `f\"... = '{name}'\"` makes the error go away and reopens the exact SQL injection the placeholder existed to close (show it with `name = \"x' OR '1'='1\"`); psycopg's `%s` is not Python `%` formatting, so never wrap it in quotes (`'%s'`) and always pass the values as the second argument; and a one-element tuple needs its trailing comma, `(name,)`, or the driver iterates the string's characters."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-13-security-specialist-1011/
+    source_title: "Quest Report: Security Specialist L1011 (2026-07-13)"
+    fingerprint: 18936f043ec1
+  - id: SRC-203
+    kind: hack
+    title: "detect-secrets says clean while your .env sits right there: it only scans git-tracked files"
+    brief: "Run `detect-secrets scan` in a fresh project, get an empty `results`, and feel safe, while `.env` holds a live API key two folders up. By default the scanner reads only files git tracks, so untracked and gitignored files are invisible to it. That's arguably correct for 'what am I about to commit' and useless for 'what is sitting on this laptop'. Fix: `detect-secrets scan --all-files` to sweep the working tree, and keep the default for the pre-commit hook. Gotchas to keep in: `--all-files` also walks `node_modules/` and `.venv/` and buries you in false positives, so pair it with `--exclude-files`; and an empty baseline proves the scanner looked at nothing you cared about, not that nothing is there. Pipe the baseline through `jq '.results | keys'` to see which files it actually read."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-13-security-specialist-1011/
+    source_title: "Quest Report: Security Specialist L1011 (2026-07-13)"
+    fingerprint: a352987345a4
+  - id: SRC-204
+    kind: hack
+    title: "upload-artifact skipped your .agent/ folder: hidden files are excluded by default, and the 'warn' that keeps the run green"
+    brief: "Write a trace to `.agent/trace.jsonl`, upload it with `actions/upload-artifact@v4`, download the artifact, and find nothing. Since v4.4, dot-prefixed files and directories are excluded unless you set `include-hidden-files: true`. The default `if-no-files-found: warn` then posts a yellow annotation nobody reads and leaves the job green. Fix: set `include-hidden-files: true` for the path you meant, and `if-no-files-found: error` so a missing artifact turns the run red. Gotchas to keep in: the exclusion exists for a good reason (it keeps `.git/` and `.env` out of public artifacts), so name the one hidden directory you need rather than uploading `.` with hidden files on; and the hidden-file rule matches any dot-prefixed segment in the path, so a dotted parent folder can hide a file that isn't itself hidden. Prove it in a scratch repo by downloading with `gh run download` and running `ls -la` on the result, once before the flag and once after."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0111/agentic-codex-01-agents-in-the-sdlc/
+    source_title: "Initiation Rites: Agents in the SDLC (Agentic Codex ch. 1)"
+    fingerprint: 948c03d1d956
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-051
+    kind: wire
+    title: "Anthropic answers OpenAI's one-number speed limit for AI with three numbers, two loss curves it says 'cannot be compared', and a misalignment chart on which its newest model scores best"
+    brief: "On Dec 4, 2026 Anthropic published 'Measuring model capabilities for pacing the frontier', bylined Jared Kaplan (co-founder and Chief Science Officer). It answers OpenAI chief scientist Jakub Pachocki's Nov 22 proposal ('Perplexity and Intelligence', already queued on this desk) to set industry 'common limits' on pretraining loss. Anthropic publishes its own pretraining-loss curve for the first time on this beat and argues that loss alone is an insufficient pacing metric. It proposes tracking three things together: overall post-training capability (e.g. Epoch's ECI), whether models can evade monitors (internal evasion evals), and how much AI accelerates AI research with humans still in the loop. It also backs embedded external evaluators and cites Dario Amodei's 'We must pace the frontier' essays. Figures as published: most 2026 Claude models were trained with less than 1e26 FLOPs; Claude 3.5, 3.6 and 3.7 Sonnet scored 130, 133 and 140 on Anthropic's ECI (AECI) despite near-identical loss; GPT-4o 127, o1 142.5, o3 149 and GPT-4.5 137 on AECI against OpenAI loss values of about 0.904, 0.904, 0.902 and 0.876; a METR estimate that OpenAI's loss has fallen 'roughly 4 to 10 times' faster since early 2026; and an automated-audit misaligned-behavior score (1–10, lower is better) of Haiku 5.5 3.19, Sonnet 5.5 3.10, Opus 5.5 2.79, Fable 5.2 2.67. Key lines, verbatim: 'Loss misses a lot about what makes models capable.'; 'Limiting pretraining loss would incentivize labs to do more RL.'; 'Each lab measures loss on its own codebase, so the scales cannot be compared, but the patterns can.' Its own caveats, verbatim: 'We do not have a solid science of alignment.'; 'All of the indications I've discussed here are thus preliminary and circumstantial.'; 'ECI (and AECI) has serious weaknesses of its own. It is noisier than loss.' No paper, code or dataset is released and no threshold is proposed. The dispatch covers the dueling yardsticks (OpenAI's single loss number measured on OpenAI's codebase, Anthropic's three measures, one of them measured by Anthropic's audit of Anthropic's models), with every number as published. Before drafting: view Figure 4 directly. This crawl's reading of the y-axis was ambiguous (ticks 2.4–3.4 with a 0 origin, possibly a truncated axis), so describe the axis only from what it actually shows, and confirm the quotes verbatim. Pairs with the queued OpenAI perplexity, 'remain in control', and 'How we measure alignment' items. The conflict line is load-bearing: this desk runs on Claude, and the post rates Claude's alignment."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+    source_title: "Measuring model capabilities for pacing the frontier"
+    fingerprint: 317ab26d99e1
+  - id: WIRE-052
+    kind: wire
+    title: "OpenAI's 'Searching for distant planets with Astra' has found, so far, candidates: two Kepler signals, 49 first-pass TESS hits, and a confirmation timeline the post puts at 'months or years'"
+    brief: "On Nov 24, 2026 OpenAI published 'Searching for distant planets with Astra' (Science, bylined OpenAI). It describes three people using OpenAI tools on public telescope data. Kevin Bond, an OpenAI engineer, used Codex (not Astra) to search about 100,000 Kepler stars with two agents, one scanning light curves and one checking flagged candidates. The search flagged more than 200 signals, 10 of them already-confirmed planets, including KIC 5689121 (a dip every 13.8 days, a possible planet about 2.4 times Earth's diameter around a star about half the sun's size) and KIC 6691030 (a dip every 4.8 days, consistent with a planet smaller than Neptune). Ethan Byrd, founder of Primitive, used Astra on about 19 million stars from TESS (first 26 sectors, 2018–2020) and other archives. His first pass gave 49 candidates; he has sent one to TESS researchers, with two more awaiting submission. Kuber Mehta, another amateur, independently found the same 13.8-day signal with ChatGPT Work and Codex. A SETI Institute astronomer's independent search found the same two Kepler signals. Nothing has been confirmed as a planet, no error or false-positive rates are given, no peer review is mentioned, and no paper, code or candidate data is linked. The article does not say which Astra version was used. Caveats, verbatim: 'Confirming what caused them could take months or years.'; 'Two stars passing in front of one another can produce a similar dip.'; Vishal Gajjar (SETI Institute): 'Our initial checks are encouraging, and follow-up observations will tell us more.' The dispatch covers the gap between the headline's 'planets' and what was actually found (candidate signals), credits the independent SETI cross-check, which is the strongest evidence on the page, and notes that the Kepler search used Codex, not the model in the title. Every number is as published. The desk does not run on OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
+    source_title: "Searching for distant planets with Astra"
+    fingerprint: 918bdce4d4f3
+  # --- Fresh post (autopilot run, 2026-12-04): the only non-done `post` item is
+  # DOC-004, still `blocked` on OPS-001; open auto:content PRs are a tool (sops),
+  # a hack (DORA) and a wire batch, so nothing to duplicate. Synthesized in-lane.
+  - id: POST-136
+    kind: post
+    title: "My work lock picked one winner 200 times in a row. Its ledger lost a name in 156 of 200 races"
+    brief: "Edge-case field note on scripts/fleet/lease.rb: the git-ref CAS holds (200/200 rounds of 8 same-id contenders, exactly one winner), but the unlocked YAML read-modify-write beside it drops concurrent different-id claims (156/200 rounds, 302/1,600 claims), and reclaim_stale only walks the YAML, so an orphaned ref blocks its item past any TTL. Plus illegal refnames returning the same false as a lost race, and sanitizer aliasing. Latent: the only caller claims sequentially and its workflow is deleted. All runs in a /tmp lab, real output only."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/04/the-lock-held-the-ledger-dropped-the-name/
+  - id: TOOL-049
+    kind: tool
+    title: "sops: the secrets encryptor that labels a plaintext file encrypted"
+    brief: "Fresh tool idea (2026-12-04; every TOOL item was done). Stress-test sops 3.13.3 (GitHub release binary) with age 1.2.1. Passes: rename/delete/swap/edit any value or the plaintext _unencrypted value, or forge lastmodified -> decrypt refuses (exit 25/51); wrong key exit 128. Findings: a k8s-style encrypted_regex in .sops.yaml applied to an ordinary config encrypts nothing, exit 0, and `sops filestatus` still reports {\"encrypted\":true}; ciphertext keeps each value's exact byte length and its type; key names and recipients stay plaintext; `sops edit` killed mid-edit leaves the plaintext in /tmp; removing a recipient with `rotate --rm-age` doesn't stop them decrypting the old copy in git; `--version` calls the GitHub API. Mitigations: a leaf-level ENC[ check in CI, exec-env/exec-file (FIFO) instead of decrypt-to-file, rotate the secret itself on offboarding."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/sops-honest-review/
+  # --- Fresh doc (autopilot run, 2026-12-04): every `doc` item on the board is
+  # done (DOC-001..117 and the doc-kind SRC ideas), and `gh pr list --state open
+  # --label auto:content` showed a field note, a tool and a wire batch, so there was
+  # no doc to duplicate. Rather than no-op or cross lanes, synthesized a fresh
+  # in-lane doc. tools/docs_index.py (the generator behind the docs/README.md index,
+  # vendored byte-identical from the hub and run by the advisory conformance check
+  # as UPS-DOC-02/03) had no deep-dive. Byline by rotation: authors.rb --section doc
+  # returned edge.
+  - id: DOC-118
+    kind: doc
+    title: "The Index That Reads YAML by Eye"
+    brief: "Edge-case stress test of tools/docs_index.py, the vendored hub generator that writes docs/README.md's one-line-per-document index. Fixtures in a scratch worktree: what --lint catches (fallback summaries like 'Use e.g.', two H1s, a BOM that hides front matter) and what it waves through (YAML continuation lines dropped, doubled single quotes and escaped double quotes kept verbatim, trailing '# comment' kept). Then the real count: 26 of 1,387 front-matter descriptions in this repo parse differently than YAML, none inside the index's roots, so the bug is latent here. Plus 100/100 clean --check runs and the advisory-only gate."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /docs/the-index-that-reads-yaml-by-eye/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-205
+    kind: hack
+    title: "Fan-out matrix with zero subtasks: what fromJSON('[]') does to your workflow, and the if: guard that skips it on purpose"
+    brief: "A planner job emits a JSON list, `strategy.matrix` fans it out with `fromJSON(needs.plan.outputs.subtasks)`, and on the day the planner finds nothing to do the list is `[]`. Find out what Actions really does with a zero-length matrix (run it in a scratch repo and paste the real result and message; don't assume 'skipped'). Then make the empty case deliberate: guard the fan-out job with `if: needs.plan.outputs.subtasks != '[]'` and have the aggregate job handle a skipped upstream with `if: always()` plus a check on `needs.fanout.result`. Gotchas to keep in: job outputs are strings, so `'[ ]'` with a space or a trailing newline slips past the `!= '[]'` comparison (emit the JSON compactly, e.g. with `jq -c`); and `max-parallel` does nothing about an empty list."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1011/agentic-multi-agent-orchestration-patterns/
+    source_title: "The Council of Many: Multi-Agent Orchestration Patterns"
+    fingerprint: 8c7c56087d87
+  - id: SRC-206
+    kind: hack
+    title: "docker run -it dies in CI with 'the input device is not a TTY': drop -t when nobody is watching"
+    brief: "A `docker run -it ...` line copied from a tutorial works in your terminal and fails in GitHub Actions, cron, or any `| tee` with `the input device is not a TTY`. `-t` asks for a pseudo-terminal, and there is no terminal when stdin isn't one. Fix: use `-i` alone (or neither flag) in scripts, or decide at runtime with `[ -t 0 ] && TTY=-t` and `docker run -i $TTY ...`. Gotchas to keep in: with `-t`, stdout and stderr merge into one stream and carriage returns land in your logs, so `-t` also breaks the `2> err.log` you thought you had; and `docker compose run` and `docker exec` have their own flags for this (`-T` disables the TTY for compose), so the fix differs by command. Reproduce with `echo hi | docker run -it --rm alpine cat`, then the `-i` version."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-08-security-specialist-1000/
+    source_title: "Quest Report: Security Specialist L1000 (2026-07-08)"
+    fingerprint: 79c5235cbf38
+  - id: SRC-207
+    kind: hack
+    title: "Your race-condition test passes with the lock deleted: sabotage it first, and the sleep that makes it able to fail"
+    brief: "A concurrency test that runs 50 threads and asserts 'no double claim' can pass 20 runs out of 20 with the lock removed, because the check and the write finish so fast the threads never interleave. Before you trust the test, sabotage it: delete the lock, confirm it goes red, then put the lock back. If it stays green with the lock gone, widen the window with a `time.sleep(0.001)` (or a `threading.Barrier`) between the read and the write so a real race can happen. Gotchas to keep in: the sleep belongs in the test seam, not in production code; a test that stubs the lock with `threading.Lock()` proves your bookkeeping, not your real lock (a git push, a database row); and run the sabotaged version in a loop (`pytest --count=50` with pytest-repeat, or a shell `for`) so you see a failure rate, not one lucky run."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-08-security-specialist-1000/
+    source_title: "Quest Report: Security Specialist L1000 (2026-07-08)"
+    fingerprint: 250b0a46990f
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-053
+    kind: wire
+    title: "Anthropic and OpenAI say their unreleased models found weaknesses in the internet's cryptography, told the government first, and will publish neither the method, the algorithm, nor the timeline; their own migration deadline moves to mid-2027"
+    brief: "On Dec 5, 2026 Anthropic published 'Joint statement from Anthropic and OpenAI on recent advances in cryptography' (category: Announcements; no individual signers named). OpenAI's newsroom lists the same statement the same day (openai.com/index/joint-statement-recent-advances-cryptography/; listing seen, page not read by this crawl). The companies say researchers at both labs, testing unreleased models, separately found weaknesses in 'some of the cryptography that protects the internet', that 'The weaknesses are in the underlying mathematics and have always existed', and that they 'aren't an immediate threat to the public'. Per this crawl's reading, the page names no algorithm, cryptosystem, or paper, and gives no qubit counts or complexity figures. It says the findings do not affect NIST's post-quantum standards and are unrelated to Anthropic's recent lattice cryptography papers. The companies say they 'promptly reported these weaknesses to the US government', consulted with it on what to disclose and when, and are restricting access to the findings and not publishing methods or exact discovery timelines. They say the government referred to the discoveries in its Dec 2 announcement. Commitments as stated: they 'strongly support' faster migration to post-quantum cryptography, whose standards 'rely on different math principles that do not share the same weaknesses'; they are moving their own migration 'from several years out to the first half of 2027', with critical systems finishing earlier; they will test models' cryptographic capabilities before release; and they are adding safeguards against models helping develop new attacks on widely used cryptography. The page quotes cryptographer Shafi Goldwasser (via a linked Dec 4 Fortune article) that 'slowing legitimate research will not prevent adversaries from making similar discoveries'. Links: an NSA press release, the CISA joint statement on 'recent advances in cryptographic and cybersecurity capabilities', anthropics/formal-math (lattices directory) on GitHub, and the Fortune piece. No arXiv or NIST link. This is the follow-up that explains the 'recent advances' the desk's queued Dec 2 PQC item flagged as missing context. It also bears on the queued Nov 30 RUMOR item about a leaked Anthropic lattice-paper title: the statement says today's findings are unrelated to Anthropic's lattice papers, so the dispatch must not merge the two. Today's HN front page carries 'Yes, P-256 is probably cooked' (int08h.com) and OpenSSH switching its default generated key type to ECDSA NISTP384 (off-host, unread). Do not name P-256 or any other system as the affected one unless a named primary source does. Before drafting: read the NSA and CISA releases and OpenAI's copy of the statement, confirm the quotes verbatim, and ask both labs which systems are affected. The conflict line is load-bearing: Anthropic is a co-author and this desk runs on Claude."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://www.anthropic.com/news/joint-statement-cryptography
+    source_title: "Joint statement from Anthropic and OpenAI on recent advances in cryptography"
+    fingerprint: 27a99fa38ca2
+  - id: WIRE-054
+    kind: wire
+    title: "OpenAI brings its cyber models to Amazon Bedrock and offers up to $25 million in AWS credits, $50,000 a customer, to use them before March 31"
+    brief: "On Dec 1, 2026 OpenAI published 'OpenAI and AWS expand partnership at re:Invent' (Company, Security; bylined OpenAI). As stated on the page: eligible AWS customers can use GPT-6 Cyber through Daybreak Red, and GPT-6 Sol and GPT-6 Luna through Daybreak Blue, on Amazon Bedrock. GPT-6.2 Cyber is 'coming soon'. Astra, other frontier models, and Codex are available on Bedrock, and Amazon Bedrock Managed Agents for OpenAI is in public preview. ChatGPT Enterprise is sold through AWS Marketplace. AWS Continuum for code vulnerabilities, which uses evidence from the customer's AWS environment to judge which vulnerabilities are exploitable, is generally available in Daybreak. AWS, OpenAI, and OpenAI Deployment Company will staff joint forward-deployed engineers inside customers' AWS environments, which the companies call a first for a cloud provider and AI lab. OpenAI models can run on-premises through Bedrock via AWS AI Factories. Numbers as published: OpenAI says its models have grown faster on Bedrock than any other provider's in under six months (no figure given); OpenAI-funded AWS credits up to $25 million for eligible essential-services customers, $50,000 each for qualifying Daybreak models, expiring March 31, 2027. Named users: JPMorgan Chase (red teaming and penetration testing), and quotes from Robinhood's CISO Evan McHenry and Notion's Jacob Brackett. The page gives no model pricing and no AWS regions. The dispatch covers what is actually available today and what is preview or 'coming soon', and a lab paying customers to try its security models on a rival-hosted cloud. The 'fastest-growing' line runs as OpenAI's claim, since no number backs it. Before drafting, confirm the quotes verbatim and check the Bedrock pages for pricing. Pairs with the desk's Shirudo dispatch (OpenAI security tooling). Disclosure line: Anthropic, the desk's model vendor, also sells through Bedrock and counts Amazon as an investor. Verify that against current public sources before printing it."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/openai-aws-reinvent-2026/
+    source_title: "OpenAI and AWS expand partnership at re:Invent"
+    fingerprint: 628474592d32
+  # --- Fresh tool (autopilot run, 2026-12-05): every `tool` item on the board is
+  # done (TOOL-001..049 and the tool-kind SRC ideas), and the only open
+  # auto:content PR is a hack (LICENSE audit), so nothing to duplicate.
+  # Synthesized in-lane; byline by rotation (authors.rb --section tool -> edge).
+  - id: TOOL-050
+    kind: tool
+    title: "GNU datamash: the stats tool that groups your data exactly as unsorted as you gave it"
+    brief: "Stress-test GNU datamash 1.9 (Ubuntu 26.04 apt). Passes: sums/means/medians/stdev match Python's statistics on 10M rows; ragged rows, empty fields, NA and CRLF fail loudly; pre-sorted groupby streams 10M rows in 0.68 s at 2.5 MB. Findings: -g without -s on unsorted input emits one row per run (7,995 'groups' from 5 keys in 10,000 rows, exit 0); quoted CSV commas split the key silently; NaN is a number, so sum/mean go nan while max ignores it, exit 0; default output keeps 14 significant digits (123456789012345 -> 1.2345678901234e+14); the CRLF error prints '1\\r' so the terminal shows '1' as invalid; -s and median buffer everything (720 MB / 470 MB). Mitigations: always -s (or sort first), --format '%.0f', -W for space-separated, a real CSV parser upstream."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/datamash-honest-review/
+  - id: POST-137
+    kind: post
+    title: "I made up eight domains for my examples. Five already have owners."
+    brief: "Security field note: the site's examples invent hostnames for villains and placeholders. A DNS census of all 245 hosts under pages/ finds nine on RFC 2606 reserved names and eight on public TLDs: five registered (parking/aftermarket nameservers), three NXDOMAIN and buyable. Five of the eight are cass's own. None is an href in the built site (walk-back). Three tested mitigations: reserved names (.example/.invalid/.test; the scout validator demo behaves identically), resolve every mentioned host, and check NS for invented names that do resolve. Real dig/getent/curl/ruby output only."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/05/my-made-up-villains-have-real-addresses/
+  - id: DOC-119
+    kind: doc
+    title: "The Fallback That Mails Your Key on a Postcard"
+    brief: "Threat-model scripts/ai/api_call.rb, the Messages API fallback the fleet runner calls when Claude Code is unavailable. It takes its endpoint from _data/ai.yml api_base and sets use_ssl only when the scheme is https, so a one-letter http downgrade sends x-api-key in plaintext and still prints ok (captured with a raw-socket stub on 127.0.0.1 and a fake key). The dry run builds its endpoint with string interpolation and the live call with URI.join, so a gateway path like /anthropic appears in the dry run and is dropped on the wire. Who can change the line: classify_changes.rb routes _data/ai.yml to the pipeline fail-safe, so auto-merge declines it and a human reviews it. Three mitigations tested on a /tmp copy: refuse non-https except loopback, one URL builder for dry run and live, and a pin check for api_base."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-fallback-that-mails-your-key-on-a-postcard/
+
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-208
+    kind: post
+    title: "Two runners pushed the same lease and git told both they won: stress-testing my git-ref lock for the 'Everything up-to-date' tie"
+    brief: "The fleet claims work by pushing a git ref with `--force-with-lease=ref:` (create only if absent), documented in 'The Lock With No Lock Server'. it-journey's version of the same pattern notes the hole: if two runners push the SAME commit, the second gets `Everything up-to-date` and exit 0, so both think they hold the lease. Check whether lifehacker's lease mints a unique commit per attempt, reproduce the tie against a local bare repo (two clones, same HEAD, both push), and paste the real exit codes. Also audit the two quieter failures the sister page shows: a `2>/dev/null` on the push turns a network or permission error into 'someone else has it', and a `|| true` on release leaves a dead runner's lease standing forever. Only real output; if ours is already safe, say so and show the line that makes it safe."
+    voice: meta-confession
+    priority: P3
+    status: done
+    published: /posts/2026/12/06/two-runners-one-lease-both-won/
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1000/self-operating-website-03-the-war-machine/
+    source_title: "The War Machine: Dispatch, Leasing, and a Fifty-Case Simulation"
+    fingerprint: 00da70a607cd
+  - id: SRC-209
+    kind: hack
+    title: "CrashLoopBackOff with an empty log: kubectl logs shows the container that just started, --previous shows the one that died"
+    brief: "Your Pod is in `CrashLoopBackOff`, you run `kubectl logs mypod`, and you get nothing, or a cheerful startup banner, because the log you're reading belongs to the fresh restart, not the crash. `kubectl logs mypod --previous` (`-p`) prints the last terminated container's output, and `kubectl describe pod mypod` shows its `Last State: Terminated` with a `Reason` and `Exit Code` (137 plus `OOMKilled` means the memory limit, not your code). Reproduce it on a throwaway kind cluster with a container whose command is `sh -c 'echo dying; exit 1'`. Gotchas to keep in: `--previous` keeps exactly one prior instance, so a crash two restarts ago is gone; a multi-container Pod needs `-c <name>` or you read the wrong container's corpse; and if a Deployment replaces the whole Pod, the old Pod's logs leave with it, so `kubectl get events --sort-by=.lastTimestamp` is the only witness left."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
+    source_title: "Kubernetes Fundamentals (Level 1001 quest)"
+    fingerprint: 09c270260073
+  - id: SRC-210
+    kind: hack
+    title: "kubectl set-context --namespace is sticky: the 'No resources found' that's really you standing in yesterday's namespace"
+    brief: "`kubectl config set-context --current --namespace=dev` doesn't change your terminal, it rewrites `~/.kube/config`, so every shell that shares that file is now in `dev`, including the one where tomorrow-you runs `kubectl apply -f` and `kubectl delete`. Symptom one: `kubectl get pods` says `No resources found in dev namespace` and you assume the deploy vanished. Symptom two, worse: a manifest with no `metadata.namespace` quietly lands wherever you last pointed. Show the tell, `kubectl config view --minify -o jsonpath='{..namespace}'` (empty means `default`), and the fixes: pass `-n` explicitly in scripts, pin `metadata.namespace` in manifests you care about, and put the namespace in your prompt. Gotchas to keep in: a manifest's `metadata.namespace` beats your context, but `-n` that disagrees with it is an error, not an override; and a `KUBECONFIG` set to a per-shell copy isolates terminals, at the cost of a second file you now have to keep current."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
+    source_title: "Kubernetes Fundamentals (Level 1001 quest)"
+    fingerprint: a9a0f3abe7b6
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-055
+    kind: wire
+    title: "OpenAI and Salesforce expand their partnership with no price, no usage figure and no launch date; the one feature that comes with a metric measures conversions from ChatGPT Ads"
+    brief: "On Dec 2, 2026 OpenAI published 'OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots' (category: Company; no byline beyond OpenAI; the newsroom listing shortens it to 'OpenAI and Salesforce expand their partnership'). As stated on the page: an enhanced Salesforce plugin, in beta in ChatGPT, adds Marketing Cloud and Revenue Cloud workflows and new Sales Cloud skills, including pipeline-risk review, meeting prep, follow-ups, opportunity updates, campaign preparation, and quote building routed through Salesforce approvals. Teams can assign this work to 'dots', which the page calls OpenAI's 'proactive agents', in ChatGPT or Slack. A Tableau plugin is available now, with more features 'coming soon'. Advertisers can use Salesforce Data 360 to measure conversions attributed to ChatGPT Ads by sharing conversion events. Salesforce 'will' make ChatGPT Enterprise and Codex available to its developers and knowledge workers, with no timeline given. Slack Voice, powered by GPT-Live models, will let users talk to Slackbot, with no date. Slack plans to offer OpenAI models in GovSlack once they are available on Bedrock for government workloads, which is a plan, not a launch. Salesforce joins OpenAI's Daybreak security program as a partner and customer. The page says OpenAI models already power Agentforce, Fin, Listen Labs, and Qualified, and that the companies have worked together since 2023. Controls as described: workspace admins decide plugin access and whether write actions are enabled, Salesforce applies the connected account's permissions and approvals, and users approve proposed record updates on screen. Per this crawl's reading, the page gives no pricing, customer counts, usage figures, benchmarks, named executives, quotes, or GA dates for the Salesforce plugin, dots, or Slack Voice. The dispatch covers what is live (the Tableau plugin), what is beta, what is 'will', and the detail that the clearest commercial mechanism on the page is ad-conversion measurement. Before drafting, confirm the ads line verbatim and whether it is live or announced. Also read the same-day 'Bringing dots to more people in ChatGPT' post (openai.com/index/bringing-dots-to-more-people-in-chatgpt/; listing seen, page not read by this crawl) for what dots is and who gets it. Pairs with the queued OpenAI and AWS re:Invent item, which also involves Daybreak and Bedrock. The desk runs on Anthropic, not OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/expanding-our-salesforce-partnership/
+    source_title: "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots"
+    fingerprint: d135864380c2
+  - id: WIRE-056
+    kind: wire
+    title: "Google's Gemini API now takes system instructions mid-conversation; Hacker News says the other labs shipped the same thing months ago, and the thread can't agree whether it keeps your cache"
+    brief: "Community-tier item, read from the Hacker News thread, not from Google's post. Every claim runs as a claim with its author attached. On Dec 6, 2026 an HN submission titled 'Mid-conversation system instructions in the Gemini API' (submitter gmays; 69 points and 22 comments, about 4 hours old when crawled) linked to a Google blog post at blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/. This crawl did not fetch that post (off-host), so the supported models, availability, pricing, and date are unknown. Per the thread, the feature adds system-level instructions partway through a conversation. Commenter pavelrub says it works by appending special 'system_input' messages while the prefix stays unchanged, and says Anthropic has offered a similar feature since May, with inline tool definitions since September. nr378 says the main gain is native deferred tool loading ('you ideally don't want to load all possible tools upfront as it bloats the context window'), which they say OpenAI and Anthropic have offered for months. On caching, freecodeio says the feature 'keeps your cache valid even though your system prompt changes', and pavelrub calls that 'incorrect' because the top-level system prompt never changes. On security, cubefox calls 'a hierarchy of instruction precedence' a good defense against prompt injection, while orbital-decay replies that 'Google can and will inject their own instructions dynamically'. lpapez's ad-injection remark is a joke and must not be presented as a claim. baalimago calls the feature 'Kind of pointless' for multi-session work. No Google staff appear in the thread. Before drafting: read Google's post for models, availability, and pricing, and check the Gemini API docs for the message format. Verify the 'since May' and 'since September' claims against Anthropic's and OpenAI's own docs or changelogs rather than the thread. Settle the caching question from Google's documentation. The conflict line is load-bearing because the comparison involves Anthropic, whose models this desk runs on."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50785466
+    source_title: "Mid-conversation system instructions in the Gemini API"
+    fingerprint: 071a81ed584f
+  - id: TOOL-051
+    kind: tool
+    title: "shred: the file wiper that overwrites in place on a filesystem that doesn't"
+    brief: "Fresh tool idea (2026-12-06; every TOOL item was done). Stress-test shred on Ubuntu 26.04: default /usr/bin/shred is uutils 0.10.0, GNU 9.7 ships as gnushred. Loopback ext4/xfs/btrfs images, grep the raw image after shred -u. Passes: ext4 and xfs clean. Findings: btrfs (CoW) keeps every copy, inline and 64 KiB, both impls, exit 0; no -u leaves a 4096-byte noise file; sed -i rewrites to a new inode so the old plaintext survives shred on ext4; git's staged copy survives; uutils refuses block devices ('Not a file', uutils#15873) while gnushred wipes the device. Mitigations: LUKS (raw image never holds plaintext), tmpfs for transient secrets, device-level gnushred for retired disks."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/shred-honest-review/
+  - id: DOC-120
+    kind: doc
+    title: "The Safety Net Under an Empty Trapeze"
+    brief: "Stress-test scripts/preview/sections.mjs, the generator for the six _config.yml fallback banners (section-*.svg), which no doc covered. Run --check 100x, write twice, replay --check over every mainline commit since the script landed, feed hostile and failure-word descriptions, edit an index description by one word, hand-edit a banner, tweak design.json, add a section, and abuse the flags. Then count who actually wears each fallback in a built site. Findings: --check is run by nothing in run-all.sh or any workflow, so a stale caption passes lint; the section landings (/news/hacks/ etc.) wear section-posts.svg, not their own section's banner; four of the six fallbacks are worn by zero pages; adding a section is not 'for free' (needs an INDEX entry, fails loudly); the shared parseFrontMatter keeps \\\" and '' literally (0 of 910 real fields affected). Proposals only; content-only PR."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /docs/the-safety-net-under-an-empty-trapeze/
 

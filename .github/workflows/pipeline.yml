@@ -78,11 +78,23 @@ jobs:
         run: ruby scripts/devops/audit.rb | tee audit.out
       - name: End-to-end simulation (contract conformance)
         run: ruby scripts/sim/simulate.rb | tee sim.out
+      # Runs auto-update's sweep against throwaway git repos: a PR that merges
+      # mid-sweep must not stop the PRs after it, or get its branch recreated.
+      - name: auto-update sweep contract (one refused push never ends the sweep)
+        run: ruby scripts/ci/test_auto_update_sweep.rb
+      - name: AI usage report contract (failed calls are visible and labelled)
+        run: ruby scripts/ci/test_usage_report.rb
       # Executes auto-update's Gate script through all four token states with a
       # stubbed `gh` (no network, no secrets). Pins the fix for the expired-PAT
       # blind spot that burned 135 doomed runs — see bamr87/bamr87#58.
       - name: auto-update gate contract (validity, not presence)
         run: ruby scripts/ci/test_auto_update_gate.rb
+      # Executes content-factory's post-agent illustrator step through every
+      # path with stubbed gh/git/node (no network, no secrets), and pins the
+      # static half: no illustrator in the agent prompt, metered, probed token.
+      # See bamr87/lifehacker.dev#846.
+      - name: content-factory illustrator contract (post-agent, metered)
+        run: ruby scripts/ci/test_content_factory_illustrate.rb
       - name: Tier-1 summary
         if: always()
         run: |

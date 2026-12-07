@@ -24,7 +24,10 @@
 # If a merge hits a REAL conflict (anything the driver won't resolve — including
 # two branches claiming one backlog id), or the merged `_data/backlog.yml` fails
 # `scripts/ci/lint_artifacts.rb`, the branch is left untouched and the PR is
-# labeled `needs-human` — we never push a broken or guessed merge. That lint is
+# labeled `needs-human` — we never push a broken or guessed merge. The label is
+# created if it is missing (it is not a GitHub default); labeling failures fail
+# the run instead of being swallowed, and the escalation comment is posted only
+# once (hidden `<!-- auto-update:needs-human -->` marker). That lint is
 # deliberately stricter than the "does it still parse?" check it replaced: the
 # damage this workflow can do (see PR #453) parses perfectly well.
 #
@@ -139,7 +142,50 @@ jobs:
           git config merge.backlog.name   "backlog.yml item-block merge"
           git config merge.backlog.driver "ruby $GITHUB_WORKSPACE/scripts/ci/merge_backlog.rb %O %A %B"
           git fetch origin main --quiet
-          synced=0; ok=0; conflict=0; skipped=0
+          synced=0; ok=0; conflict=0; skipped=0; label_failed=0; push_failed=0
+
+          # The escalation label is not a GitHub default. If it is missing,
+          # `gh pr edit --add-label needs-human` prints "'needs-human' not found"
+          # and used to be swallowed by `|| true`, so the PR was never skipped
+          # and a new comment landed on every main advance (PR #894).
+          MARKER='<!-- auto-update:needs-human -->'
+
+          ensure_needs_human_label() {
+            if gh label list --json name --jq '.[].name' | grep -Fxq 'needs-human'; then
+              return 0
+            fi
+            echo "needs-human label missing — creating it so escalation can stick."
+            gh label create needs-human \
+              --description "Human decision required; auto-update and auto-merge skip this PR" \
+              --color D93F0B
+          }
+
+          # Apply needs-human (create the label first if needed) or fail loudly.
+          # Post the comment only when this marker is not already on the PR.
+          escalate() {
+            local pr="$1"
+            local body="$2"
+            if ! ensure_needs_human_label; then
+              echo "::error::Could not create the needs-human label; #$pr was not escalated."
+              label_failed=$((label_failed+1))
+              return 1
+            fi
+            if ! gh pr edit "$pr" --add-label needs-human; then
+              echo "::error::Failed to add needs-human to #$pr."
+              label_failed=$((label_failed+1))
+              return 1
+            fi
+            if gh api "repos/${GITHUB_REPOSITORY}/issues/${pr}/comments" --paginate \
+                 --jq '.[].body' | grep -Fq "$MARKER"; then
+              echo "SKIP comment #$pr: escalation marker already present."
+              return 0
+            fi
+            if ! gh pr comment "$pr" --body "${MARKER}"$'\n'"${body}"; then
+              echo "::error::Failed to comment on #$pr after labeling needs-human."
+              label_failed=$((label_failed+1))
+              return 1
+            fi
+          }
 
           # Candidates: open PRs labeled auto:content, NOT already escalated.
           prs=$(gh pr list --state open --label auto:content \
@@ -164,8 +210,7 @@ jobs:
             if ! git merge --no-edit origin/main; then
               echo "CONFLICT #$pr: real merge conflict the backlog driver can't resolve — escalating."
               git merge --abort || true
-              gh pr edit "$pr" --add-label needs-human || true
-              gh pr comment "$pr" --body "Auto-update could not merge \`main\` cleanly: a real conflict remains after the \`backlog\` item-merge driver ran — either the collision is outside \`_data/backlog.yml\`, or both branches claimed the same backlog id / edited one item differently (which the driver reports rather than guessing). Labeled \`needs-human\`." || true
+              escalate "$pr" "Auto-update could not merge \`main\` cleanly: a real conflict remains after the \`backlog\` item-merge driver ran — either the collision is outside \`_data/backlog.yml\`, or both branches claimed the same backlog id / edited one item differently (which the driver reports rather than guessing). Labeled \`needs-human\`."
               conflict=$((conflict+1)); git checkout --quiet -; echo "::endgroup::"; continue
             fi
 
@@ -179,7 +224,7 @@ jobs:
             if [ -n "$(git ls-files -u)" ]; then
               echo "CONFLICT #$pr: unmerged paths remain after merge — escalating."
               git merge --abort 2>/dev/null || git reset --hard "origin/$branch" --quiet
-              gh pr edit "$pr" --add-label needs-human || true
+              escalate "$pr" "Auto-update left unmerged paths after merging \`main\`. Left the branch untouched and labeled \`needs-human\`."
               conflict=$((conflict+1)); git checkout --quiet -; echo "::endgroup::"; continue
             fi
             # "Does it still parse?" is NOT a strong enough post-merge check, and
@@ -196,12 +241,27 @@ jobs:
             if ! ruby scripts/ci/lint_artifacts.rb; then
               echo "BROKEN #$pr: _data/backlog.yml failed artifact lint after merge — escalating, not pushing."
               git reset --hard "origin/$branch" --quiet
-              gh pr edit "$pr" --add-label needs-human || true
-              gh pr comment "$pr" --body "Auto-update merged \`main\`, but the merged \`_data/backlog.yml\` fails \`scripts/ci/lint_artifacts.rb\` (duplicate mapping key or duplicate backlog id) — the same rules the required \`verify\` gate enforces. Left the branch untouched and labeled \`needs-human\` rather than pushing a merge that could never go green." || true
+              escalate "$pr" "Auto-update merged \`main\`, but the merged \`_data/backlog.yml\` fails \`scripts/ci/lint_artifacts.rb\` (duplicate mapping key or duplicate backlog id) — the same rules the required \`verify\` gate enforces. Left the branch untouched and labeled \`needs-human\` rather than pushing a merge that could never go green."
               conflict=$((conflict+1)); git checkout --quiet -; echo "::endgroup::"; continue
             fi
 
-            git push origin "HEAD:$branch"
+            # A PR can merge while this sweep works on it: auto-merge fires on the
+            # same trigger and deletes the branch. The lease pins the push to the
+            # head merged above (HEAD descends from it, so this is always a fast-
+            # forward): a deleted branch is refused instead of recreated (#872 and
+            # #944 each left one behind). And one refused push must not end the
+            # sweep: #945 waited six hours because #946's did.
+            if ! git push --force-with-lease="refs/heads/$branch:$(git rev-parse "origin/$branch")" origin "HEAD:refs/heads/$branch"; then
+              state=$(gh pr view "$pr" --json state --jq .state || true)
+              if [ "$state" = "MERGED" ] || [ "$state" = "CLOSED" ]; then
+                echo "SKIP #$pr: $state while this sweep was running."
+                skipped=$((skipped+1))
+              else
+                echo "::error::Could not push the synced branch for #$pr ($branch); the rest of the sweep continues."
+                push_failed=$((push_failed+1))
+              fi
+              git checkout --quiet -; echo "::endgroup::"; continue
+            fi
             echo "SYNCED #$pr: merged main and pushed; the pipeline will re-validate."
             synced=$((synced+1)); ok=$((ok+1))
             git checkout --quiet -
@@ -209,4 +269,12 @@ jobs:
           done <<< "$prs"
 
           { echo "## Auto-update sweep";
-            echo "synced: $synced · conflicts escalated (needs-human): $conflict · skipped (up to date): $skipped"; } >> "$GITHUB_STEP_SUMMARY"
+            echo "synced: $synced · conflicts escalated (needs-human): $conflict · skipped (up to date): $skipped · label failures: $label_failed · push failures: $push_failed"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$label_failed" -gt 0 ]; then
+            echo "::error::$label_failed escalation(s) failed to apply needs-human or post the once-only comment."
+            exit 1
+          fi
+          if [ "$push_failed" -gt 0 ]; then
+            echo "::error::$push_failed synced branch(es) could not be pushed."
+            exit 1
+          fi
