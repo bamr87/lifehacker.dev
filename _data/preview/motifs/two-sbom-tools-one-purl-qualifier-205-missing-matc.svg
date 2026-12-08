@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img"
+     data-schema="trace-bloom-motif/1" data-model="claude-sonnet-5-5" data-attempts="1" data-digest="67922d99">
+<title>Two scanners reading the same package list, where one path carries all 231 matches through a PURL qualifier gate while the other loses most of them at a narrowed gate, and a jq filter bridges the gap.</title>
+<!-- Preview only: the banner compositor ignores this block and resolves the
+     tokens against the article's own section palette. -->
+<style>:root{--ink:#eafffb;--cool:#2dd4bf;--warm:#fb7185;--accent:#fb7185;--grid:#1d3a36;--muted:#79a8a1;--bg0:#060d0c;--bg1:#0c1a18}</style>
+  <g>
+    <rect x="60" y="120" width="230" height="300" rx="16" fill="none" stroke="var(--ink)" stroke-width="10"/>
+    <line x1="100" y1="180" x2="250" y2="180" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="230" x2="250" y2="230" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="280" x2="250" y2="280" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="330" x2="210" y2="330" stroke="var(--muted)" stroke-width="8"/>
+    <rect x="150" y="360" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <rect x="60" y="580" width="230" height="300" rx="16" fill="none" stroke="var(--ink)" stroke-width="10"/>
+    <line x1="100" y1="640" x2="250" y2="640" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="690" x2="250" y2="690" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="740" x2="250" y2="740" stroke="var(--muted)" stroke-width="8"/>
+    <line x1="100" y1="790" x2="210" y2="790" stroke="var(--muted)" stroke-width="8"/>
+    <polyline points="290,270 480,270 480,200 620,200" fill="none" stroke="var(--warm)" stroke-width="10"/>
+    <polyline points="290,730 480,730 480,780 620,780" fill="none" stroke="var(--cool)" stroke-width="10"/>
+    <path d="M 620 120 L 700 120 L 700 170 L 660 200 L 700 230 L 700 280 L 620 280 Z" fill="none" stroke="var(--warm)" stroke-width="10"/>
+    <path d="M 620 600 L 700 600 L 700 960 L 620 960 Z" fill="none" stroke="var(--cool)" stroke-width="10"/>
+    <polyline points="700,200 760,200" fill="none" stroke="var(--warm)" stroke-width="10"/>
+    <circle cx="800" cy="200" r="22" fill="var(--warm)"/>
+    <circle cx="870" cy="200" r="22" fill="var(--warm)"/>
+    <circle cx="940" cy="200" r="22" fill="none" stroke="var(--grid)" stroke-width="8"/>
+    <polyline points="700,780 750,780" fill="none" stroke="var(--cool)" stroke-width="10"/>
+    <circle cx="790" cy="680" r="22" fill="var(--cool)"/>
+    <circle cx="860" cy="680" r="22" fill="var(--cool)"/>
+    <circle cx="930" cy="680" r="22" fill="var(--cool)"/>
+    <circle cx="790" cy="780" r="22" fill="var(--cool)"/>
+    <circle cx="860" cy="780" r="22" fill="var(--cool)"/>
+    <circle cx="930" cy="780" r="22" fill="var(--cool)"/>
+    <circle cx="790" cy="880" r="22" fill="var(--cool)"/>
+    <circle cx="860" cy="880" r="22" fill="var(--cool)"/>
+    <circle cx="930" cy="880" r="22" fill="var(--cool)"/>
+    <path d="M 420 300 L 520 420 L 420 540" fill="none" stroke="var(--accent)" stroke-width="10"/>
+    <circle cx="520" cy="420" r="26" fill="var(--ink)"/>
+    <line x1="60" y1="500" x2="940" y2="500" stroke="var(--grid)" stroke-width="6"/>
+  </g>
+</svg>
