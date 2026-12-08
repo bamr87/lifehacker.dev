@@ -1,5 +1,42 @@
 # Changelog
 
+## [0.4.0](https://github.com/bamr87/lifehacker.dev/compare/v0.3.0...v0.4.0) (2026-12-08)
+
+
+### Added
+
+* **agencies:** add promote.rb and teach the site and its gates about published agencies ([64d5c1c](https://github.com/bamr87/lifehacker.dev/commit/64d5c1c646e585ce2ac941a9466444bb16bed979))
+* **agencies:** add the agencies registry, the import tool and its lint ([8efcc5a](https://github.com/bamr87/lifehacker.dev/commit/8efcc5aa1b592c87e8732da61d00f48a6dae5c26))
+
+
+### Fixed
+
+* **agencies:** a Wargames refresh keeps the new URLs and produces links the site accepts ([68d5477](https://github.com/bamr87/lifehacker.dev/commit/68d5477ac2e1f7fe6359130ef205b4cfa872c768))
+* **auto-merge:** human-gate pages/_docs and agency collections (work order [#855](https://github.com/bamr87/lifehacker.dev/issues/855)) ([7463f5f](https://github.com/bamr87/lifehacker.dev/commit/7463f5f359f1c035072f6635c5b030195d4626f3))
+* **auto-merge:** human-gate pages/_docs and agency collections in the classifier ([0b783d1](https://github.com/bamr87/lifehacker.dev/commit/0b783d13980f9e98c99192baaffb3441e6e0ec18)), closes [#853](https://github.com/bamr87/lifehacker.dev/issues/853) [#855](https://github.com/bamr87/lifehacker.dev/issues/855)
+* **ci:** classify illustrator motif SVGs as content; run illustrator without GH_TOKEN ([1d40afe](https://github.com/bamr87/lifehacker.dev/commit/1d40afe6b245acc31e0ce5d8e00ebaa4a90d2457))
+* **ci:** give the content-factory agent 28 minutes, the job 40 ([54bcd5d](https://github.com/bamr87/lifehacker.dev/commit/54bcd5d27f8f2dc0e5077841da6c5c8c0fcb221a))
+* **ci:** keep green content PRs moving, and show failed AI calls ([31d5a80](https://github.com/bamr87/lifehacker.dev/commit/31d5a8052c93f823efdc06465105729546409892))
+* **ci:** keep green content PRs moving, and show failed AI calls ([8c3f3af](https://github.com/bamr87/lifehacker.dev/commit/8c3f3af7d65fec26ed829c87faeb6a09649ee54d))
+* **ci:** keep known findings out of the PR harness comment ([c6a09a9](https://github.com/bamr87/lifehacker.dev/commit/c6a09a92d3339721d6ac520412c4b3707c8ce871))
+* **ci:** keep known findings out of the PR harness comment ([e1cc6f0](https://github.com/bamr87/lifehacker.dev/commit/e1cc6f047e25fa5c76a9e148947be6b75441bf1e))
+* **ci:** run the illustrator as a post-agent step in content-factory ([1ba53de](https://github.com/bamr87/lifehacker.dev/commit/1ba53deefce845c4533e36d1bf993b6d1425b6b5))
+* **ci:** run the illustrator as a post-agent step in content-factory ([6003361](https://github.com/bamr87/lifehacker.dev/commit/600336173b9e9fad4ae04a8db43dca5ca5ff3a32)), closes [#846](https://github.com/bamr87/lifehacker.dev/issues/846)
+* **ci:** start each content-factory leg from the current main ([cc07c9a](https://github.com/bamr87/lifehacker.dev/commit/cc07c9a3dde732d27bbd37281034a4595c93dafd))
+* **ci:** stop auto-update comment loop when needs-human is missing ([a7707dd](https://github.com/bamr87/lifehacker.dev/commit/a7707dd66f0dd53b7c3c254eefe7eadf747ad9c4))
+* **ci:** stop auto-update comment loop when needs-human is missing ([293c7ba](https://github.com/bamr87/lifehacker.dev/commit/293c7baf9a846182230fc6ecc0dcea7b1028109e))
+* **home:** the home page no longer scrolls sideways ([#835](https://github.com/bamr87/lifehacker.dev/issues/835)) ([d58fed4](https://github.com/bamr87/lifehacker.dev/commit/d58fed4c8d9e77e0471ad891d4db1fd42aa1035b))
+* **scout:** untrack the per-run scout and wire plan.json files ([8cf910f](https://github.com/bamr87/lifehacker.dev/commit/8cf910f029b6ea820a583f05db06641449afa382))
+
+
+### Documentation
+
+* **agencies:** ADR 0003 — an agency is published as a collection; FR7, LHD-010 and its evidence ([545ac87](https://github.com/bamr87/lifehacker.dev/commit/545ac87da3be6064705c8beee241c83a17803308))
+* **agencies:** record the decision — ADR 0002, proposed amendment 0004, FR6 and NFR5 ([4ab6af8](https://github.com/bamr87/lifehacker.dev/commit/4ab6af890c5cb7b1cb49770df098def07f9af594))
+* **agencies:** record the ratification — amendment 0004 ratified, ADRs 0002 and 0003 accepted ([e883035](https://github.com/bamr87/lifehacker.dev/commit/e883035970526969cb455d0d8d315f461f6b02ef))
+* **agencies:** say that four originals are gone and which build commands do not resolve here ([250a0fa](https://github.com/bamr87/lifehacker.dev/commit/250a0fae8f75943cecc97eea08cc9bfad245ef37))
+* **governance:** name the content reviewer in auto-merge's review ([3b4877f](https://github.com/bamr87/lifehacker.dev/commit/3b4877fe4de6e55989d24b9df9cfb42b5eba9b5a))
+
 ## [0.3.0](https://github.com/bamr87/lifehacker.dev/compare/v0.2.2...v0.3.0) (2026-11-18)
 
 
