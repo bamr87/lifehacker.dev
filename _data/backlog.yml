@@ -6861,3 +6861,40 @@ backlog:
     priority: P2
     status: done
     published: /tools/sqlite-utils-honest-review/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-214
+    kind: hack
+    title: "sslmode=require doesn't check who you're talking to: Postgres's default 'prefer' falls back to plaintext, and verify-full is the setting that actually checks"
+    brief: "Threat-model your database connection string like it's a stranger offering you a ride. libpq's default `sslmode=prefer` tries TLS and quietly falls back to an unencrypted connection if the server declines. `require` encrypts but (with no root cert configured) doesn't verify the certificate, so anyone in the middle with a self-signed cert is welcome. `verify-full` checks the CA chain AND that the hostname matches. Payload: three mitigations, ranked: set `sslmode=verify-full` with `sslrootcert` (or `sslrootcert=system` on libpq 16+) in every client; set `hostssl` instead of `host` lines in `pg_hba.conf` so the server refuses plaintext no matter what the client asks for; and prove it with `SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid();`. Gotchas to keep in: `verify-full` against `localhost` fails if the cert was issued for the real hostname, which is how people end up 'temporarily' setting `require` forever; and a connection pooler in between (PgBouncer) has its own client-side and server-side TLS settings, so you can verify-full to the pooler and send plaintext behind it."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0110/database-security/
+    source_title: "Database Security (Level 0110 quest)"
+    fingerprint: 7793bea9dc13
+  - id: SRC-215
+    kind: hack
+    title: "GRANT SELECT ON ALL TABLES covers today's tables only: ALTER DEFAULT PRIVILEGES for tomorrow's, and the FOR ROLE that makes it apply"
+    brief: "You set up a least-privilege Postgres role with `GRANT SELECT ON ALL TABLES IN SCHEMA app TO reporter`, it works, and next sprint the new `invoices` table returns `permission denied` to the reporter. `ON ALL TABLES` is a snapshot of tables that exist now. Fix: `ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT SELECT ON TABLES TO reporter;`, then check with `\\ddp` in psql. Gotchas to keep in: default privileges apply only to objects created by the role that ran the ALTER (or the one named in `FOR ROLE migrator`), so if migrations run as a different user nothing changes, and that's the bug most people hit second; an INSERT-capable app role on a `serial` column also needs `USAGE` on the sequence (identity columns don't), so the 'permission denied for sequence' error is the same lesson again; and from Postgres 15 PUBLIC no longer gets CREATE on the `public` schema, so tutorials written before then show grants you don't need and miss ones you do. Reproduce it all in one throwaway `postgres:16` container."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0110/database-security/
+    source_title: "Database Security (Level 0110 quest)"
+    fingerprint: 5276423daefb
+  - id: SRC-216
+    kind: hack
+    title: "rate() returned nothing: your PromQL window is shorter than two scrapes, and $__rate_interval is the Grafana fix"
+    brief: "You write `rate(http_requests_total[15s])` against a 15-second scrape interval and the panel is empty or flickers. `rate()` needs at least two samples inside the window, and a window equal to the scrape interval often holds one. The rule of thumb is a window of at least four scrape intervals; in Grafana, use `$__rate_interval`, which is sized from the dashboard step and the data source's scrape interval so zooming out doesn't break it. Gotchas to keep in: `$__rate_interval` is only right if the Prometheus data source's 'Scrape interval' setting matches your real `scrape_interval` (Grafana assumes 15s), so a 60s scrape with the default setting reproduces the original bug; and `rate(sum(...))` is the wrong order (sum the rates, never rate the sum, or counter resets turn into fake traffic spikes). Show it with the it-journey-style Docker Compose stack, node-exporter, and the same query at three window sizes."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/prometheus-grafana/
+    source_title: "Prometheus and Grafana (Level 1010 quest)"
+    fingerprint: 5700f3aa9588
