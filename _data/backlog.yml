@@ -6138,7 +6138,8 @@ backlog:
     brief: "Harvested from PR #860. lint_frontmatter.rb picks a post's section rules (verdict: for Tools, sources: and the rhea byline for The Wire) from the directory it sits in, not from its categories:. In a scratch clone, put a Tools post in a subfolder or a Wire-categorized post outside pages/_posts/wire/ and record which required keys stop being checked. Mitigation to test: derive the section from categories: and fail when folder and category disagree."
     voice: edge-case-maximalist
     priority: P2
-    status: todo
+    status: done
+    published: /docs/the-linter-that-checks-the-folder-not-the-post/
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
