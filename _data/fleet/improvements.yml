@@ -473,7 +473,7 @@ improvements:
     metric: runs.fail_rate
     baseline: 5.4
     direction: down
-    status: regressed
+    status: verified
     note: >-
       Measurement correction, like 2026-08-10-recurring-parser. Baseline 5.4 =
       8/149, of which 6 were `cancelled` supersessions; corrected same-window
@@ -498,6 +498,12 @@ improvements:
       the `secrets.FLEET_TOKEN || github.token` fallback that lint_tokens
       tracks. Migrating it needs a workflows-scope push, which this lane must
       not make.
+      2026-11-30 re-check — REGRESSED -> VERIFIED: runs.fail_rate is 0.0
+      (0/141, no cancelled run counted), below the 5.4 baseline. Cause (a) is
+      gone: 2026-10-26-constitution-oneline verified this run. Caveat on (b):
+      content-factory and Release do not appear in this window's runs at all
+      (lanes switched back on 2026-11-24), so this 0.0 does not clear them.
+      The fallback (now content-factory.yml:78) is still a human's to migrate.
   - id: 2026-10-19-factory-slowest-median
     date: 2026-10-19
     pr: 718
@@ -528,7 +534,7 @@ improvements:
     metric: runs.by_workflow.markdown-oneline.fail_rate
     baseline: 25.0
     direction: down
-    status: pending
+    status: verified
     note: >-
       markdown-oneline failed 2/8 (25.0%) and pipeline failed 2/12 (16.7%),
       all on #733's PR and its push to main. Root cause: the governance kit
@@ -540,3 +546,84 @@ improvements:
       unchanged. Upstream follow-up: bamr87/bamr87 templates/governance/
       seeds the same wrapped text fleet-wide. Secondary metric to watch:
       runs.fail_rate (5.9).
+      2026-11-30 verdict — VERIFIED: markdown-oneline fail_rate 25.0 -> 0.0
+      (0/13), pipeline 0/11. Secondary runs.fail_rate 5.9 -> 0.0 (0/141).
+
+  # --- loop-tuner 2026-11-30: scout PRs stuck on a tracked per-run plan --------
+  # content_prs.p90_hours_to_merge regressed 9.28 -> 24.71. The tail past the
+  # three PRs that straddled the 2026-11-05 shutdown (#793/#796/#797) is
+  # scout/* PRs: auto-update posted "could not merge main cleanly" 80x on #832
+  # (130h) and 16x on #847 (23h). Reproduced #832 @1862c0c + main @5cef45a:
+  # the only unmerged path is _data/scout/plan.json.
+  - id: 2026-11-30-untrack-run-plans
+    date: 2026-11-30
+    pr: TBD
+    metric: content_prs.p90_hours_to_merge
+    baseline: 24.71
+    direction: down
+    status: pending
+    note: >-
+      Root cause: scout/plan_sources.rb (and wire/plan_sources.rb) regenerate
+      plan.json wholesale from the date seed at the start of every run, and the
+      workflow's `git add _data/scout` committed it. Two overlapping scout PRs
+      therefore always conflict on the plan, which no merge driver can resolve.
+      Nothing reads a committed plan back (no script, include or site.data
+      use), and the run artifact still uploads it. Fix: .gitignore both
+      plan.json files and untrack them. No workflow edit, and the backlog
+      driver, artifact lint and needs-human escalation are unchanged.
+      Verified: a scratch two-branch simulation with the backlog driver
+      registered merges main into the older branch with a CONFLICT in plan.json
+      while tracked, and CLEAN while ignored. The workflow's
+      `git add _data/scout _data/backlog.yml` still succeeds and stages only
+      the backlog. Audit, sim and lint_agents are green. Caveat: the p90 also
+      carries the three shutdown-straddling PRs until they age out of the
+      window. Secondary metric: open_not_mergeable (0).
+  - id: 2026-11-30-destarve-tool
+    date: 2026-11-30
+    pr: TBD
+    metric: backlog.todo_by_kind.tool
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Tool lane starved (todo 0, starved_kinds tool/post/doc; all 126 growable
+      todo are SRC-* hacks, and the scout's own output is 101/108 hack). The
+      factory improvised TOOL-041..044 inline. Promoted harvested TOOL-098
+      (VisiData type inference vs the csvkit fixtures, from #859). 0 -> 1.
+      Metadata only.
+  - id: 2026-11-30-destarve-post
+    date: 2026-11-30
+    pr: TBD
+    metric: backlog.todo_by_kind.post
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Post lane starved. Promoted harvested POST-198 (Trivy SPDX -> Grype
+      dropping Debian matches over a PURL qualifier, from #840). 0 -> 1.
+      Metadata only.
+  - id: 2026-11-30-destarve-doc
+    date: 2026-11-30
+    pr: TBD
+    metric: backlog.todo_by_kind.doc
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Doc lane starved. Promoted harvested DOC-198 (lint_frontmatter picks
+      section rules by folder, not categories:, from #860). 0 -> 1. Metadata
+      only.
+  - id: 2026-11-30-triage-slowest-median
+    date: 2026-11-30
+    pr: TBD
+    metric: runs.slowest_median_sec
+    baseline: 329
+    direction: down
+    status: abandoned
+    note: >-
+      The 291 -> 329 trend regression is one run (n=1) of `triage`, the daily
+      07:51 UTC scheduled sweep (build + harness + dashboard). It is off the PR
+      path and gates nothing, the same class as 2026-10-19-factory-slowest-
+      median. The PR-path gates are pipeline (median 282s) and site-quality
+      (316s), and both ran 0 failures. Not re-tried unless triage shows up
+      repeatedly as the slowest workflow or starts delaying PRs.
