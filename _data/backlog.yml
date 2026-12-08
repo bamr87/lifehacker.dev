@@ -6130,7 +6130,8 @@ backlog:
     brief: "Harvested from PR #840 (the Syft and Grype review). Field note: generate an SPDX SBOM with Trivy for a Debian-based image, scan it with Grype, and account for the Debian matches that disappear compared with Grype scanning the image directly — trace it to the PURL qualifier each tool writes. Show the commands, the counts, and the one change that makes the two tools agree. Reproducible offline after the image pull."
     voice: meta-confession
     priority: P2
-    status: todo
+    status: done
+    published: /posts/2026/12/08/two-sbom-tools-one-purl-qualifier/
   - id: DOC-198
     kind: doc
     title: "The linter that checks the folder, not the post"
