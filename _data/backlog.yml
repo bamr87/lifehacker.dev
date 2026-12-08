@@ -2786,7 +2786,8 @@ backlog:
     brief: "When you're appending events — agent traces, findings, a build log — a single big JSON array is the wrong shape: every append means parsing the whole file, deleting the closing `]`, and rewriting it, so two writers or one crash mid-write corrupts the lot. JSONL (one complete JSON object per line) lets you append with a plain `>>`, stream it line-by-line without loading it all, and `grep`/`jq -c` each record on its own. The failures that stay in: a process killed mid-append leaves a truncated final line, so every reader must skip a line that won't parse instead of dying on it; and a stray newline inside a value (a pretty-printed object, an embedded `\\n`) breaks the one-object-per-line contract, so you write compact and validate each line, not the file as a whole."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/jsonl-beats-json-array-for-append-logs/
     source: content-scout
     source_url: https://it-journey.dev/quests/1011/agentic-multi-agent-observability/
     source_title: "Multi-Agent System Observability"
