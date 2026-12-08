@@ -6122,7 +6122,8 @@ backlog:
     brief: "Harvested from PR #859 (the csvkit review's follow-up). Stress-test VisiData (pip, pinned version) on the same ZIP / Norway / Null / 2^53 fixtures csvkit failed: what it infers on load, whether a leading-zero ZIP survives an edit-and-save round-trip to CSV and JSON, and what each option that turns inference off actually changes. Verdict compares against csvkit -I --blanks."
     voice: edge-case-maximalist
     priority: P2
-    status: todo
+    status: done
+    published: /tools/visidata-honest-review/
   - id: POST-198
     kind: post
     title: "Two SBOM tools, one PURL qualifier, 179 missing matches"
