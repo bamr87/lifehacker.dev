@@ -7019,3 +7019,12 @@ backlog:
     status: done
     published: /tools/rename-honest-review/
 
+  - id: POST-199
+    kind: post
+    title: "My feedback button scrubs secrets from your console. Its own JSON walks right past it."
+    brief: "Fresh idea (no todo post items were left). Cass threat-models the theme's fleet-feedback capture buffer, which records console warn/error on 712 of 721 pages and promises a secret 'cannot be previewed, copied, or filed'. A 17-line fake-credential corpus run through the shipped redact(): 8 leak, including JSON-quoted keys that the kit's own stringify() produces. Three tested mitigations; upstream bamr87/bamr87#1157."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/09/the-redactor-that-cant-read-its-own-json/
