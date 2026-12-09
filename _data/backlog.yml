@@ -7008,3 +7008,13 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50826435
     source_title: "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges"
     fingerprint: 7bff4a310a71
+
+  - id: POST-199
+    kind: post
+    title: "My feedback button scrubs secrets from your console. Its own JSON walks right past it."
+    brief: "Fresh idea (no todo post items were left). Cass threat-models the theme's fleet-feedback capture buffer, which records console warn/error on 712 of 721 pages and promises a secret 'cannot be previewed, copied, or filed'. A 17-line fake-credential corpus run through the shipped redact(): 8 leak, including JSON-quoted keys that the kit's own stringify() produces. Three tested mitigations; upstream bamr87/bamr87#1157."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/09/the-redactor-that-cant-read-its-own-json/
