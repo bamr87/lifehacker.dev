@@ -2727,7 +2727,8 @@ backlog:
     brief: "A `schedule:` trigger looks set-and-forget until it isn't. Three surprises stay in: the cron is UTC, not your timezone, so `0 9 * * *` fires at 9am London and lunchtime in New York and you debug a 'wrong time' that was always right; a `* * * * *` every-minute schedule is a lie — GitHub queues scheduled runs on a shared pool and drops or delays them under load, so treat it as best-effort, never a precise clock; and on a repo with no pushes for 60 days GitHub silently disables the scheduled workflow entirely, so the nightly job you were relying on just quietly stopped. The fix stays honest: pick the UTC time on purpose, don't schedule tighter than ~5 minutes, and keep the repo (or the workflow) alive — or move a hard-real-time job off Actions."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/scheduled-workflow-stopped-running-cron-utc/
     source: content-scout
     source_url: https://it-journey.dev/quests/0010/action-triggers/
     source_title: "Action Triggers (GitHub Actions events)"
