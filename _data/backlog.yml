@@ -6930,3 +6930,40 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50813672
     source_title: "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad"
     fingerprint: f177e2de9fa6
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-217
+    kind: hack
+    title: "Your Prometheus has 2 million series because someone put user_id in a label: find the metric that did it with one topk query"
+    brief: "Every distinct label combination is a separate time series, so `http_requests_total{path=\"/users/48213\"}` or a `user_id` label quietly multiplies your metric by your user count until Prometheus runs out of memory. Find the culprit: `topk(10, count by (__name__)({__name__=~\".+\"}))` for the worst metrics, Status → TSDB Status in the UI for the worst label names, and `prometheus_tsdb_head_series` to watch the total. Fix at the source (template the route, `/users/:id`, not the raw path), and as a seatbelt use `metric_relabel_configs` with `labeldrop`, or set `sample_limit` on the scrape job so a runaway exporter fails loudly instead of eating the server. Gotchas to keep in: `sample_limit` fails the WHOLE scrape when exceeded, so the target goes `up == 0` and you lose the good metrics along with the bad; and the topk query itself is expensive on an already-struggling server, so run it against a test instance first. Ed's escalation: generate 10, 1,000 and 100,000 fake label values with a tiny exporter and publish the memory table."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/prometheus-grafana/
+    source_title: "Prometheus and Grafana (Level 1010 quest)"
+    fingerprint: 2f5e4a4d237e
+  - id: SRC-218
+    kind: hack
+    title: "{{ site.github_user }} showed up literally on your live page: Jekyll doesn't render Liquid in front matter or _data, and the grep that finds every leak"
+    brief: "Put `{{ site.github_user }}` in a front-matter field or a `_data/*.yml` table, output it with `{{ page.domain }}`, and the rendered page shows the braces word for word. Jekyll renders Liquid in the page body once; values from front matter and data files come out as plain strings and are never rendered a second time. Fixes that work on GitHub Pages (no custom plugins): build the string in the template (`{{ site.github_user | append: '.github.io' }}`), or keep only the variable part in the data file and add the rest in Liquid. Then catch every leak with `grep -rnE '\\{\\{|\\{%' _site --include='*.html'` after a build. Gotchas to keep in: the grep also hits your legitimate code samples inside `raw` blocks, so filter out matches inside `<code>`/`<pre>` (or grep the text after stripping them) before you panic; and the `liquify` filter people suggest is a third-party plugin that GitHub Pages' safe mode won't run."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0001/personal-site/
+    source_title: "Build a Personal Website with GitHub Pages (Level 0001 side quest)"
+    fingerprint: 53cccf27e3c7
+  - id: SRC-219
+    kind: hack
+    title: "Required check stuck on 'Expected — Waiting for status to be reported': paths-ignore skipped the whole workflow, so skip the job instead"
+    brief: "You add `paths-ignore: ['**.md']` so a README typo stops burning CI minutes, and the next docs-only PR can never merge: the required check sits at 'Expected — Waiting for status to be reported' forever, because a workflow skipped by a path filter never reports anything at all. Fix: let the workflow always trigger, detect changes in a first job (a `git diff --name-only` against the base, or dorny/paths-filter), and gate the expensive job with `if:`. GitHub documents that a job skipped by a conditional reports success, which satisfies the required check, while a workflow skipped by a path filter leaves it pending. You'll know it worked when a README-only PR shows the check as skipped and the merge button is green. Gotchas to keep in: the change-detection job needs enough history to diff against the base (`fetch-depth: 0`, or fetch the base ref); and before you 'fix' a `'**.md'` glob into `'**/*.md'`, check the workflow-syntax docs and test it, because in Actions filter patterns `**` already crosses directories. Confirm which form actually matches a nested file in a scratch repo, and paste that result rather than either reviewer's guess."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/workflow-optimization/
+    source_title: "Workflow Optimization (Level 0101 quest)"
+    fingerprint: ffe760042f8e
