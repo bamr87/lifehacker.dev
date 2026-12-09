@@ -7018,3 +7018,12 @@ backlog:
     status: done
     published: /tools/rename-honest-review/
 
+  - id: DOC-122
+    kind: doc
+    author: cass
+    title: "The verify flag that writes through a symlink"
+    brief: "Fresh doc idea (2026-12-09; the only todo DOC item, DOC-198, already has an open PR). Threat-model symlinks in agency imports. git archive carries mode-120000 links into agencies/, and import.rb hashes them as link:<target>, which is the only symlink awareness in scripts/, .github/ or tools/. Its reflow (tools/unwrap-prose.py --write, via rglob plus read_text/write_text) follows a link named *.md and rewrites the target outside the repo, and --verify (documented as 'without writing') does it too. Pointed at a fake rc file, it joins the lines and PATH becomes an alias. lint_agencies passes. promote.rb crashes on a dangling link after its git mv. A relative link that dangles in agencies/ resolves after promotion, and Jekyll 3.10 publishes in-source links but drops outside ones. Walk-back: 0 tracked symlinks today, and classify_changes rounds agency paths up to pipeline. Mitigations, all run: git ls-tree on the source commit before importing, a 3-line is_symlink skip in unwrap-prose (tested in scratch), and a mode-120000 check or a git diff --summary read in review."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-verify-flag-that-writes-through-a-symlink/
