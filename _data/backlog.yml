@@ -2727,7 +2727,8 @@ backlog:
     brief: "A `schedule:` trigger looks set-and-forget until it isn't. Three surprises stay in: the cron is UTC, not your timezone, so `0 9 * * *` fires at 9am London and lunchtime in New York and you debug a 'wrong time' that was always right; a `* * * * *` every-minute schedule is a lie — GitHub queues scheduled runs on a shared pool and drops or delays them under load, so treat it as best-effort, never a precise clock; and on a repo with no pushes for 60 days GitHub silently disables the scheduled workflow entirely, so the nightly job you were relying on just quietly stopped. The fix stays honest: pick the UTC time on purpose, don't schedule tighter than ~5 minutes, and keep the repo (or the workflow) alive — or move a hard-real-time job off Actions."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/scheduled-workflow-stopped-running-cron-utc/
     source: content-scout
     source_url: https://it-journey.dev/quests/0010/action-triggers/
     source_title: "Action Triggers (GitHub Actions events)"
@@ -6865,15 +6866,6 @@ backlog:
     priority: P2
     status: done
     published: /tools/sqlite-utils-honest-review/
-  - id: TOOL-053
-    kind: tool
-    title: "rename: the batch renamer whose dry run approves three files for one name (and exits 0 when they collide)"
-    brief: "Fresh tool idea (2026-12-09; every TOOL item was done). Stress-test Perl rename (File::Rename 2.02, Debian/Ubuntu's /usr/bin/rename) against mmv 2.5.1. Passes: SQL-injection/newline/emoji names, find -print0 | rename -0, 10,000 files in 0.3 s, kill -9 mid-batch leaves every file under exactly one name. Findings: the binary exits 0 on every refused or failed rename (the library counts errors, the script drops the count); -n checks targets against disk only, so it approves many-to-one collisions and the real run gives the clean name to the '(copy)'; renumbering refuses half the chain, and -f flattens five files into one; lc without -u corrupts already-lowercase 'café' into invalid UTF-8; the default full-path mode edits directory names and silently moves files between directories; renaming a directory before its contents strands the rest of the batch. mmv refuses collisions up front and handles cycles. Fix: a tested -n/-d/-u wrapper that fails on any stderr or duplicate target, fed by find -depth."
-    voice: edge-case-maximalist
-    author: edge
-    priority: P2
-    status: done
-    published: /tools/rename-honest-review/
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
@@ -7016,3 +7008,13 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50826435
     source_title: "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges"
     fingerprint: 7bff4a310a71
+  - id: TOOL-053
+    kind: tool
+    title: "rename: the batch renamer whose dry run approves three files for one name (and exits 0 when they collide)"
+    brief: "Fresh tool idea (2026-12-09; every TOOL item was done). Stress-test Perl rename (File::Rename 2.02, Debian/Ubuntu's /usr/bin/rename) against mmv 2.5.1. Passes: SQL-injection/newline/emoji names, find -print0 | rename -0, 10,000 files in 0.3 s, kill -9 mid-batch leaves every file under exactly one name. Findings: the binary exits 0 on every refused or failed rename (the library counts errors, the script drops the count); -n checks targets against disk only, so it approves many-to-one collisions and the real run gives the clean name to the '(copy)'; renumbering refuses half the chain, and -f flattens five files into one; lc without -u corrupts already-lowercase 'café' into invalid UTF-8; the default full-path mode edits directory names and silently moves files between directories; renaming a directory before its contents strands the rest of the batch. mmv refuses collisions up front and handles cycles. Fix: a tested -n/-d/-u wrapper that fails on any stderr or duplicate target, fed by find -depth."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/rename-honest-review/
+
