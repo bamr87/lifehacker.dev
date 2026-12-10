@@ -2739,7 +2739,8 @@ backlog:
     brief: "Forking makes a copy you can push to; cloning the original gives you one you can't. Do it in the right order — fork on GitHub, `git clone` YOUR fork (that's `origin`), then `git remote add upstream <original>` — and now `git fetch upstream && git merge upstream/main` (or `gh repo sync`) keeps your copy current. The failures that stay in: a plain `git pull` reads `origin`, not `upstream`, so a fork left alone silently drifts weeks behind and your 'fresh' branch is built on stale code; and opening a PR from a branch you forgot to update means GitHub shows conflicts that are really just your months-old base — the fix is rebasing on an up-to-date `upstream/main` before you push, not editing the diff."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/fork-then-clone-add-upstream-remote/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/hello-noob/
     source_title: "Hello n00b (GitHub account creation and forking)"
