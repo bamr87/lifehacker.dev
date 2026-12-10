@@ -6143,6 +6143,15 @@ backlog:
     priority: P2
     status: todo
 
+  - id: DOC-123
+    kind: doc
+    title: "The repo-only server that reads outside the repo"
+    brief: "Fresh doc idea (2026-12-10; the only todo doc, DOC-198, already has an open PR). mcp/lifehacker-read's repo.ts promises it 'reads committed files', but RepoReader.abs() is a bare join() with no realpath containment, and readFileSync follows symlinks. URI traversal via lifehacker://agents/{name} and skills/{name} fails (URL dot-segment normalization + the SDK leaves %2F encoded), but a committed symlink under .claude/agents, .claude/skills, pages/_docs or pages/_posts is listed, served, and searchable, reading files outside the checkout (/tmp, /etc/os-release in a scratch clone). Three tested mitigations: realpath+startsWith in RepoReader (65/65 tests still pass; one bad link fails all of search), a no-mode-120000 PR check (repo tracks 0 symlinks), and cloning reviewed branches with core.symlinks=false."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-repo-only-server-that-reads-outside-the-repo/
+
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
