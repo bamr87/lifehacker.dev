@@ -1,4 +1,4 @@
-# Hub-originated publishing (LHD-NEW, planned)
+# Hub-originated publishing (LHD-012, planned)
 
 > Proposal: originate lifehacker.dev articles from reviewed entries in the hub's writing section instead of this repo's own backlog; autonomous publishing is held until that intake is built.
 

@@ -70,9 +70,9 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [LHD-005](features/features.yml) | Offline-generated cover art | shipped | [`scripts/preview`](scripts/preview) · [`README.md`](README.md) | NFR3 |
 | [LHD-006](features/features.yml) | CI harness: Pages safe-mode build plus front-matter,… | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · [`README.md`](README.md) | NFR1, FR2 |
 | [LHD-007](features/features.yml) | Author personas in _data/authors.yml | shipped | [`_data/authors.yml`](_data/authors.yml) · [`README.md`](README.md) | FR3 |
-| [LHD-008](features/features.yml) | Page feedback: Improve this page | shipped | [`_config.yml`](_config.yml) · [`pages/_about/colophon.md`](pages/_about/colophon.md) | TBD |
-| [LHD-NEW](features/features.yml) | Hub-originated publishing in character voice | planned | [`_data/hub_intake.yml`](_data/hub_intake.yml) · [`docs/proposals/hub-origination.md`](docs/proposals/hub-origination.md) | FR5 |
-| [LHD-008](features/features.yml) | Constitution missions | planned | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [LHD-011](features/features.yml) | Page feedback: Improve this page | shipped | [`_config.yml`](_config.yml) · [`pages/_about/colophon.md`](pages/_about/colophon.md) | TBD |
+| [LHD-012](features/features.yml) | Hub-originated publishing in character voice | planned | [`_data/hub_intake.yml`](_data/hub_intake.yml) · [`docs/proposals/hub-origination.md`](docs/proposals/hub-origination.md) | FR5 |
+| [LHD-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
 | [LHD-009](features/features.yml) | Sub-agencies: self-contained site trees under agencies/ | partial | [`agencies`](agencies) · [`agencies/README.md`](agencies/README.md) | FR6, NFR5 |
 | [LHD-010](features/features.yml) | Wargames agency at /wargames/ | shipped | [`pages/_wargames`](pages/_wargames) · [`docs/adr/0003-agencies-as-collections.md`](docs/adr/0003-agencies-as-collections.md) | FR7 |
 
@@ -86,8 +86,8 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR3 | LHD-003, LHD-004, LHD-007 |
 | NFR3 | LHD-005 |
 | FR2 | LHD-006 |
-| TBD | LHD-008 |
-| FR5 | LHD-NEW |
+| TBD | LHD-011 |
+| FR5 | LHD-012 |
 | MR1 | LHD-008 |
 | FR6 | LHD-009 |
 | NFR5 | LHD-009 |

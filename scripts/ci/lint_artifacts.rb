@@ -7,6 +7,7 @@
 #   * backlog ids must be UNIQUE. Two open content PRs can each append (append-
 #     only) an item that reuses an id; the second merge then collides or silently
 #     clobbers. This is an ERROR — the queue/lease layer keys on the id.
+#   * feature ids in features/features.yml must be unique and numbered.
 #   * custom-merged data files must have NO DUPLICATE MAPPING KEYS. Any file
 #     given a `merge=` driver in .gitattributes trades conflicts for an
 #     automatic resolution, and an automatic resolution can stack two values of
@@ -78,6 +79,30 @@ if File.exist?(bpath)
     findings << LH.finding(check_id: 'artifacts', severity: 'error',
                            rule: 'duplicate-backlog-id', file: '_data/backlog.yml',
                            evidence: "backlog id `#{id}` appears #{ids.count(id)}x — ids must be unique (the second append collides on merge)")
+  end
+end
+
+# --- Feature id uniqueness + pattern ------------------------------------------
+# features/features.yml is the traceability spine (PRD catalog, verify scenarios,
+# amendments cite its ids). The hub's governance_lint does not catch a reused id,
+# and this repo has no merge-time numbering step, so a placeholder like
+# `LHD-NEW` never gets a number by itself (#975). Both are ERRORS.
+FEATURE_ID = /\A[A-Z][A-Z0-9-]*-[0-9]+\z/
+fpath = File.join(LH::ROOT, 'features', 'features.yml')
+if File.exist?(fpath)
+  fdata = (LH.yload(LH.read(fpath)) rescue {}) || {}
+  feats = fdata.is_a?(Hash) ? Array(fdata['features']) : []
+  fids  = feats.map { |f| f.is_a?(Hash) ? f['id'].to_s : '' }
+  fids.each do |id|
+    next if FEATURE_ID.match?(id)
+    findings << LH.finding(check_id: 'artifacts', severity: 'error',
+                           rule: 'bad-feature-id', file: 'features/features.yml',
+                           evidence: "feature id `#{id}` must match #{FEATURE_ID.source} (UPS-QA-50) — give it the next free number")
+  end
+  fids.reject(&:empty?).group_by(&:itself).select { |_, v| v.size > 1 }.each_key do |id|
+    findings << LH.finding(check_id: 'artifacts', severity: 'error',
+                           rule: 'duplicate-feature-id', file: 'features/features.yml',
+                           evidence: "feature id `#{id}` appears #{fids.count(id)}x — ids must be unique (PRD, scenarios and amendments link by id)")
   end
 end
 
