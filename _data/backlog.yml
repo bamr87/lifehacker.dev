@@ -7028,3 +7028,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/09/the-redactor-that-cant-read-its-own-json/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-220
+    kind: hack
+    title: "Your 3-OS matrix finished faster and billed more: wall-clock vs billed minutes, and the matrix you actually need on every PR"
+    brief: "A `strategy.matrix` across ubuntu, windows and macos makes the PR check finish sooner, because jobs run in parallel, and multiplies the minutes you pay for, because every leg bills separately and GitHub bills Windows and macOS hosted runners at higher per-minute rates than Linux on private repos. Payload: measure the real thing with `gh run view <id> --json jobs` (start and finish per job), compare one run's wall-clock with its summed job time, then split the matrix: Linux-only (or one Node version) on `pull_request`, the full OS fan-out on `push` to main or on a schedule, using `include`/`exclude` or a second workflow. You'll know it worked when PR runs show one leg and the nightly shows all of them. Gotchas to keep in: on public repos standard hosted runners are free, so the cost half of this only applies to private repos; check the current billing docs for your plan's per-OS rates instead of trusting a number in a blog post, this one included; and `fail-fast: false` keeps every expensive leg running after the first one fails."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/workflow-optimization/
+    source_title: "Workflow Optimization (Level 0101 quest)"
+    fingerprint: c3c98416a947
+  - id: SRC-221
+    kind: hack
+    title: "Build once, promote by digest: retag the image you tested with buildx imagetools instead of rebuilding it for prod"
+    brief: "The CI that rebuilds the image for staging, then again for prod, ships two different artifacts with the same version name: rebuilds pick up new base layers and timestamps, so the digest changes and the thing you tested isn't the thing you shipped. Fix: build once, push by digest, and promote by copying the tag registry-side with `docker buildx imagetools create --tag ghcr.io/ORG/app:prod ghcr.io/ORG/app@sha256:...` (crane and skopeo do the same). Then confirm with `docker buildx imagetools inspect` that both tags resolve to the same digest. You'll know it worked when staging and prod report identical `@sha256` values. Gotchas to keep in: retag the digest, not a tag (`app:staging` may have moved since you tested it); for multi-arch images promote the index digest, or prod gets one architecture; and prove the rebuild drift for real by building the same Dockerfile twice and comparing digests, then try `SOURCE_DATE_EPOCH` and paste whether it makes them match."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: a777557dccac
+  - id: SRC-222
+    kind: hack
+    title: "gh attestation verify passed, but for which workflow? Pin --signer-workflow, and the three permissions provenance needs"
+    brief: "Assume breach: someone with push access adds a second workflow that builds a backdoored image and attests it. `gh attestation verify oci://ghcr.io/ORG/app@sha256:... --owner ORG` happily passes, because the attestation is real and it came from your org. It just didn't come from your release pipeline. Three mitigations, ranked: verify with `--repo ORG/app` and `--signer-workflow` pinned to the release workflow's path, not just `--owner`; verify the digest, never a tag that can move after you check it; and give `actions/attest-build-provenance` only the permissions it needs (`id-token: write`, `attestations: write`, plus `packages: write` if it pushes to the registry) on the one job that attests, not the whole workflow. Gotchas to keep in: run both forms on a scratch repo with two workflows and paste the real pass and fail output; and check GitHub's docs for which plans support attestations on private repos before promising it works there."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: c8c17a4d8c50
