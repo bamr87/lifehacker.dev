@@ -7117,3 +7117,12 @@ backlog:
     status: done
     published: /tools/oathtool-honest-review/
 
+  - id: POST-200
+    kind: post
+    title: "My bureau mover loads the truck before it checks the address"
+    brief: "Fresh idea (no todo post items were left; DOC-004 is blocked on OPS-001). Edge stress-tests scripts/agencies/promote.rb in a scratch clone. A typo in --images strands a half-moved bureau that the rerun can't finish and lint_agencies scores at 0 findings. On a planted 9-page bureau, 3 pages (.mkd/.MD/.htm) are skipped and published at the old URL, the CRLF and commented bylines aren't rewritten, and 18 of the 36 --url-from rewrites are collateral. --url-from // breaks 13 of 13 citations in the real 1987 arts-culture pages, exit 0. Includes a tested four-check pre-flight."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/10/the-bureau-mover-loads-the-truck-first/
