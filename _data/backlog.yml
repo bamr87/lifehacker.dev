@@ -2739,7 +2739,8 @@ backlog:
     brief: "Forking makes a copy you can push to; cloning the original gives you one you can't. Do it in the right order — fork on GitHub, `git clone` YOUR fork (that's `origin`), then `git remote add upstream <original>` — and now `git fetch upstream && git merge upstream/main` (or `gh repo sync`) keeps your copy current. The failures that stay in: a plain `git pull` reads `origin`, not `upstream`, so a fork left alone silently drifts weeks behind and your 'fresh' branch is built on stale code; and opening a PR from a branch you forgot to update means GitHub shows conflicts that are really just your months-old base — the fix is rebasing on an up-to-date `upstream/main` before you push, not editing the diff."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/fork-then-clone-add-upstream-remote/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/hello-noob/
     source_title: "Hello n00b (GitHub account creation and forking)"
@@ -7019,16 +7020,6 @@ backlog:
     status: done
     published: /tools/rename-honest-review/
 
-  - id: TOOL-054
-    kind: tool
-    title: "oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps"
-    brief: "Fresh tool idea (2026-12-10; every TOOL item was done). Cass threat-models OATH Toolkit's oathtool 2.6.14 (Ubuntu 26.04). Passes: RFC 6238 SHA1/SHA256 test vectors, lowercase/spaced base32 accepted. Findings: the documented usage puts the seed in argv, readable by any user via ps and kept in shell history; -v prints the hex and base32 seed even when it came from @FILE; a SHA256/8-digit otpauth secret fed with defaults yields a valid-looking wrong code and exit 0; 1-byte keys accepted (RFC 4226 says >=128 bits); validation is stateless (same code validates twice), and -w is symmetric and returns distance. Three tested mitigations: @FILE 0600 or stdin, gpg-decrypt into the pipe, a URI-reading helper."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /tools/oathtool-honest-review/
-
   - id: POST-199
     kind: post
     title: "My feedback button scrubs secrets from your console. Its own JSON walks right past it."
@@ -7115,3 +7106,13 @@ backlog:
     source_url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
     source_title: "AlphaFold Kinome: Mapping the internal wiring of the cell"
     fingerprint: 55e1ea5ce2aa
+  - id: TOOL-054
+    kind: tool
+    title: "oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps"
+    brief: "Fresh tool idea (2026-12-10; every TOOL item was done). Cass threat-models OATH Toolkit's oathtool 2.6.14 (Ubuntu 26.04). Passes: RFC 6238 SHA1/SHA256 test vectors, lowercase/spaced base32 accepted. Findings: the documented usage puts the seed in argv, readable by any user via ps and kept in shell history; -v prints the hex and base32 seed even when it came from @FILE; a SHA256/8-digit otpauth secret fed with defaults yields a valid-looking wrong code and exit 0; 1-byte keys accepted (RFC 4226 says >=128 bits); validation is stateless (same code validates twice), and -w is symmetric and returns distance. Three tested mitigations: @FILE 0600 or stdin, gpg-decrypt into the pipe, a URI-reading helper."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/oathtool-honest-review/
+
