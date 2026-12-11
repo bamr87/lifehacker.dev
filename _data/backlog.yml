@@ -7126,3 +7126,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/10/the-bureau-mover-loads-the-truck-first/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-223
+    kind: hack
+    title: "Your reading time counts the code blocks: strip fenced code before wc -w, and the ±1-minute accuracy it lacks"
+    brief: "A stats or reading-time script that runs `body.split` (or Jekyll's `number_of_words`) counts every token in your fenced code, every Liquid tag and every URL as prose. A tutorial that's 60% shell output then claims 'a 14-minute read' for six minutes of sentences. Payload: count prose words only by stripping fenced blocks first (an awk toggle on lines starting with three backticks, piped to `wc -w`), then compare the two numbers across your posts and publish the worst offender. Ed's escalation: a post that's nothing but one 2,000-line log in a code fence, a post with nested fences, a post using `~~~` fences the awk toggle doesn't know about, and a CJK post where `wc -w` counts a paragraph as one word. Gotchas to keep in: an unclosed fence makes the toggle swallow the rest of the file, so print a warning when the count ends inside a fence; and decide on purpose whether code counts as 'reading', since readers do skim it, then label the number accordingly."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0001/stating-the-stats/
+    source_title: "Forging the Stats Portal: Data Analytics Quest (Level 0001)"
+    fingerprint: 79813b1a776c
+  - id: SRC-224
+    kind: hack
+    title: "devcontainer.json is not JSON: the // comment that breaks jq and json.load, and the sed 'fix' that eats every https://"
+    brief: "VS Code reads `devcontainer.json`, `tsconfig.json` and `settings.json` as JSONC, so comments and trailing commas work fine in the editor. Then a CI script runs `jq . .devcontainer/devcontainer.json` or `python3 -c 'import json,sys; json.load(open(sys.argv[1]))'` on the same file and dies with a parse error. Payload: know which files are JSONC, and parse them with something that understands comments (the devcontainer CLI's `devcontainer read-configuration`, a JSON5/JSONC parser, or a comment stripper that respects strings), never with `sed 's://.*$::'`. Gotchas to keep in: that sed 'fix' also cuts every `\"https://...\"` value in half, which is the funniest way to trade one parse error for a different one; trailing commas still fail a strict parser after the comments are gone; and labelling a docs fence `jsonc` instead of `json` tells readers and linters which dialect they're copying. Writer: run every parser against one real file with a comment, a URL and a trailing comma, and paste the actual errors."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-23-system-engineer-1001/
+    source_title: "Quest Report: System Engineer L1001 (2026-07-23)"
+    fingerprint: e0a61255c683
+  - id: SRC-225
+    kind: hack
+    title: "Agent memory in upload-artifact forgets everything by the next run: download-artifact reads only the current run unless you pass run-id"
+    brief: "A workflow uploads `docs/agent-memory/` as an artifact and calls it 'memory'. Tomorrow's run starts empty, because `actions/download-artifact@v4` downloads from the current run by default. Payload: find the last successful run with `gh run list --workflow agent.yml --status success --limit 1 --json databaseId -q '.[0].databaseId'`, then pass `run-id` and `github-token` to download-artifact (the token needs `actions: read`), or decide the memory matters enough to commit it to the repo. Gotchas to keep in: the very first run has no previous artifact, so handle that case on purpose instead of letting it fail the job; artifacts expire under the repo's retention setting (90 days by default), so 'long-term memory' has a shelf life; two overlapping runs can read the same memory and the slower one overwrites the other's, so add a `concurrency:` group; and the quest's own check, `test -d docs/agent-memory`, passes on an empty directory, so test for files instead (`compgen -G 'docs/agent-memory/*.md'`). Writer: prove the cross-run restore across two real runs in a scratch repo."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-23-system-engineer-1001/
+    source_title: "Quest Report: System Engineer L1001 (2026-07-23)"
+    fingerprint: 574aea259eb4
