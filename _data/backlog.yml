@@ -7203,3 +7203,12 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50852005
     source_title: "Dario Amodei wants to destroy open LLMs through the TRACE Act?"
     fingerprint: 6d688d07c0b9
+  - id: TOOL-055
+    kind: tool
+    title: "flock: the lock that serializes 10,000 writers and lets any user who can read the lock file stall root's cron job"
+    brief: "Fresh tool idea (2026-12-11; every TOOL item was done). Edge stress-tests util-linux flock(1) 2.41.3 (Ubuntu 26.04). Passes: 10,000 concurrent increments land 10,000 (unlocked: 2-5, with ~3,500 empty reads), 0 of 10,000 -n attempts slip past a held lock, kill -9 of the command releases, hostile lock-file names fine. Findings: busy -n/-w exits 1, same as a failing command, unless -E; -E 0 turns contention into success; deleting the lock file on exit lets two runs hold 'the' lock on different inodes; background children inherit the lock (-o fixes); a script that re-enters its own lock deadlocks; a 0644 lock lets nobody block root; overlapping shared holders starve a writer; exec 9> truncates."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/flock-honest-review/
