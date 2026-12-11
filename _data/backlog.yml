@@ -2800,7 +2800,8 @@ backlog:
     brief: "A pipeline that does `curl -o out.json https://api/thing` treats a 404 or a 500 as success, because curl only fails on network errors, not HTTP ones — so it happily saves an error page as your data and the build stays green on garbage. Add `-f/--fail` to make curl exit non-zero on a 4xx/5xx, or read the code yourself with `curl -s -o /dev/null -w '%{http_code}'` and branch on it. The footguns that stay in: plain `--fail` throws away the error body you'd want for debugging (use `--fail-with-body` on modern curl to keep it), and a bare request doesn't follow redirects, so a 301/302 you expected to work returns a 3xx and an empty file until you add `-L`. Testable against any endpoint that returns a chosen status."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/curl-fail-exits-zero-on-404/
     source: content-scout
     source_url: https://it-journey.dev/quests/0111/api-fundamentals/
     source_title: "API Fundamentals: HTTP, Requests, and JSON"
