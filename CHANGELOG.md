@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/bamr87/lifehacker.dev/compare/v0.4.0...v0.4.1) (2026-12-11)
+
+
+### Fixed
+
+* **features:** unique, numbered feature ids (LHD-011, LHD-012) + lint guard ([a54e894](https://github.com/bamr87/lifehacker.dev/commit/a54e8943b6576fa07ba852c5de3273c9fdefa20f))
+
 ## [0.4.0](https://github.com/bamr87/lifehacker.dev/compare/v0.3.0...v0.4.0) (2026-12-08)
 
 
