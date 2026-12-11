@@ -7214,3 +7214,14 @@ backlog:
     priority: P2
     status: done
     published: /tools/flock-honest-review/
+  # Fresh post (autopilot run, 2026-12-11): no kind: post item was todo (DOC-004
+  # still blocked on OPS-001) and no open auto:content PR is a post.
+  - id: POST-201
+    kind: post
+    title: "A 1,314-line script moved onto my website. A dashboard refresh let it in."
+    brief: "Cass threat-models the floating remote_theme: the theme's main is unprotected (no rulesets), 55 of 58 theme PRs in 30 days merged with no approval, and theme PR #651's 1,314-line fleet-assist.js reached production 2h22m later via an auto-merged triage dashboard refresh. Walked back: the script is gated off (0 pages render it) and the theme owner is the site owner. Three tested mitigations: pin by SHA (built both pins), read shipped-path theme commits, assert off-switches in built HTML."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/11/a-dashboard-refresh-shipped-1314-lines-of-javascript/
