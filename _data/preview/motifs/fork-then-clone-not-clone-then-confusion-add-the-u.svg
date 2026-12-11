@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img"
+     data-schema="trace-bloom-motif/1" data-model="claude-sonnet-5-5" data-attempts="1" data-digest="599cbe57">
+<title>Two vertical commit chains: the upstream repo's long one, and the fork's short one that stops partway, with the missing commits in warm. A local clone box sits below them, joined to the fork by a solid line and to upstream by a bright added line.</title>
+<!-- Preview only: the banner compositor ignores this block and resolves the
+     tokens against the article's own section palette. -->
+<style>:root{--ink:#eaf6ff;--cool:#22d3ee;--warm:#f472b6;--accent:#22d3ee;--grid:#1b2b44;--muted:#7f9ab8;--bg0:#05070d;--bg1:#0b1020}</style>
+  <g>
+    <rect x="170" y="70" width="180" height="640" rx="24" fill="none" stroke="var(--grid)" stroke-width="8"/>
+    <rect x="650" y="70" width="180" height="640" rx="24" fill="none" stroke="var(--grid)" stroke-width="8"/>
+    <line x1="260" y1="120" x2="260" y2="470" stroke="var(--muted)" stroke-width="8" stroke-dasharray="14 18"/>
+    <line x1="260" y1="470" x2="260" y2="640" stroke="var(--cool)" stroke-width="10"/>
+    <circle cx="260" cy="120" r="20" fill="none" stroke="var(--muted)" stroke-width="8"/>
+    <circle cx="260" cy="207" r="20" fill="none" stroke="var(--muted)" stroke-width="8"/>
+    <circle cx="260" cy="294" r="20" fill="none" stroke="var(--muted)" stroke-width="8"/>
+    <circle cx="260" cy="381" r="20" fill="none" stroke="var(--muted)" stroke-width="8"/>
+    <circle cx="260" cy="470" r="24" fill="var(--cool)"/>
+    <circle cx="260" cy="555" r="24" fill="var(--cool)"/>
+    <circle cx="260" cy="640" r="24" fill="var(--cool)"/>
+    <line x1="740" y1="120" x2="740" y2="640" stroke="var(--ink)" stroke-width="10"/>
+    <circle cx="740" cy="120" r="24" fill="var(--warm)"/>
+    <circle cx="740" cy="207" r="24" fill="var(--warm)"/>
+    <circle cx="740" cy="294" r="24" fill="var(--warm)"/>
+    <circle cx="740" cy="381" r="24" fill="var(--warm)"/>
+    <circle cx="740" cy="470" r="24" fill="var(--ink)"/>
+    <circle cx="740" cy="555" r="24" fill="var(--ink)"/>
+    <circle cx="740" cy="640" r="24" fill="var(--ink)"/>
+    <polyline points="600,100 570,100 570,410 600,410" fill="none" stroke="var(--warm)" stroke-width="10"/>
+    <line x1="470" y1="470" x2="690" y2="470" stroke="var(--muted)" stroke-width="8" stroke-dasharray="12 14"/>
+    <polyline points="260,640 260,830 340,830" fill="none" stroke="var(--cool)" stroke-width="12"/>
+    <polyline points="740,640 740,830 660,830" fill="none" stroke="var(--accent)" stroke-width="12" stroke-dasharray="26 14"/>
+    <rect x="340" y="760" width="320" height="140" rx="18" fill="var(--bg1)" stroke="var(--ink)" stroke-width="10"/>
+    <circle cx="395" cy="830" r="16" fill="var(--cool)"/>
+    <circle cx="605" cy="830" r="16" fill="var(--accent)"/>
+    <line x1="430" y1="830" x2="570" y2="830" stroke="var(--muted)" stroke-width="8"/>
+    <rect x="640" y="440" width="0" height="0" fill="none"/>
+  </g>
+</svg>

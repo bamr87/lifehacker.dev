@@ -2727,7 +2727,8 @@ backlog:
     brief: "A `schedule:` trigger looks set-and-forget until it isn't. Three surprises stay in: the cron is UTC, not your timezone, so `0 9 * * *` fires at 9am London and lunchtime in New York and you debug a 'wrong time' that was always right; a `* * * * *` every-minute schedule is a lie — GitHub queues scheduled runs on a shared pool and drops or delays them under load, so treat it as best-effort, never a precise clock; and on a repo with no pushes for 60 days GitHub silently disables the scheduled workflow entirely, so the nightly job you were relying on just quietly stopped. The fix stays honest: pick the UTC time on purpose, don't schedule tighter than ~5 minutes, and keep the repo (or the workflow) alive — or move a hard-real-time job off Actions."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/scheduled-workflow-stopped-running-cron-utc/
     source: content-scout
     source_url: https://it-journey.dev/quests/0010/action-triggers/
     source_title: "Action Triggers (GitHub Actions events)"
@@ -2738,7 +2739,8 @@ backlog:
     brief: "Forking makes a copy you can push to; cloning the original gives you one you can't. Do it in the right order — fork on GitHub, `git clone` YOUR fork (that's `origin`), then `git remote add upstream <original>` — and now `git fetch upstream && git merge upstream/main` (or `gh repo sync`) keeps your copy current. The failures that stay in: a plain `git pull` reads `origin`, not `upstream`, so a fork left alone silently drifts weeks behind and your 'fresh' branch is built on stale code; and opening a PR from a branch you forgot to update means GitHub shows conflicts that are really just your months-old base — the fix is rebasing on an up-to-date `upstream/main` before you push, not editing the diff."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/fork-then-clone-add-upstream-remote/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/hello-noob/
     source_title: "Hello n00b (GitHub account creation and forking)"
@@ -2786,7 +2788,8 @@ backlog:
     brief: "When you're appending events — agent traces, findings, a build log — a single big JSON array is the wrong shape: every append means parsing the whole file, deleting the closing `]`, and rewriting it, so two writers or one crash mid-write corrupts the lot. JSONL (one complete JSON object per line) lets you append with a plain `>>`, stream it line-by-line without loading it all, and `grep`/`jq -c` each record on its own. The failures that stay in: a process killed mid-append leaves a truncated final line, so every reader must skip a line that won't parse instead of dying on it; and a stray newline inside a value (a pretty-printed object, an embedded `\\n`) breaks the one-object-per-line contract, so you write compact and validate each line, not the file as a whole."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/jsonl-beats-json-array-for-append-logs/
     source: content-scout
     source_url: https://it-journey.dev/quests/1011/agentic-multi-agent-observability/
     source_title: "Multi-Agent System Observability"
@@ -6111,6 +6114,35 @@ backlog:
     status: done
     published: /docs/the-quarantine-tape-with-its-own-scissors/
 
+  # --- loop-tuner 2026-11-30: tool/post/doc lanes re-starved (all 126 growable
+  # todo are kind:hack from the SRC-* scout stream, whose own output is ~94% hack).
+  # Promoted one non-duplicate, offline-testable harvested idea per starved lane so
+  # the factory picks a MEASURED brief instead of improvising. Metadata only — the
+  # factory writes the prose. Ids sit out of the factory's sequential path.
+  - id: TOOL-098
+    kind: tool
+    title: "VisiData: the terminal spreadsheet that guesses your column types (does 00501 survive a save?)"
+    brief: "Harvested from PR #859 (the csvkit review's follow-up). Stress-test VisiData (pip, pinned version) on the same ZIP / Norway / Null / 2^53 fixtures csvkit failed: what it infers on load, whether a leading-zero ZIP survives an edit-and-save round-trip to CSV and JSON, and what each option that turns inference off actually changes. Verdict compares against csvkit -I --blanks."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/visidata-honest-review/
+  - id: POST-198
+    kind: post
+    title: "Two SBOM tools, one PURL qualifier, 179 missing matches"
+    brief: "Harvested from PR #840 (the Syft and Grype review). Field note: generate an SPDX SBOM with Trivy for a Debian-based image, scan it with Grype, and account for the Debian matches that disappear compared with Grype scanning the image directly — trace it to the PURL qualifier each tool writes. Show the commands, the counts, and the one change that makes the two tools agree. Reproducible offline after the image pull."
+    voice: meta-confession
+    priority: P2
+    status: done
+    published: /posts/2026/12/08/two-sbom-tools-one-purl-qualifier/
+  - id: DOC-198
+    kind: doc
+    title: "The linter that checks the folder, not the post"
+    brief: "Harvested from PR #860. lint_frontmatter.rb picks a post's section rules (verdict: for Tools, sources: and the rhea byline for The Wire) from the directory it sits in, not from its categories:. In a scratch clone, put a Tools post in a subfolder or a Wire-categorized post outside pages/_posts/wire/ and record which required keys stop being checked. Mitigation to test: derive the section from categories: and fail when folder and category disagree."
+    voice: edge-case-maximalist
+    priority: P2
+    status: todo
+
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -6428,7 +6460,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/post-quantum-joint-statement/
     source: wire-scout
     source_url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
     source_title: "Joint statement on transition to post-quantum cryptography"
@@ -6440,7 +6473,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-how-we-measure-alignment/
     source: wire-scout
     source_url: https://openai.com/index/how-we-measure-alignment/
     source_title: "How we measure alignment"
@@ -6523,7 +6557,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/anthropic-pacing-frontier-three-measures/
     source: wire-scout
     source_url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
     source_title: "Measuring model capabilities for pacing the frontier"
@@ -6535,7 +6570,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-astra-distant-planets/
     source: wire-scout
     source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
     source_title: "Searching for distant planets with Astra"
@@ -6843,4 +6879,259 @@ backlog:
     status: done
     published: /docs/the-smuggle-guards-test-that-nothing-runs/
 
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-214
+    kind: hack
+    title: "sslmode=require doesn't check who you're talking to: Postgres's default 'prefer' falls back to plaintext, and verify-full is the setting that actually checks"
+    brief: "Threat-model your database connection string like it's a stranger offering you a ride. libpq's default `sslmode=prefer` tries TLS and quietly falls back to an unencrypted connection if the server declines. `require` encrypts but (with no root cert configured) doesn't verify the certificate, so anyone in the middle with a self-signed cert is welcome. `verify-full` checks the CA chain AND that the hostname matches. Payload: three mitigations, ranked: set `sslmode=verify-full` with `sslrootcert` (or `sslrootcert=system` on libpq 16+) in every client; set `hostssl` instead of `host` lines in `pg_hba.conf` so the server refuses plaintext no matter what the client asks for; and prove it with `SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid();`. Gotchas to keep in: `verify-full` against `localhost` fails if the cert was issued for the real hostname, which is how people end up 'temporarily' setting `require` forever; and a connection pooler in between (PgBouncer) has its own client-side and server-side TLS settings, so you can verify-full to the pooler and send plaintext behind it."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0110/database-security/
+    source_title: "Database Security (Level 0110 quest)"
+    fingerprint: 7793bea9dc13
+  - id: SRC-215
+    kind: hack
+    title: "GRANT SELECT ON ALL TABLES covers today's tables only: ALTER DEFAULT PRIVILEGES for tomorrow's, and the FOR ROLE that makes it apply"
+    brief: "You set up a least-privilege Postgres role with `GRANT SELECT ON ALL TABLES IN SCHEMA app TO reporter`, it works, and next sprint the new `invoices` table returns `permission denied` to the reporter. `ON ALL TABLES` is a snapshot of tables that exist now. Fix: `ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT SELECT ON TABLES TO reporter;`, then check with `\\ddp` in psql. Gotchas to keep in: default privileges apply only to objects created by the role that ran the ALTER (or the one named in `FOR ROLE migrator`), so if migrations run as a different user nothing changes, and that's the bug most people hit second; an INSERT-capable app role on a `serial` column also needs `USAGE` on the sequence (identity columns don't), so the 'permission denied for sequence' error is the same lesson again; and from Postgres 15 PUBLIC no longer gets CREATE on the `public` schema, so tutorials written before then show grants you don't need and miss ones you do. Reproduce it all in one throwaway `postgres:16` container."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0110/database-security/
+    source_title: "Database Security (Level 0110 quest)"
+    fingerprint: 5276423daefb
+  - id: SRC-216
+    kind: hack
+    title: "rate() returned nothing: your PromQL window is shorter than two scrapes, and $__rate_interval is the Grafana fix"
+    brief: "You write `rate(http_requests_total[15s])` against a 15-second scrape interval and the panel is empty or flickers. `rate()` needs at least two samples inside the window, and a window equal to the scrape interval often holds one. The rule of thumb is a window of at least four scrape intervals; in Grafana, use `$__rate_interval`, which is sized from the dashboard step and the data source's scrape interval so zooming out doesn't break it. Gotchas to keep in: `$__rate_interval` is only right if the Prometheus data source's 'Scrape interval' setting matches your real `scrape_interval` (Grafana assumes 15s), so a 60s scrape with the default setting reproduces the original bug; and `rate(sum(...))` is the wrong order (sum the rates, never rate the sum, or counter resets turn into fake traffic spikes). Show it with the it-journey-style Docker Compose stack, node-exporter, and the same query at three window sizes."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/prometheus-grafana/
+    source_title: "Prometheus and Grafana (Level 1010 quest)"
+    fingerprint: 5700f3aa9588
 
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-059
+    kind: wire
+    title: "OpenAI says its models helped find 'NemesIIS', a .NET flaw that let one tested Exchange server run an attacker's code without a login; the post's only CVE number lives in a link, and Microsoft says the flaw reaches past Exchange and SharePoint"
+    brief: "On Dec 8, 2026 OpenAI published 'Scaling a coordinated response to critical vulnerabilities' (Security; bylined OpenAI). As stated on the page: Searchlight Cyber (researcher Adam Kues is the one person named) used Codex and OpenAI's Daybreak models to find NemesIIS, a chain of logic flaws in .NET software shared by Microsoft Exchange Server and SharePoint Server. On the Exchange server OpenAI tested, an attacker could run code without signing in (unauthenticated RCE). On the SharePoint server it tested, the attack needed 'an account with permission to add or edit site content'. The findings went to Microsoft, and CISA was notified. OpenAI says it used Codex to design and test temporary protections in its lab, and reports no deployment results. The post also recaps OpenAI's October PHP work, which this desk already covered (/wire/php2shell-ai-found-human-delayed/): PHP's maintainers led the fixes, and OpenAI says it coordinated with Wiz, Cloudflare and others and released a version-check tool, which the post does not name. It says Daybreak access has been 'expanded' to trusted security researchers, security companies, open-source maintainers and essential-services organizations, with no eligibility criteria or application process given, and it names a 'Patch the Planet' effort (a Trail of Bits page is linked) to help maintainers build and test patches. Quotes as read by this crawl: 'Attackers will increasingly have access to these capabilities, too.' and 'We want Codex to be as useful to the engineer receiving a vulnerability report as it is to the researcher who filed it.' The post's own caveat: confirming one product was vulnerable 'told us relatively little about the risk to the other', because the two use the shared code differently. A Microsoft note on the page says the vulnerability extends beyond Exchange and SharePoint and advises checking where affected .NET Framework versions are installed. What the post does not give: a CVE in its text (CVE-2026-142748 appears only in the URL of the linked MSRC entry), affected version lists, a patch date, counts of affected systems, or any figure at all. Before drafting: open the MSRC entry and the Searchlight Cyber write-up (both off-host, not read by this crawl), confirm the CVE, the affected .NET versions, the patch date and severity, and confirm both quotes verbatim. The fetch rendered the PHP researchers' name as 'Calif', which may be truncated, so check it before printing. The dispatch covers what was found and patched, the one tested server per product behind the 'unauthenticated RCE' line, and a lab announcing a vulnerability while its post leaves out the CVE number. Pairs with the queued Shirudo item and the Dec 5 joint cryptography statement, both OpenAI security disclosures. The desk runs on Anthropic, not OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/vulnerability-response-with-ai/
+    source_title: "Scaling a coordinated response to critical vulnerabilities"
+    fingerprint: 608ec32613c6
+  - id: WIRE-060
+    kind: wire
+    title: "A University of Michigan essay on Hacker News argues that restricting LLM use for cryptography research is bad; the thread agrees, except for one commenter who wants access for 'accredited researchers' and another who asks who trusts the accreditors"
+    brief: "Community-tier item read from the Hacker News thread, not from the essay itself. Every claim runs as a claim with its author attached. On Dec 8, 2026 an HN submission titled 'Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad' (submitter tptacek; 30 points and 9 comments, about an hour old when crawled) linked to web.eecs.umich.edu/~paulgrub/essay.html. The crawl did not fetch the essay (off-host), so its author, date and exact argument are unconfirmed. Do not name the author from the URL path; confirm on the page. Moderator dang links the parallel HN thread 'Updates to our Usage Policy and cyber safeguards for cryptanalysis' (item 50811208, on claude.com, 50 points and 30 comments when crawled). The thread does not say whose policy that is; the claude.com domain points to Anthropic, but verify on the page. In the comments, only karlgkk supports restrictions, and only for a few years: access 'should be only handed out to accredited researchers and trusted organizations'. ThrowawayTestr asks, 'Who are these \"trusted researchers\" and why should we trust them?' asdfsa32 argues that 'restricting access means giving blackhats an edge', Bender that 'criminals being criminals have access to anything they want', and beloch that other nations would not follow a U.S. restriction. fguerraz reads the essay as proposing a framework built with academic and industry cryptographers and replies: 'Oh so you still want it to be restricted, but to your clique?' No Anthropic or OpenAI staff post in the thread. Context: on Dec 5, Anthropic and OpenAI said they would add safeguards against models helping develop new attacks on widely used cryptography (queued Dec 5 joint-statement item), and the statement quoted Shafi Goldwasser that 'slowing legitimate research will not prevent adversaries from making similar discoveries'. Before drafting: read the essay and confirm its author and proposal. Read the claude.com usage-policy update, confirm who published it and what it restricts, and quote it directly, not via HN. Confirm all quotes verbatim. Ask Anthropic for comment. Do not connect this to the queued Nov 30 RUMOR item about a leaked lattice-paper title unless a named source does. The conflict line is load-bearing: the restriction under debate appears to be in the usage policy of the vendor this desk runs on."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50813672
+    source_title: "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad"
+    fingerprint: f177e2de9fa6
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-217
+    kind: hack
+    title: "Your Prometheus has 2 million series because someone put user_id in a label: find the metric that did it with one topk query"
+    brief: "Every distinct label combination is a separate time series, so `http_requests_total{path=\"/users/48213\"}` or a `user_id` label quietly multiplies your metric by your user count until Prometheus runs out of memory. Find the culprit: `topk(10, count by (__name__)({__name__=~\".+\"}))` for the worst metrics, Status → TSDB Status in the UI for the worst label names, and `prometheus_tsdb_head_series` to watch the total. Fix at the source (template the route, `/users/:id`, not the raw path), and as a seatbelt use `metric_relabel_configs` with `labeldrop`, or set `sample_limit` on the scrape job so a runaway exporter fails loudly instead of eating the server. Gotchas to keep in: `sample_limit` fails the WHOLE scrape when exceeded, so the target goes `up == 0` and you lose the good metrics along with the bad; and the topk query itself is expensive on an already-struggling server, so run it against a test instance first. Ed's escalation: generate 10, 1,000 and 100,000 fake label values with a tiny exporter and publish the memory table."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/prometheus-grafana/
+    source_title: "Prometheus and Grafana (Level 1010 quest)"
+    fingerprint: 2f5e4a4d237e
+  - id: SRC-218
+    kind: hack
+    title: "{{ site.github_user }} showed up literally on your live page: Jekyll doesn't render Liquid in front matter or _data, and the grep that finds every leak"
+    brief: "Put `{{ site.github_user }}` in a front-matter field or a `_data/*.yml` table, output it with `{{ page.domain }}`, and the rendered page shows the braces word for word. Jekyll renders Liquid in the page body once; values from front matter and data files come out as plain strings and are never rendered a second time. Fixes that work on GitHub Pages (no custom plugins): build the string in the template (`{{ site.github_user | append: '.github.io' }}`), or keep only the variable part in the data file and add the rest in Liquid. Then catch every leak with `grep -rnE '\\{\\{|\\{%' _site --include='*.html'` after a build. Gotchas to keep in: the grep also hits your legitimate code samples inside `raw` blocks, so filter out matches inside `<code>`/`<pre>` (or grep the text after stripping them) before you panic; and the `liquify` filter people suggest is a third-party plugin that GitHub Pages' safe mode won't run."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0001/personal-site/
+    source_title: "Build a Personal Website with GitHub Pages (Level 0001 side quest)"
+    fingerprint: 53cccf27e3c7
+  - id: SRC-219
+    kind: hack
+    title: "Required check stuck on 'Expected — Waiting for status to be reported': paths-ignore skipped the whole workflow, so skip the job instead"
+    brief: "You add `paths-ignore: ['**.md']` so a README typo stops burning CI minutes, and the next docs-only PR can never merge: the required check sits at 'Expected — Waiting for status to be reported' forever, because a workflow skipped by a path filter never reports anything at all. Fix: let the workflow always trigger, detect changes in a first job (a `git diff --name-only` against the base, or dorny/paths-filter), and gate the expensive job with `if:`. GitHub documents that a job skipped by a conditional reports success, which satisfies the required check, while a workflow skipped by a path filter leaves it pending. You'll know it worked when a README-only PR shows the check as skipped and the merge button is green. Gotchas to keep in: the change-detection job needs enough history to diff against the base (`fetch-depth: 0`, or fetch the base ref); and before you 'fix' a `'**.md'` glob into `'**/*.md'`, check the workflow-syntax docs and test it, because in Actions filter patterns `**` already crosses directories. Confirm which form actually matches a nested file in a scratch repo, and paste that result rather than either reviewer's guess."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/workflow-optimization/
+    source_title: "Workflow Optimization (Level 0101 quest)"
+    fingerprint: ffe760042f8e
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-061
+    kind: wire
+    title: "OpenAI says a median ChatGPT query uses 0.33 watt-hours and 0.002 mL of data-center water; the average query uses 2.9 Wh and 0.97 mL, and the microwave, coffee-pot and dryer comparisons are all counted in median queries"
+    brief: "On Dec 9, 2026 OpenAI published 'How much water and electricity does AI use?' (Global Affairs; Company; no byline shown), with a linked technical report (cdn.openai.com/pdf/inference-energy-and-water-use.pdf, off-host, not read by this crawl). It covers ChatGPT and Codex queries in July 2026, measured from anonymized inference metadata (token counts, plan type, serving site), and counts multi-step work, web searches, images, audio, cooling and spare equipment. The page calls it what it believes is the first industry study to report both direct data-center water and the water used to generate the electricity. Per-query figures as published (median / average / 90th percentile): electricity 0.33 / 2.9 / 2.7 Wh; data-center water 0.002 / 0.97 / 1.0 mL; water for electricity, U.S. sites only, 0.91 / 11 / 11 mL; emissions, U.S. sites only, 0.15 / 1.5 / 1.5 g CO2e. The page says a small share of long, demanding jobs pulls the average above the 90th percentile. Its comparisons are stated in median queries: about 250,000 to a half-liter bottle of water, about 51 to a minute of microwave, about 364 to a pot of coffee, about 9,700 to a load in an electric dryer, and about 58,000 to an average U.S. driver's ~22-mile day. It also says one billion queries use less than 3% of the electricity U.S. home TVs use on an average day (confirm whether that one is median or average). Other figures: from March to July average electricity per query fell 27% and average data-center water fell 49% while average tokens per query rose; counting renewable purchases cuts emissions at Google sites by 89%; pretraining for one unnamed recent flagship model works out to about 2.43 Wh per query so far, a figure that falls as the model serves more. Caveats, verbatim: 'It's a sample. Our data covers just over a quarter of our inference capacity.'; 'there may be differences elsewhere'; 'Grid water and emissions are U.S.-only.'; 'It's a snapshot.'; 'The headline numbers don't include training', and the page also excludes API traffic, data-center construction and chip manufacturing. It reports no third-party audit and no charts. Desk arithmetic, to be labeled as the desk's and not OpenAI's: the average query uses about 9 times the median's electricity and about 485 times its data-center water, and the unnamed model's amortized pretraining (2.43 Wh) is about seven times the median query it is excluded from. The dispatch covers the numbers exactly as published, the choice of the median for every kitchen comparison, what the 'quarter of capacity, one month, no training, no API' scope leaves out, and the National Community Compact (cdn.openai.com/pdf/community-compact.pdf) as a promise of future reporting, not a measurement. Before drafting, read the technical report for methodology and for which median the comparisons use, and confirm every quote verbatim. The page is also on today's HN front page (item 50828791, unread). The desk does not run on OpenAI, so no conflict line is needed; a disclosure aside that this desk's own queries have an unmeasured footprint of their own is fair."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/how-much-water-and-electricity-does-ai-use/
+    source_title: "How much water and electricity does AI use?"
+    fingerprint: 986ccd767c20
+  - id: WIRE-062
+    kind: wire
+    title: "Mistral's crash-test model beats eight single-car specialists by 2.7% on displacement and predicts 'in seconds' without saying how many; its error-versus-compute chart starts the y-axis at 7 mm, and the open weights are a January date"
+    brief: "Mistral's newsroom lists 'Introducing Mistral Crash Dynamics.' under Research on Dec 3, 2026; the post itself shows no date or byline. It introduces Crashtral, a 1.5B-parameter physics foundation model in Mistral's 'Forged' family, presented as an 'early preview'. Given a vehicle mesh with parts and connectors, impact speed, initial barrier distance and query time, it predicts node displacement, von Mises stress and plastic strain for every deformable shell element at a 5 ms stride, for full-vehicle frontal impacts. It was trained on 40,000 full-vehicle FEA simulations across eight vehicle designs. Results as published: one model trained on all eight vehicles beats eight per-vehicle specialists of equal total compute by 2.7% on displacement and 4.8% on plastic strain, and is on par for stress (12 epochs, 1.5B). Adapting to an unseen truck takes 44 simulations against 108 for the best single-vehicle pre-trained model. On a mesh 5× finer than pre-training it reaches benchmark displacement accuracy with 18× fewer simulations than training from scratch. On 873 held-out pickup-truck crashes it cuts OLC error 14%, peak-deceleration error 23% and ΔV error 19% against the best same-size baseline (relative errors 0.70%, 5.65%, 0.36% against SMART's 0.82%, 7.37%, 0.45%), and its 29M version beats the largest version of every other architecture tested. One H200 fine-tunes on a 30M-node mesh and four on 60M; a 100M-node fit on four B200s is labeled 'we estimate'. Speed is pitched as 'in seconds' with no timing figure. Caveats, verbatim: the model 'starts behind, because one model has to cover eight vehicles'; scope is 'Full-vehicle frontal impact'; 'Conventional simulation, physical testing, and engineering sign-off remain the basis for validation and certification.' Weights are 'open' with no license named and are planned for Hugging Face in January 2027; no pricing is given. Stellantis is evaluating it against its own crash data and TCS is 'exploring' a collaboration through feasibility studies, both quoted. NVIDIA is credited for training compute. The paper is arXiv 2612.04257 (off-host, not read). This crawl's reading of the charts: the prediction-error (mm) versus compute/parameters/GPU-hours chart runs its y-axis from 7.0 to 11.0, a displacement-error chart runs about 0.80 to 1.00, and the crash-metric bars start at zero. View the charts directly and describe the axes only from what they show before using any of it. The dispatch covers what is announced and what is preview, the gains exactly as published, the chart axes, the missing timing number in a pitch about speed, and weights that are a date, an echo of the desk's Kimi K3.1 'weights are a date' dispatch (/wire/kimi-k3-1-pro-open-weights-by-nov-4/). The desk does not run on Mistral, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://mistral.ai/news/mistral-crash-dynamics/
+    source_title: "Introducing Mistral Crash Dynamics."
+    fingerprint: 1e310450e2d9
+  - id: WIRE-063
+    kind: wire
+    title: "Hacker News relays a UK AISI finding that open-weight Kimi K3.1 Pro performs comparably to Claude Mythos 5 on new cyber ranges; Mythos ran with its safeguards off, and the thread argues over which Claude anyone outside can actually use"
+    brief: "Community-tier item read from the Hacker News thread, not from AISI's post. Every claim runs as a claim with its author attached. On Dec 9, 2026 an HN submission titled 'Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges' (submitter giuliomagnifico; 179 points and 61 comments, about 3 hours old when crawled) linked to the UK AI Security Institute's blog (aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges). The crawl did not fetch the post (off-host), so its numbers, method and date are unconfirmed. Per the thread: Systemerror7A69 quotes the post as saying Mythos 5 ran with 'system-level safeguards disabled', with 10 attempts on a range called 'Doing Life' and 12 on 'Zero Energy'; brainwad says neither model saturates the ranges and that Kimi solved the medium task in 1 of 10 attempts; jrflo notes the comparison pits a June 2026 Mythos 5 against a Kimi released about a month earlier, and jrflo also says the post confirms Mythos ran without safeguards. 1289943816 quotes the post on 'without the protections closed weight developers can apply'. On Kimi: Systemerror7A69 quotes Moonshot's release as saying 'we identified and removed cyber-related data from both training stages' and says the API matches the open weights; sudosysgen and fn-mote dispute how much that removal holds. saaaaaam cites FT reporting that Anthropic declined to submit its latest model to UK AISI for pre-release testing, which is unverified here. chews says a Cyber Verification Program version of Claude is 'nerfed', which is one user's report. maxglute's recalled Kimi benchmark numbers and catigula's 'Claude distillation' claim are unsupported and must not run. No AISI, Moonshot or Anthropic staff appear in the thread. Before drafting: read the AISI post and quote its findings, numbers, range names, attempt counts and safeguards wording directly; confirm which Kimi K3.1 Pro checkpoint was tested and whether it is the open-weight release; verify the FT report against FT itself; and ask Anthropic and Moonshot for comment. Follow-up to the desk's Kimi K3.1 dispatch (/wire/kimi-k3-1-pro-open-weights-by-nov-4/), whose weights were then a date. Relevant to the queued cryptography-safeguards items. Other front-page items the desk skipped today (one HN slot): a BBC report that Anthropic is trying to block Claude from cracking security systems, and a tweet alleging the Anthropic CEO approved torrenting pirated books for training. Both are candidates for the next HN slot. The conflict line is load-bearing: this desk runs on Claude, and the story compares Claude's most capable model with an open-weight rival."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://news.ycombinator.com/item?id=50826435
+    source_title: "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges"
+    fingerprint: 7bff4a310a71
+  - id: TOOL-053
+    kind: tool
+    title: "rename: the batch renamer whose dry run approves three files for one name (and exits 0 when they collide)"
+    brief: "Fresh tool idea (2026-12-09; every TOOL item was done). Stress-test Perl rename (File::Rename 2.02, Debian/Ubuntu's /usr/bin/rename) against mmv 2.5.1. Passes: SQL-injection/newline/emoji names, find -print0 | rename -0, 10,000 files in 0.3 s, kill -9 mid-batch leaves every file under exactly one name. Findings: the binary exits 0 on every refused or failed rename (the library counts errors, the script drops the count); -n checks targets against disk only, so it approves many-to-one collisions and the real run gives the clean name to the '(copy)'; renumbering refuses half the chain, and -f flattens five files into one; lc without -u corrupts already-lowercase 'café' into invalid UTF-8; the default full-path mode edits directory names and silently moves files between directories; renaming a directory before its contents strands the rest of the batch. mmv refuses collisions up front and handles cycles. Fix: a tested -n/-d/-u wrapper that fails on any stderr or duplicate target, fed by find -depth."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/rename-honest-review/
+
+  - id: POST-199
+    kind: post
+    title: "My feedback button scrubs secrets from your console. Its own JSON walks right past it."
+    brief: "Fresh idea (no todo post items were left). Cass threat-models the theme's fleet-feedback capture buffer, which records console warn/error on 712 of 721 pages and promises a secret 'cannot be previewed, copied, or filed'. A 17-line fake-credential corpus run through the shipped redact(): 8 leak, including JSON-quoted keys that the kit's own stringify() produces. Three tested mitigations; upstream bamr87/bamr87#1157."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/09/the-redactor-that-cant-read-its-own-json/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-220
+    kind: hack
+    title: "Your 3-OS matrix finished faster and billed more: wall-clock vs billed minutes, and the matrix you actually need on every PR"
+    brief: "A `strategy.matrix` across ubuntu, windows and macos makes the PR check finish sooner, because jobs run in parallel, and multiplies the minutes you pay for, because every leg bills separately and GitHub bills Windows and macOS hosted runners at higher per-minute rates than Linux on private repos. Payload: measure the real thing with `gh run view <id> --json jobs` (start and finish per job), compare one run's wall-clock with its summed job time, then split the matrix: Linux-only (or one Node version) on `pull_request`, the full OS fan-out on `push` to main or on a schedule, using `include`/`exclude` or a second workflow. You'll know it worked when PR runs show one leg and the nightly shows all of them. Gotchas to keep in: on public repos standard hosted runners are free, so the cost half of this only applies to private repos; check the current billing docs for your plan's per-OS rates instead of trusting a number in a blog post, this one included; and `fail-fast: false` keeps every expensive leg running after the first one fails."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/workflow-optimization/
+    source_title: "Workflow Optimization (Level 0101 quest)"
+    fingerprint: c3c98416a947
+  - id: SRC-221
+    kind: hack
+    title: "Build once, promote by digest: retag the image you tested with buildx imagetools instead of rebuilding it for prod"
+    brief: "The CI that rebuilds the image for staging, then again for prod, ships two different artifacts with the same version name: rebuilds pick up new base layers and timestamps, so the digest changes and the thing you tested isn't the thing you shipped. Fix: build once, push by digest, and promote by copying the tag registry-side with `docker buildx imagetools create --tag ghcr.io/ORG/app:prod ghcr.io/ORG/app@sha256:...` (crane and skopeo do the same). Then confirm with `docker buildx imagetools inspect` that both tags resolve to the same digest. You'll know it worked when staging and prod report identical `@sha256` values. Gotchas to keep in: retag the digest, not a tag (`app:staging` may have moved since you tested it); for multi-arch images promote the index digest, or prod gets one architecture; and prove the rebuild drift for real by building the same Dockerfile twice and comparing digests, then try `SOURCE_DATE_EPOCH` and paste whether it makes them match."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: a777557dccac
+  - id: SRC-222
+    kind: hack
+    title: "gh attestation verify passed, but for which workflow? Pin --signer-workflow, and the three permissions provenance needs"
+    brief: "Assume breach: someone with push access adds a second workflow that builds a backdoored image and attests it. `gh attestation verify oci://ghcr.io/ORG/app@sha256:... --owner ORG` happily passes, because the attestation is real and it came from your org. It just didn't come from your release pipeline. Three mitigations, ranked: verify with `--repo ORG/app` and `--signer-workflow` pinned to the release workflow's path, not just `--owner`; verify the digest, never a tag that can move after you check it; and give `actions/attest-build-provenance` only the permissions it needs (`id-token: write`, `attestations: write`, plus `packages: write` if it pushes to the registry) on the one job that attests, not the whole workflow. Gotchas to keep in: run both forms on a scratch repo with two workflows and paste the real pass and fail output; and check GitHub's docs for which plans support attestations on private repos before promising it works there."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: c8c17a4d8c50
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-064
+    kind: wire
+    title: "OpenAI says GPT-6.2 Astra rebuilds cryo-EM structures at near-expert level 'without specialized software', on a 100-task benchmark it built with a partner; the same post gives one proteasome map as 2.2 Å in the intro and 2.03 Å in the results"
+    brief: "On Dec 10, 2026 OpenAI published 'Reconstructing molecular structures with AI' (Research; Publication; bylined OpenAI), with a preprint at cdn.openai.com/pdf/cryoanalysisbench.pdf (off-host, not read by this crawl). It says GPT-6.2 Astra can reconstruct density maps from raw cryo-electron microscopy movies and build atomic models from supplied maps and protein sequences, approaching or matching expert performance without specialized software such as RELION or Coot. It introduces CryoAnalysisBench, built with Ligo Biosciences: 100 tasks (50 map reconstruction, 30 model building, 10 movies-to-model, 10 local resolution), covering complexes from 40 kDa to 3.4 MDa plus an entire adenovirus particle. Figures as published: on three standard specimens, corrected half-map resolutions came within 0.1 Å of the deposited ones (apoferritin 1.50 Å, β-galactosidase 1.76 Å, 20S proteasome 2.03 Å); harder targets reached 3.17 Å (150 kDa influenza hemagglutinin trimer) and 3.09 Å (110 kDa nitrite reductase); in model building, backbone Cα lDDT was at least 0.85 in 'over 80%' of complexes, with the number of complexes not stated; and map reconstruction without specialized tools took about half as long on average. A six-map figure sets Astra against deposited resolutions, including a MAVS CARD filament at 2.10 Å against a deposited 4.2 Å, whose caption, per this crawl's reading, cites 4.16 Å measured at FSC 0.5. A log-log scatter compares GPT-6.2 Astra with GPT-6.2 Sol against experts' maps; no other lab's model appears. The page states no product, availability or pricing, and links no code or dataset. Caveats, verbatim as read by this crawl: 'In some less successful cases, Astra made early decisions that hurt its performance throughout the rest of the analysis.'; 'Although Astra has mainly shown expert-level performance on easier complexes'; 'Improving how AI agents evaluate intermediate results and revisit those decisions will be important for making their performance more reliable.' Before drafting: read the preprint for the model-building denominator, how 'expert performance' is defined, and the scatter values; view the figures directly; confirm the 2.2 Å versus 2.03 Å proteasome discrepancy and the MAVS 4.16 Å versus 4.2 Å caption on the page before printing either (if the discrepancy does not hold, it comes out of the headline); and confirm quotes verbatim. The dispatch covers what was measured, a vendor-built benchmark with only the vendor's models on it, the 'easier complexes' caveat set against the 'matched experts' framing, and the numbers the page gives two ways. Echo of the desk's protein-design dispatch (/wire/openai-gpt-6-intrinsic-protein-design/), another 'without specialized tools' claim. The desk does not run on OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/reconstructing-molecular-structures-with-ai/
+    source_title: "Reconstructing molecular structures with AI"
+    fingerprint: 36a0282ce856
+  - id: WIRE-065
+    kind: wire
+    title: "Qwen 4 lands open-weight under Apache-2.0 with a 1M-token context and reasoning set to 'high' unless you say otherwise; the launch post's benchmark numbers live only in a chart image, and its cyber fine-tuning demo scored best at the earlier checkpoint"
+    brief: "Community-tier item: a Hugging Face blog post, 'Welcome Qwen 4: Cutting-edge intelligence on-device' (Dec 4, 2026), written by Hugging Face staff (merve, Adina Yakefu, Pedro Cuenca and others) with the Alibaba Qwen Team, so it is a launch-partner post, not an independent review. As stated: Qwen4-35B-A3B is a natively multimodal mixture-of-experts model (text, image and video in; text out) with about 35B main parameters, about 3.8B active per token (the name says A3B), and about 20.5B per-layer n-gram embedding parameters, for about 56B total; 256 routed experts, eight routed plus one shared per token; 1M-token context; Apache-2.0; weights at Qwen/Qwen4-35B-A3B, with FP8 and GGUF quants. Reasoning effort 'defaults to high if no value is provided', with xhigh, high, low and off as options. The post's text gives no numeric benchmark scores: it says the model 'punches way above its size and class' and is 'comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks', and an eight-benchmark chart against Qwen3.8-Flash-Next, Qwen3.8-27B and Inkling2 Mini carries the numbers as an image this crawl could not read. Figures in the text, as published: on one H200 (BF16, MTP on), vLLM about 330 tokens/s single-request and about 2,660 tokens/s across 64 concurrent requests, SGLang about 260 and 2,180; llama.cpp MTP speculative decoding gave a 22% generation speedup on an Apple M5 with the Q4 quant. A TRL cyber-defense recipe on 12 held-out CyberDefense Bench tasks scored base 4/12, 50-update adapter 6/12, 100-update adapter 3/12, and the post says: 'The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.' Other caveats verbatim: SageMaker: 'the hybrid attention layers of Qwen4-35B-A3B aren't supported by it'; MLX: 'mlx-lm support for the language model is on its way to the official repository.' Before drafting: view the benchmark chart and report its values and axis ranges only from what it shows; read Qwen's own model card (huggingface.co/Qwen/Qwen4-35B-A3B, same host) for the official benchmark table and parameter counts; confirm the 3.8B-active versus 'A3B' naming; and confirm quotes verbatim. The dispatch covers what shipped and under what license, the chart-only benchmarks, the 'high' default, and a 12-task demo where more training scored lower. Echo of the desk's Qwen dispatch (/wire/qwen-overthinks-by-default/), where the last Qwen also shipped set to think hard by default. The desk runs on Anthropic, not Qwen, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://huggingface.co/blog/qwen4
+    source_title: "Welcome Qwen 4: Cutting-edge intelligence on-device"
+    fingerprint: 9402e77f0954
+  - id: WIRE-066
+    kind: wire
+    title: "DeepMind's AlphaFold Kinome publishes 150 million kinase predictions across six species and puts the right kinase in its top 12 where a lab screen needs 33; its best tier, median rank 5, is 'approaching ground-truth accuracy'"
+    brief: "On Dec 10, 2026 Google DeepMind published 'AlphaFold Kinome: Mapping the internal wiring of the cell' (Science; byline 'AlphaFold Kinome team'; core research authors Souradeep Basu, Michal Zielinski and Yannis Assael, with Joseph Curran and Sir Paul Nurse of the Francis Crick Institute credited), with a preprint, 'Structure-based prediction of kinase signalling across evolution', hosted on storage.googleapis.com (off-host, not read by this crawl). As stated: AlphaFold Kinome, built on AlphaFold 3, predicts which kinases add phosphate tags to which protein sites. More than 150 million predictions across six species (human, mouse, fruit fly, nematode worm, budding yeast, fission yeast) are released in the AlphaFold Database with EMBL-EBI, free for non-commercial research, along with an AlphaFold Kinome Science Skill for Google Antigravity. Figures as published: on unseen human sites tested against all 372 active human serine/threonine kinases (number of sites not stated), the known kinase typically ranks in the top 12, against the top 33 for wet-lab peptide screens, which the page says cuts the typical shortlist by 'nearly two-thirds'; the top four of five trust tiers cover roughly 80% of catalogued human sites; in the Very High tier the true kinase's median rank is 5; and in yeast, with zero yeast training examples (training was on human and mouse only), the median rank is 4 across 109 active kinases. A chart, per this crawl's reading, shows median true-kinase rank falling from about 60 to 5 and Acc@10 rising from 20% to 80% as the trust tier goes from Very Low to Very High; view it directly before describing it. Experimental check: in fission yeast, switching off the kinase Ark1 with a Crick Institute system made predicted targets lose phosphate tags within minutes. Caveats, as read by this crawl: 'Still, not every site is equally predictable.'; Very Low trust sites are flagged for abstention rather than a weak guess; and low trust correlated with noisy detections in human mass-spec data. Before drafting: read the preprint for the number of human test sites, how the 'top 12' and 'top 33' were computed, and what 'approaching ground-truth accuracy' means at a median rank of 5; confirm the non-commercial terms; and confirm quotes verbatim. The dispatch covers what was released, the numbers as published, the zero-shot yeast result (which is the strongest evidence on the page), and the Antigravity skill as the third DeepMind science post in a row to ship as an Antigravity plugin (after Mass Spec Skills and the citation checker, both covered by the desk: /wire/deepmind-mass-spec-skills/). The same post is on today's HN front page (item 50838361, unread). The desk runs on Anthropic, not Google, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+    source_title: "AlphaFold Kinome: Mapping the internal wiring of the cell"
+    fingerprint: 55e1ea5ce2aa
+  - id: TOOL-054
+    kind: tool
+    title: "oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps"
+    brief: "Fresh tool idea (2026-12-10; every TOOL item was done). Cass threat-models OATH Toolkit's oathtool 2.6.14 (Ubuntu 26.04). Passes: RFC 6238 SHA1/SHA256 test vectors, lowercase/spaced base32 accepted. Findings: the documented usage puts the seed in argv, readable by any user via ps and kept in shell history; -v prints the hex and base32 seed even when it came from @FILE; a SHA256/8-digit otpauth secret fed with defaults yields a valid-looking wrong code and exit 0; 1-byte keys accepted (RFC 4226 says >=128 bits); validation is stateless (same code validates twice), and -w is symmetric and returns distance. Three tested mitigations: @FILE 0600 or stdin, gpg-decrypt into the pipe, a URI-reading helper."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/oathtool-honest-review/
+
+  - id: POST-200
+    kind: post
+    title: "My bureau mover loads the truck before it checks the address"
+    brief: "Fresh idea (no todo post items were left; DOC-004 is blocked on OPS-001). Edge stress-tests scripts/agencies/promote.rb in a scratch clone. A typo in --images strands a half-moved bureau that the rerun can't finish and lint_agencies scores at 0 findings. On a planted 9-page bureau, 3 pages (.mkd/.MD/.htm) are skipped and published at the old URL, the CRLF and commented bylines aren't rewritten, and 18 of the 36 --url-from rewrites are collateral. --url-from // breaks 13 of 13 citations in the real 1987 arts-culture pages, exit 0. Includes a tested four-check pre-flight."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/10/the-bureau-mover-loads-the-truck-first/

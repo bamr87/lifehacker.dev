@@ -57,7 +57,7 @@ The three layers are wired by **artifacts within one run**, not by whatever is c
 
 ## Monitoring / reporting surfaces
 
-- **PR sticky comment** — the harness gate verdict + findings table.
+- **PR sticky comment** — the harness gate verdict + findings table. A content-only PR sees findings on its own files. Any other PR sees every error, plus only the warnings and info that the base branch's `_data/health/findings.jsonl` does not already have. With no errors and no warnings to list, no comment is created.
 - **`GITHUB_STEP_SUMMARY`** — every workflow renders a live dashboard (gate, queue top-N, dispatch decision) so health is visible without opening artifacts.
 - **`/docs/health/`** — the reader-facing dashboard, rendered from `_data/health/`.
 - **`SITE_HEALTH.md`** — the committed snapshot for the repo/PR view.
