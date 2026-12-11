@@ -6794,6 +6794,15 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
+  - id: DOC-124
+    kind: doc
+    title: "The Illustrator That Paints Whichever PR I Name"
+    brief: "Fresh doc idea (2026-12-11; every open doc item was already in an open PR). Threat-model content-factory.yml's post-agent 'Illustrate the article' step: it pushes to whatever PR URL the agent writes on line 1 of pr-result.txt and illustrates the alphabetically first pages/_*/*.md in that PR's diff. Drive the verbatim run: block with stub gh/git/node (the test_content_factory_illustrate.rb technique) through wrong-file and wrong-PR cases; walk it back with the 300-PR history and the fact that the agent already holds GH_TOKEN; land three tested mitigations (head commit must exist on this runner, illustrate the one ADDED article, extend the test's CASES). Proposals only; content-only PR."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-illustrator-that-paints-whichever-pr-i-name/
 
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
