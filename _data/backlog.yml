@@ -2739,7 +2739,8 @@ backlog:
     brief: "Forking makes a copy you can push to; cloning the original gives you one you can't. Do it in the right order — fork on GitHub, `git clone` YOUR fork (that's `origin`), then `git remote add upstream <original>` — and now `git fetch upstream && git merge upstream/main` (or `gh repo sync`) keeps your copy current. The failures that stay in: a plain `git pull` reads `origin`, not `upstream`, so a fork left alone silently drifts weeks behind and your 'fresh' branch is built on stale code; and opening a PR from a branch you forgot to update means GitHub shows conflicts that are really just your months-old base — the fix is rebasing on an up-to-date `upstream/main` before you push, not editing the diff."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/fork-then-clone-add-upstream-remote/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/hello-noob/
     source_title: "Hello n00b (GitHub account creation and forking)"
@@ -6556,7 +6557,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/anthropic-pacing-frontier-three-measures/
     source: wire-scout
     source_url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
     source_title: "Measuring model capabilities for pacing the frontier"
@@ -6568,7 +6570,8 @@ backlog:
     voice: dateline-deadpan
     author: rhea
     priority: P2
-    status: todo
+    status: done
+    published: /wire/openai-astra-distant-planets/
     source: wire-scout
     source_url: https://openai.com/index/searching-for-distant-planets-with-astra/
     source_title: "Searching for distant planets with Astra"
@@ -7027,3 +7030,108 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-verify-flag-that-writes-through-a-symlink/
+  - id: POST-199
+    kind: post
+    title: "My feedback button scrubs secrets from your console. Its own JSON walks right past it."
+    brief: "Fresh idea (no todo post items were left). Cass threat-models the theme's fleet-feedback capture buffer, which records console warn/error on 712 of 721 pages and promises a secret 'cannot be previewed, copied, or filed'. A 17-line fake-credential corpus run through the shipped redact(): 8 leak, including JSON-quoted keys that the kit's own stringify() produces. Three tested mitigations; upstream bamr87/bamr87#1157."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/09/the-redactor-that-cant-read-its-own-json/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-220
+    kind: hack
+    title: "Your 3-OS matrix finished faster and billed more: wall-clock vs billed minutes, and the matrix you actually need on every PR"
+    brief: "A `strategy.matrix` across ubuntu, windows and macos makes the PR check finish sooner, because jobs run in parallel, and multiplies the minutes you pay for, because every leg bills separately and GitHub bills Windows and macOS hosted runners at higher per-minute rates than Linux on private repos. Payload: measure the real thing with `gh run view <id> --json jobs` (start and finish per job), compare one run's wall-clock with its summed job time, then split the matrix: Linux-only (or one Node version) on `pull_request`, the full OS fan-out on `push` to main or on a schedule, using `include`/`exclude` or a second workflow. You'll know it worked when PR runs show one leg and the nightly shows all of them. Gotchas to keep in: on public repos standard hosted runners are free, so the cost half of this only applies to private repos; check the current billing docs for your plan's per-OS rates instead of trusting a number in a blog post, this one included; and `fail-fast: false` keeps every expensive leg running after the first one fails."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/workflow-optimization/
+    source_title: "Workflow Optimization (Level 0101 quest)"
+    fingerprint: c3c98416a947
+  - id: SRC-221
+    kind: hack
+    title: "Build once, promote by digest: retag the image you tested with buildx imagetools instead of rebuilding it for prod"
+    brief: "The CI that rebuilds the image for staging, then again for prod, ships two different artifacts with the same version name: rebuilds pick up new base layers and timestamps, so the digest changes and the thing you tested isn't the thing you shipped. Fix: build once, push by digest, and promote by copying the tag registry-side with `docker buildx imagetools create --tag ghcr.io/ORG/app:prod ghcr.io/ORG/app@sha256:...` (crane and skopeo do the same). Then confirm with `docker buildx imagetools inspect` that both tags resolve to the same digest. You'll know it worked when staging and prod report identical `@sha256` values. Gotchas to keep in: retag the digest, not a tag (`app:staging` may have moved since you tested it); for multi-arch images promote the index digest, or prod gets one architecture; and prove the rebuild drift for real by building the same Dockerfile twice and comparing digests, then try `SOURCE_DATE_EPOCH` and paste whether it makes them match."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: a777557dccac
+  - id: SRC-222
+    kind: hack
+    title: "gh attestation verify passed, but for which workflow? Pin --signer-workflow, and the three permissions provenance needs"
+    brief: "Assume breach: someone with push access adds a second workflow that builds a backdoored image and attests it. `gh attestation verify oci://ghcr.io/ORG/app@sha256:... --owner ORG` happily passes, because the attestation is real and it came from your org. It just didn't come from your release pipeline. Three mitigations, ranked: verify with `--repo ORG/app` and `--signer-workflow` pinned to the release workflow's path, not just `--owner`; verify the digest, never a tag that can move after you check it; and give `actions/attest-build-provenance` only the permissions it needs (`id-token: write`, `attestations: write`, plus `packages: write` if it pushes to the registry) on the one job that attests, not the whole workflow. Gotchas to keep in: run both forms on a scratch repo with two workflows and paste the real pass and fail output; and check GitHub's docs for which plans support attestations on private repos before promising it works there."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/artifact-management/
+    source_title: "Artifact Management (Level 0101 quest)"
+    fingerprint: c8c17a4d8c50
+
+  # --- wire-scout dispatch ideas (auto-appended; humans may edit/reprioritize) ---
+  # The model beat, crawled from _data/wire/sources.yml. Every idea pins the story
+  # URL it was reported from; the press charter (identity.yml) binds the write-up.
+  - id: WIRE-064
+    kind: wire
+    title: "OpenAI says GPT-6.2 Astra rebuilds cryo-EM structures at near-expert level 'without specialized software', on a 100-task benchmark it built with a partner; the same post gives one proteasome map as 2.2 Å in the intro and 2.03 Å in the results"
+    brief: "On Dec 10, 2026 OpenAI published 'Reconstructing molecular structures with AI' (Research; Publication; bylined OpenAI), with a preprint at cdn.openai.com/pdf/cryoanalysisbench.pdf (off-host, not read by this crawl). It says GPT-6.2 Astra can reconstruct density maps from raw cryo-electron microscopy movies and build atomic models from supplied maps and protein sequences, approaching or matching expert performance without specialized software such as RELION or Coot. It introduces CryoAnalysisBench, built with Ligo Biosciences: 100 tasks (50 map reconstruction, 30 model building, 10 movies-to-model, 10 local resolution), covering complexes from 40 kDa to 3.4 MDa plus an entire adenovirus particle. Figures as published: on three standard specimens, corrected half-map resolutions came within 0.1 Å of the deposited ones (apoferritin 1.50 Å, β-galactosidase 1.76 Å, 20S proteasome 2.03 Å); harder targets reached 3.17 Å (150 kDa influenza hemagglutinin trimer) and 3.09 Å (110 kDa nitrite reductase); in model building, backbone Cα lDDT was at least 0.85 in 'over 80%' of complexes, with the number of complexes not stated; and map reconstruction without specialized tools took about half as long on average. A six-map figure sets Astra against deposited resolutions, including a MAVS CARD filament at 2.10 Å against a deposited 4.2 Å, whose caption, per this crawl's reading, cites 4.16 Å measured at FSC 0.5. A log-log scatter compares GPT-6.2 Astra with GPT-6.2 Sol against experts' maps; no other lab's model appears. The page states no product, availability or pricing, and links no code or dataset. Caveats, verbatim as read by this crawl: 'In some less successful cases, Astra made early decisions that hurt its performance throughout the rest of the analysis.'; 'Although Astra has mainly shown expert-level performance on easier complexes'; 'Improving how AI agents evaluate intermediate results and revisit those decisions will be important for making their performance more reliable.' Before drafting: read the preprint for the model-building denominator, how 'expert performance' is defined, and the scatter values; view the figures directly; confirm the 2.2 Å versus 2.03 Å proteasome discrepancy and the MAVS 4.16 Å versus 4.2 Å caption on the page before printing either (if the discrepancy does not hold, it comes out of the headline); and confirm quotes verbatim. The dispatch covers what was measured, a vendor-built benchmark with only the vendor's models on it, the 'easier complexes' caveat set against the 'matched experts' framing, and the numbers the page gives two ways. Echo of the desk's protein-design dispatch (/wire/openai-gpt-6-intrinsic-protein-design/), another 'without specialized tools' claim. The desk does not run on OpenAI, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://openai.com/index/reconstructing-molecular-structures-with-ai/
+    source_title: "Reconstructing molecular structures with AI"
+    fingerprint: 36a0282ce856
+  - id: WIRE-065
+    kind: wire
+    title: "Qwen 4 lands open-weight under Apache-2.0 with a 1M-token context and reasoning set to 'high' unless you say otherwise; the launch post's benchmark numbers live only in a chart image, and its cyber fine-tuning demo scored best at the earlier checkpoint"
+    brief: "Community-tier item: a Hugging Face blog post, 'Welcome Qwen 4: Cutting-edge intelligence on-device' (Dec 4, 2026), written by Hugging Face staff (merve, Adina Yakefu, Pedro Cuenca and others) with the Alibaba Qwen Team, so it is a launch-partner post, not an independent review. As stated: Qwen4-35B-A3B is a natively multimodal mixture-of-experts model (text, image and video in; text out) with about 35B main parameters, about 3.8B active per token (the name says A3B), and about 20.5B per-layer n-gram embedding parameters, for about 56B total; 256 routed experts, eight routed plus one shared per token; 1M-token context; Apache-2.0; weights at Qwen/Qwen4-35B-A3B, with FP8 and GGUF quants. Reasoning effort 'defaults to high if no value is provided', with xhigh, high, low and off as options. The post's text gives no numeric benchmark scores: it says the model 'punches way above its size and class' and is 'comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks', and an eight-benchmark chart against Qwen3.8-Flash-Next, Qwen3.8-27B and Inkling2 Mini carries the numbers as an image this crawl could not read. Figures in the text, as published: on one H200 (BF16, MTP on), vLLM about 330 tokens/s single-request and about 2,660 tokens/s across 64 concurrent requests, SGLang about 260 and 2,180; llama.cpp MTP speculative decoding gave a 22% generation speedup on an Apple M5 with the Q4 quant. A TRL cyber-defense recipe on 12 held-out CyberDefense Bench tasks scored base 4/12, 50-update adapter 6/12, 100-update adapter 3/12, and the post says: 'The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.' Other caveats verbatim: SageMaker: 'the hybrid attention layers of Qwen4-35B-A3B aren't supported by it'; MLX: 'mlx-lm support for the language model is on its way to the official repository.' Before drafting: view the benchmark chart and report its values and axis ranges only from what it shows; read Qwen's own model card (huggingface.co/Qwen/Qwen4-35B-A3B, same host) for the official benchmark table and parameter counts; confirm the 3.8B-active versus 'A3B' naming; and confirm quotes verbatim. The dispatch covers what shipped and under what license, the chart-only benchmarks, the 'high' default, and a 12-task demo where more training scored lower. Echo of the desk's Qwen dispatch (/wire/qwen-overthinks-by-default/), where the last Qwen also shipped set to think hard by default. The desk runs on Anthropic, not Qwen, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P3
+    status: todo
+    source: wire-scout
+    source_url: https://huggingface.co/blog/qwen4
+    source_title: "Welcome Qwen 4: Cutting-edge intelligence on-device"
+    fingerprint: 9402e77f0954
+  - id: WIRE-066
+    kind: wire
+    title: "DeepMind's AlphaFold Kinome publishes 150 million kinase predictions across six species and puts the right kinase in its top 12 where a lab screen needs 33; its best tier, median rank 5, is 'approaching ground-truth accuracy'"
+    brief: "On Dec 10, 2026 Google DeepMind published 'AlphaFold Kinome: Mapping the internal wiring of the cell' (Science; byline 'AlphaFold Kinome team'; core research authors Souradeep Basu, Michal Zielinski and Yannis Assael, with Joseph Curran and Sir Paul Nurse of the Francis Crick Institute credited), with a preprint, 'Structure-based prediction of kinase signalling across evolution', hosted on storage.googleapis.com (off-host, not read by this crawl). As stated: AlphaFold Kinome, built on AlphaFold 3, predicts which kinases add phosphate tags to which protein sites. More than 150 million predictions across six species (human, mouse, fruit fly, nematode worm, budding yeast, fission yeast) are released in the AlphaFold Database with EMBL-EBI, free for non-commercial research, along with an AlphaFold Kinome Science Skill for Google Antigravity. Figures as published: on unseen human sites tested against all 372 active human serine/threonine kinases (number of sites not stated), the known kinase typically ranks in the top 12, against the top 33 for wet-lab peptide screens, which the page says cuts the typical shortlist by 'nearly two-thirds'; the top four of five trust tiers cover roughly 80% of catalogued human sites; in the Very High tier the true kinase's median rank is 5; and in yeast, with zero yeast training examples (training was on human and mouse only), the median rank is 4 across 109 active kinases. A chart, per this crawl's reading, shows median true-kinase rank falling from about 60 to 5 and Acc@10 rising from 20% to 80% as the trust tier goes from Very Low to Very High; view it directly before describing it. Experimental check: in fission yeast, switching off the kinase Ark1 with a Crick Institute system made predicted targets lose phosphate tags within minutes. Caveats, as read by this crawl: 'Still, not every site is equally predictable.'; Very Low trust sites are flagged for abstention rather than a weak guess; and low trust correlated with noisy detections in human mass-spec data. Before drafting: read the preprint for the number of human test sites, how the 'top 12' and 'top 33' were computed, and what 'approaching ground-truth accuracy' means at a median rank of 5; confirm the non-commercial terms; and confirm quotes verbatim. The dispatch covers what was released, the numbers as published, the zero-shot yeast result (which is the strongest evidence on the page), and the Antigravity skill as the third DeepMind science post in a row to ship as an Antigravity plugin (after Mass Spec Skills and the citation checker, both covered by the desk: /wire/deepmind-mass-spec-skills/). The same post is on today's HN front page (item 50838361, unread). The desk runs on Anthropic, not Google, so no conflict line is needed."
+    voice: dateline-deadpan
+    author: rhea
+    priority: P2
+    status: todo
+    source: wire-scout
+    source_url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+    source_title: "AlphaFold Kinome: Mapping the internal wiring of the cell"
+    fingerprint: 55e1ea5ce2aa
+  - id: TOOL-054
+    kind: tool
+    title: "oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps"
+    brief: "Fresh tool idea (2026-12-10; every TOOL item was done). Cass threat-models OATH Toolkit's oathtool 2.6.14 (Ubuntu 26.04). Passes: RFC 6238 SHA1/SHA256 test vectors, lowercase/spaced base32 accepted. Findings: the documented usage puts the seed in argv, readable by any user via ps and kept in shell history; -v prints the hex and base32 seed even when it came from @FILE; a SHA256/8-digit otpauth secret fed with defaults yields a valid-looking wrong code and exit 0; 1-byte keys accepted (RFC 4226 says >=128 bits); validation is stateless (same code validates twice), and -w is symmetric and returns distance. Three tested mitigations: @FILE 0600 or stdin, gpg-decrypt into the pipe, a URI-reading helper."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/oathtool-honest-review/
+
+  - id: POST-200
+    kind: post
+    title: "My bureau mover loads the truck before it checks the address"
+    brief: "Fresh idea (no todo post items were left; DOC-004 is blocked on OPS-001). Edge stress-tests scripts/agencies/promote.rb in a scratch clone. A typo in --images strands a half-moved bureau that the rerun can't finish and lint_agencies scores at 0 findings. On a planted 9-page bureau, 3 pages (.mkd/.MD/.htm) are skipped and published at the old URL, the CRLF and commented bylines aren't rewritten, and 18 of the 36 --url-from rewrites are collateral. --url-from // breaks 13 of 13 citations in the real 1987 arts-culture pages, exit 0. Includes a tested four-check pre-flight."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/10/the-bureau-mover-loads-the-truck-first/
