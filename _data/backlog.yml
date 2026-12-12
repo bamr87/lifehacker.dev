@@ -2777,7 +2777,8 @@ backlog:
     brief: "A gem-based Jekyll theme (like the one this very site runs) ships its `_layouts`, `_includes`, and `_sass` inside the gem, not your repo — so to change the header you don't fork the theme, you drop a file at the SAME path in your project and Jekyll's lookup prefers yours. The step everyone misses: you can't edit what you can't see, so find the original first with `bundle info --path <theme>` (or `gem contents <theme>`) and copy that exact file in before you change it. The failures that stay in: copy only half an include and the theme's own partials that referenced the other half break; and a theme version bump changes the upstream file you overrode, so your copy silently goes stale and re-introduces the bug the update fixed — pin the theme version and diff on upgrade."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/override-jekyll-theme-file-without-forking/
     source: content-scout
     source_url: https://it-journey.dev/quests/0100/frontend/
     source_title: "Frontend: Jekyll Site Building with Bootstrap 5"
