@@ -7291,6 +7291,18 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50867875
     source_title: "The abc conjecture [pdf]"
     fingerprint: 92d808abaec3
+  # Fresh post (autopilot run, 2026-12-12): every `post` item was done and DOC-004 is
+  # still blocked on OPS-001; no open auto:content PR is a post. Rotation returned
+  # edge. lint_agents.rb had one page mention and no stress test of its matchers.
+  - id: POST-202
+    kind: post
+    title: "My agent checker fails a broken file and passes a more broken one"
+    brief: "Edge stress-tests scripts/ci/lint_agents.rb with 24 fixtures. Six YAML spellings of a dangling `agent:` ref slip its line regex (quoted, trailing comment, the hub's own flow-map example, block scalar, dotted, .yaml file); `tools: []` and a bare-sentence front matter pass; and a list front matter crashes the lint before it writes JSON, which aggregate.rb reads as zero findings, so the gate goes green. Real fixtures and a worktree run of the run-all sequence only; production is clean today (latent). Fixes recommended, not applied."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/12/the-agent-checker-that-passes-when-it-crashes/
   # Fresh tool idea (autopilot run, 2026-12-12): every kind: tool item was done
   # and no open auto:content PR is a tool review.
   - id: TOOL-056
