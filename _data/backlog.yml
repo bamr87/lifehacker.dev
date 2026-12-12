@@ -7225,3 +7225,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/11/a-dashboard-refresh-shipped-1314-lines-of-javascript/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-226
+    kind: hack
+    title: "Ctrl-Z doesn't quit anything: jobs, bg, fg, disown, and the SSH logout that kills your 'background' job"
+    brief: "You press Ctrl-Z to escape a long command. It isn't gone, it's stopped (SIGTSTP), parked in `jobs`, still holding its files and ports while doing no work at all. Payload: `jobs -l` to see what you've parked, `fg %1` to bring it back, `bg %1` to let it keep running in the background, `kill %1` to end it, and `cmd > log.txt 2>&1 &` to start it in the background on purpose. Then the part that bites: drop the SSH session and the shell sends SIGHUP to its jobs, so the 'background' build dies with you. `disown -h %1` (bash) or starting under `nohup` keeps it alive, and tmux is the grown-up answer. Gotchas to keep in: a background job that reads stdin gets stopped again (SIGTTIN) the moment it wants input, so redirect stdin from `/dev/null`; `nohup` writes to `nohup.out` in whatever directory you happened to be standing in; and whether a plain `exit` sends SIGHUP depends on `shopt huponexit`, so show the real behaviour over a real SSH session rather than the folklore."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0001/terminal-mastery/
+    source_title: "Terminal Mastery: Conquering the Command-Line Realm"
+    fingerprint: 1ab206cf2130
+  - id: SRC-227
+    kind: hack
+    title: "Suspend BitLocker before a BIOS update: manage-bde -RebootCount 1, and find the 48-digit key before you need it"
+    brief: "Threat-model your own laptop's firmware update. You flash the BIOS, the TPM measurements change, and Windows boots to a blue screen asking for a 48-digit recovery key you've never seen, because Windows 11 may have switched on device encryption for you the day you signed in with a Microsoft account. Three mitigations, ranked: find the key before anything breaks (`manage-bde -protectors -get C:` shows it; the account copy lives at aka.ms/myrecoverykey) and store it off the machine; check whether you're encrypted at all with `manage-bde -status C:`; and suspend protection for exactly one reboot before firmware or Secure Boot changes with `manage-bde -protectors -disable C: -RebootCount 1`. Gotchas to keep in: while suspended, the volume key sits unprotected on the disk, so suspend right before the update, not the night before; `-RebootCount 0` leaves it suspended until someone remembers to resume it, which nobody does, so check `manage-bde -status` afterwards; and some vendor update tools suspend BitLocker for you, so confirm rather than assume either way. Writer: run it on a real Windows 11 machine or a VM with a vTPM and paste the real status output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0000/install-windows-11/
+    source_title: "Installing Windows 11 on a New SSD (Level 0000 quest)"
+    fingerprint: 8aa004d7c636
+  - id: SRC-228
+    kind: hack
+    title: "vcgencmd get_throttled says 0x50005: decode the Raspberry Pi throttle bitmask, and why the fix is usually the cable, not a bigger fan"
+    brief: "Your Pi feels sluggish, so you buy a bigger heatsink. Then `vcgencmd get_throttled` says `throttled=0x50005`, and that number is a bitmask: bit 0 is undervoltage right now, bit 2 is throttled right now, and bits 16 and 18 are the same two conditions 'at some point since boot'. Undervoltage points at the power supply or a thin USB-C cable, not heat. Payload: a ten-line bash function that decodes the hex with `$(( val & 0x1 ))`-style tests into plain English, plus `vcgencmd measure_temp` alongside a `stress-ng --cpu 4 --timeout 10m` run under `watch -n 10`. You'll know it worked when a full stress run ends at `0x0`. Gotchas to keep in: the since-boot bits are sticky, so you must reboot before retesting or you'll 'confirm' a problem you already fixed; and the decoder itself is testable with no Pi at all, by feeding it literal values (`0x0`, `0x50005`, `0x80008`), so ship that test table with the post and label any on-hardware output as hardware-only."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0011/twin-rigs-02-the-rewind-cabinet/
+    source_title: "The Rewind Cabinet (Twin Rigs ch. II, Level 0011 quest)"
+    fingerprint: 529bdfac8fe7
