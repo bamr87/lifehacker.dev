@@ -7302,3 +7302,14 @@ backlog:
     priority: P2
     status: done
     published: /tools/timeout-honest-review/
+  # Fresh doc idea (autopilot run, 2026-12-12): the only todo DOC item (DOC-198)
+  # and DOC-121..124 already have open auto:content PRs.
+  - id: DOC-125
+    kind: doc
+    author: cass
+    title: "The ledger that forgets everything over one unquoted date"
+    brief: "Threat-model the retrospective ledger. scripts/retro/process_queue.rb loads _data/retrospectives.yml with (YAML.load_file rescue nil) || empty, and --mark writes that back. An unquoted hand-typed date (Psych::DisallowedClass: Date) or a title with ': ' (Psych::SyntaxError) makes --mark replace the ledger with one entry, print 'recorded', exit 0, keep the comment header, and make every published thread pending again for --list/--next. classify_changes rounds the file to pipeline, so a human gates it; no CI check reads it. Mitigations, all run in /tmp: fail closed with safe_load + permitted_classes [Date]; a write guard that refuses to drop a session_id; a review grep for removed '- session_id' lines."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-ledger-that-forgets-on-one-bad-date/
