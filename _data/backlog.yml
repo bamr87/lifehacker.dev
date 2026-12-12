@@ -7303,3 +7303,14 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/12/the-agent-checker-that-passes-when-it-crashes/
+  # Fresh tool idea (autopilot run, 2026-12-12): every kind: tool item was done
+  # and no open auto:content PR is a tool review.
+  - id: TOOL-056
+    kind: tool
+    title: "timeout: the deadline that zero, setsid and docker run all walk straight past"
+    brief: "Cass threat-models timeout(1) as a containment control, uutils 0.10.0 (Ubuntu 26.04 default) vs GNU 9.7 (gnutimeout). Passes: 124 on a hit, kills the whole process group, 125/126/127 for its own failures. Findings: a TERM-ignoring child outlives the deadline unless -k; 0, 0s and inf disable it; setsid and --foreground leave survivors; -s KILL exits 124 on uutils but 137 on GNU; wrapping docker run waited the full 20s (sig-proxy to a PID-1 sleep), and -k left the container running; BusyBox timeout as PID 1 never fires and exits 0. Three tested mitigations: a deadline() wrapper (refuse zero/inf, always -k), an in-container deadline with --init plus a docker kill backstop, and a systemd-run scope RuntimeMaxSec for setsid escapes."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/timeout-honest-review/
