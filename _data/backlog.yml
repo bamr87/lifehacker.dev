@@ -7380,3 +7380,11 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50879674
     source_title: "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading"
     fingerprint: 58a4370208f1
+  - id: TOOL-100
+    kind: tool
+    title: "column: the table formatter that writes café as caf\\xc3\\xa9 the moment your locale goes missing"
+    brief: "Stress-test util-linux column (-t, -s, -J): scale, ANSI colors, wide chars, empty fields under default whitespace splitting, -s as a character set, quoted CSV, CRLF, and the C-locale \\xNN rewrite in a stock container. Ship a one-line wrapper and the rules, each with the failure it prevents."
+    voice: edge-case-maximalist
+    priority: P2
+    status: done
+    published: /tools/column-honest-review/
