@@ -7315,3 +7315,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/12/the-agent-checker-that-passes-when-it-crashes/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-229
+    kind: hack
+    title: "Your Pod is Pending forever and kubectl logs has nothing to say: read the FailedScheduling event (requests, not usage, decide where it fits)"
+    brief: "A Pod stuck in `Pending` has no logs at all, because no container ever started, so `kubectl logs` is the wrong witness. The scheduler leaves its reasons in `kubectl describe pod` under Events, as `FailedScheduling` with a line like '0/1 nodes are available: 1 Insufficient cpu.' Payload: reproduce it on a throwaway kind cluster with a Pod requesting `cpu: \"64\"`, read the event, then fix the request. Cover the other three common causes with the same tell: a `nodeSelector` label typo, a taint the Pod doesn't tolerate, and a PersistentVolumeClaim that never binds. You'll know it worked when the event disappears and `kubectl get pod -o wide` shows a node. Gotchas to keep in: the scheduler counts what Pods *request*, not what they *use*, so `kubectl top nodes` can show an idle node that still has no room; and a bare Pod deleted to 'retry' never comes back, because no controller owns it, so retry through a Deployment. Paste the exact event text from the real run rather than the wording here."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/kubernetes-fundamentals/
+    source_title: "Kubernetes Fundamentals (Level 1001 quest)"
+    fingerprint: 89d34e045d1c
+  - id: SRC-230
+    kind: hack
+    title: "Your SHA-256 doesn't match because echo added a newline: hash with printf '%s', and the three tools that disagree about the same string"
+    brief: "`echo \"$task\" | sha256sum` hashes your text plus a trailing newline, so the anchor hash your workflow saved never matches the one Python computes with `hashlib.sha256(task.encode())`, and your 'tamper check' reports tampering on every run. Payload: `printf '%s' \"$task\" | sha256sum | cut -d' ' -f1` hashes exactly the bytes you meant, and comparing the two outputs side by side shows the difference immediately. Ed's escalation: hash the same string through `echo`, `echo -n`, `printf '%s'`, a heredoc, `$(cat file)` and Python, then publish the table of which ones agree. You'll know it worked when bash and Python print the same digest. Gotchas to keep in: `echo -n` isn't portable (under `sh` on some systems it prints a literal `-n`); `$(...)` strips *all* trailing newlines, so a file that ends in one newline and a file that ends in three hash the same once captured; and a file saved on Windows carries `\\r\\n`, which no amount of printf in a Linux shell will notice for you."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/agentic-state-persistence-and-drift/
+    source_title: "Agentic State Persistence and Drift (Level 1010 quest)"
+    fingerprint: 34b0b11b6791
+  - id: SRC-231
+    kind: hack
+    title: "Jekyll ignores a filter that doesn't exist: turn on liquid strict_filters, and the build that finally tells you number_with_delimiter was never real"
+    brief: "Write `{{ site.posts.size | number_with_delimiter }}` (a Rails helper, not a Liquid filter) and Jekyll doesn't fail. It quietly outputs the number unchanged, and nobody notices. Unknown filters pass their input straight through by default. Payload: add `liquid: { strict_filters: true }` to `_config.yml` (and optionally `strict_variables: true`), rebuild, and read the errors that were always there. Then replace the fake filter with something that exists, or drop it. You'll know it worked when a deliberately misspelled filter (`| upcasee`) fails the build. Gotchas to keep in: `strict_variables` is much louder than `strict_filters`, because themes routinely read optional front-matter keys that don't exist, so turning it on can fail a build on the theme's code rather than yours (try both on a throwaway site and paste which one breaks first); and check that your Jekyll version and GitHub Pages' safe mode honour the setting before you rely on it in CI."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-24-developer-0001/
+    source_title: "Quest Report: Developer L0001 (2026-07-24)"
+    fingerprint: a399499efb95
