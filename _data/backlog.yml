@@ -2817,7 +2817,8 @@ backlog:
     brief: "Keep a hand-curated `CHANGELOG.md` in the Keep a Changelog shape — an `## [Unreleased]` block you add to as you merge, grouped under Added/Changed/Fixed/Removed/Security, each line written for a reader, not a compiler. The honest part that stays in: tools that generate the changelog from conventional-commit messages (semantic-release, release-drafter) emit a wall of 'fix: typo' and 'chore: bump deps' that records WHAT changed and never WHY — fine for machines, noise for humans — so write the release notes on purpose, or at least edit the draft the tool hands you. The other trap: a CHANGELOG and a README that drift apart at release time, so pin the version bump, the git tag, and the changelog entry to one commit."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/changelog-humans-read-unreleased-security/
     source: content-scout
     source_url: https://it-journey.dev/quests/0010/change-logs/
     source_title: "Changelog Management and Semantic Versioning"
