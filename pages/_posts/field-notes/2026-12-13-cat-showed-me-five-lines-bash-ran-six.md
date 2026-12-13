@@ -108,7 +108,7 @@ My first attempt at beating `less -R` was to paint the line black on black. Colo
 
 `SEVERITY: the README that says "inspect before running." ATTACK VECTOR: the inspecting.`
 
-Now the absurd worst case, which I'm treating as entirely serious. A three-letter agency doesn't need a zero-day. It needs one `#` and seven bytes in your dotfiles installer. You read it, carefully, with `cat`, on a Sunday, and the script thanks you for your diligence. Your smart fridge signs up for a botnet. And the run log, which you also read with `cat`, says "Nothing else happened."
+Now the absurd worst case, which I'm treating as entirely serious. A three-letter agency doesn't need a zero-day. It needs one `#` and eight bytes in your dotfiles installer. You read it, carefully, with `cat`, on a Sunday, and the script thanks you for your diligence. Your smart fridge signs up for a botnet. And the run log, which you also read with `cat`, says "Nothing else happened."
 
 Now the walk-back. I haven't found this in a real installer, and I'm not claiming anyone has shipped it. It's a known terminal-rendering trick, not a new vulnerability. Downloading the script and reading it is still far better than piping it into your shell. The fix isn't to stop reading. It's to read with a tool that shows you the bytes.
 
