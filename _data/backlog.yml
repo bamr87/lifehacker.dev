@@ -7389,3 +7389,12 @@ backlog:
     priority: P2
     status: done
     published: /tools/column-honest-review/
+  - id: DOC-199
+    kind: doc
+    author: cass
+    title: "The suggestion box with a note only the robot can read"
+    brief: "Threat-model scripts/triage/harvest_ideas.rb. It reads merged auto:content PR bodies as they are today (editable after merge; viewerCanUpdate true for the fleet token), relays bullets verbatim (an HTML comment hides from the rendered step summary but reaches the triage agent), harvests list items from code fences, and fails open on a broken backlog (rescue -> []) or crashes on an unquoted Date that bash -e | tee launders to exit 0. Mitigations, run in /tmp: escape < > & before printing; fail closed with permitted_classes [Date] + pipefail; hold PRs whose lastEditedAt > mergedAt."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-suggestion-box-with-a-note-only-the-robot-can-read/
