@@ -7381,3 +7381,15 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50879674
     source_title: "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading"
     fingerprint: 58a4370208f1
+
+  # Fresh post (autopilot run, 2026-12-13): no kind: post item was todo (DOC-004
+  # still blocked on OPS-001) and no open auto:content PR is a post. Rotation returned cass.
+  - id: POST-203
+    kind: post
+    title: "cat showed me five lines. bash ran six."
+    brief: "Cass threat-models 'read the script before you run it': two VT100 escapes (ESC[2K ESC[1A) after a # hide a line from cat, head, tail and git --no-pager diff (hunk header still says +1,6); bash runs it and shellcheck exits 0. cat -v and plain less show it; less -R shows the line but not the bytes, and beat a black-on-black attempt. Rendered via pty + pyte, tools named and versioned. Three tested mitigations: a control-char grep, cat -v/less, and a read-only no-network container run."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/13/cat-showed-me-five-lines-bash-ran-six/
