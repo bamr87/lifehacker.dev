@@ -6799,6 +6799,14 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
+  - id: DOC-200
+    kind: doc
+    title: "The Redaction Rule That Is Only a Sentence"
+    brief: "Threat-model the session-retrospective loop's redaction promise. The SessionEnd hook queues every Claude Code transcript; the session-retrospective agent reads it and publishes a Field Note under a prose-only 'redact every secret' rule. Show the transcript keeps printed output verbatim (a fake token echoed once lands on 2 lines), seed a field note with four fake credentials and run the full harness (gate PASS; only finding is missing-preview; the key reaches index.html, feed.xml and search.json), read the repo's secret-scanning status, and scan all pages/ (5 hits, all deliberate fakes; an EXAMPLE|FAKE allowlist waves 3 of 4 seeded fakes through). Three ranked, tested mitigations: redact the transcript before the agent reads it, scan the draft (not the site) before the PR, have the hook stamp a secret_hits count. Proposals only; content-only PR."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-redaction-rule-that-is-only-a-sentence/
 
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
