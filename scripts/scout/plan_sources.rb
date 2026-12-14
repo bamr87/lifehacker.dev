@@ -20,7 +20,9 @@
 #
 # Output: _data/scout/plan.json — per source, a capped list of URLs plus a couple
 # of "wander" budget slots the agent fills by following links it finds live (the
-# genuinely random part the seed can't predict).
+# genuinely random part the seed can't predict). It also carries `lane_balance`
+# (todo per backlog kind + the thin lanes to feed first), so the scout stops
+# filling only the hack lane.
 #
 # Stdlib only (net/http, uri, json, digest). No endless-method defs.
 # =============================================================================
@@ -104,12 +106,15 @@ out = {
   'seed'             => SEED,
   'per_source'       => PER_SOURCE,
   'total_url_budget' => PER_SOURCE * SOURCES.size,
+  # Which backlog lanes are thin, so the scout feeds them first (Scout.lane_balance).
+  'lane_balance'     => Scout.lane_balance((LH.yload(LH.read(Scout::BACKLOG)) || {})['backlog'] || []),
   'sources'          => sources_plan
 }
 
 Dir.mkdir(Scout::DATA) unless Dir.exist?(Scout::DATA)
 File.write(Scout::PLAN, JSON.pretty_generate(out))
 puts "[plan] seed=#{SEED} per_source=#{PER_SOURCE} sources=#{SOURCES.size} budget=#{out['total_url_budget']}"
+puts "[plan] lane balance #{out['lane_balance']['todo_by_kind']} feed_first=#{out['lane_balance']['feed_first']}"
 sources_plan.each do |s|
   puts "  #{s['host']}: #{s['candidates']} candidates -> visit #{s['visit'].size} (+#{s['wander_slots']} wander)"
   s['visit'].each { |u| puts "      #{u}" }

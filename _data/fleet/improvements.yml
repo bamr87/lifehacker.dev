@@ -561,7 +561,7 @@ improvements:
     metric: content_prs.p90_hours_to_merge
     baseline: 24.71
     direction: down
-    status: pending
+    status: verified
     note: >-
       Root cause: scout/plan_sources.rb (and wire/plan_sources.rb) regenerate
       plan.json wholesale from the date seed at the start of every run, and the
@@ -578,6 +578,10 @@ improvements:
       the backlog. Audit, sim and lint_agents are green. Caveat: the p90 also
       carries the three shutdown-straddling PRs until they age out of the
       window. Secondary metric: open_not_mergeable (0).
+      2026-12-14 verdict — VERIFIED: content_prs.p90_hours_to_merge 24.71 ->
+      0.26 (median 0.13h, 34/40 merged). open_not_mergeable is 2, but both are
+      needs-human doc PRs (#1002, #1010) waiting on a human merge, not scout
+      plan collisions.
   - id: 2026-11-30-destarve-tool
     date: 2026-11-30
     pr: TBD
@@ -591,6 +595,10 @@ improvements:
       factory improvised TOOL-041..044 inline. Promoted harvested TOOL-098
       (VisiData type inference vs the csvkit fixtures, from #859). 0 -> 1.
       Metadata only.
+      2026-12-14 verdict — still pending: reads 0 again, but because it was
+      consumed (TOOL-098 done, published /tools/visidata-honest-review/), not
+      because it never moved. Re-fed by 2026-12-14-destarve-tool; the scout
+      skew is addressed upstream by 2026-12-14-scout-lane-balance.
   - id: 2026-11-30-destarve-post
     date: 2026-11-30
     pr: TBD
@@ -602,17 +610,23 @@ improvements:
       Post lane starved. Promoted harvested POST-198 (Trivy SPDX -> Grype
       dropping Debian matches over a PURL qualifier, from #840). 0 -> 1.
       Metadata only.
+      2026-12-14 verdict — still pending: consumed (POST-198 done, published
+      /posts/2026/12/08/two-sbom-tools-one-purl-qualifier/), so it reads 0
+      again. Re-fed by 2026-12-14-destarve-post.
   - id: 2026-11-30-destarve-doc
     date: 2026-11-30
     pr: TBD
     metric: backlog.todo_by_kind.doc
     baseline: 0
     direction: up
-    status: pending
+    status: verified
     note: >-
       Doc lane starved. Promoted harvested DOC-198 (lint_frontmatter picks
       section rules by folder, not categories:, from #860). 0 -> 1. Metadata
       only.
+      2026-12-14 verdict — VERIFIED: backlog.todo_by_kind.doc 0 -> 1 (up is
+      better). DOC-198 is drafted in #965 and stays todo until a human merges
+      it (doc changes always escalate under the smuggle guard).
   - id: 2026-11-30-triage-slowest-median
     date: 2026-11-30
     pr: TBD
@@ -627,3 +641,54 @@ improvements:
       median. The PR-path gates are pipeline (median 282s) and site-quality
       (316s), and both ran 0 failures. Not re-tried unless triage shows up
       repeatedly as the slowest workflow or starts delaying PRs.
+
+  # --- loop-tuner 2026-12-14: the scout fills only the hack lane -------------
+  # starved_kinds [tool, post] again: 152 growable todo = hack 151, doc 1, tool
+  # 0, post 0. This is the ninth destarve round since 2026-07-03, and each one
+  # only refilled the lanes. Upstream cause: the content-scout, which runs daily
+  # and is the only steady source of new backlog items, has produced 215 hack /
+  # 5 tool / 4 post / 7 doc (93% hack) because nothing tells it which lanes are
+  # empty. The content factory drains one item per lane per run, so tool and post
+  # starve while hack only grows.
+  - id: 2026-12-14-scout-lane-balance
+    date: 2026-12-14
+    pr: TBD
+    metric: backlog.todo_by_kind.doc
+    baseline: 1
+    direction: up
+    status: pending
+    note: >-
+      Fix at the generator: Scout.lane_balance (scripts/scout/_lib.rb, 4 new
+      self-tests, 23/23 pass) counts todo per kind and lists the thin lanes
+      (< 3 todo), emptiest first. plan_sources.rb writes the result into
+      plan.json as `lane_balance`, which the scout reads every run, so the
+      scout looks for a tool/post/doc angle before proposing another hack.
+      Today it prints: hack 151, tool 1, post 1, doc 1, so feed_first is
+      tool/post/doc. The content-scout SKILL.md is write-protected in this
+      environment, so the skill prose itself is unchanged; the workflow is
+      unchanged too. The metric is doc because this run refilled only tool and
+      post, so a rise in doc comes from the scout (or a human harvest).
+      Secondary check for the next run: the share of new SRC-* items that are
+      not hacks (baseline 16/231 = 7%).
+  - id: 2026-12-14-destarve-tool
+    date: 2026-12-14
+    pr: TBD
+    metric: backlog.todo_by_kind.tool
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Tool lane starved (todo 0). Promoted harvested TOOL-101 (systemd timers
+      vs cron + flock: overlap, Persistent=, logs; from #992). 0 -> 1.
+      Metadata only.
+  - id: 2026-12-14-destarve-post
+    date: 2026-12-14
+    pr: TBD
+    metric: backlog.todo_by_kind.post
+    baseline: 0
+    direction: up
+    status: pending
+    note: >-
+      Post lane starved (todo 0). Promoted harvested POST-204 (which CLI tools
+      rewrite bytes under LC_ALL=C in a bare container; from #1008). 0 -> 1.
+      Metadata only.

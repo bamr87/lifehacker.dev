@@ -217,6 +217,36 @@ module Scout
     tokens
   end
 
+  # The backlog's lane balance: `todo` count per collection, and which lanes are
+  # thin (< THIN_LANE todo). The content factory drafts one piece PER lane, so a
+  # lane that runs dry makes it improvise an unmeasured idea while a full lane
+  # only grows (the scout's history skewed ~93% hack; loop-tuner 2026-12-14).
+  # plan_sources.rb writes this into plan.json so the scout feeds thin lanes first.
+  THIN_LANE = 3
+
+  def lane_balance(items)
+    todo = COLLECTIONS.map { |c| [c, 0] }.to_h
+    items.each do |i|
+      next unless i.is_a?(Hash) && i['status'].to_s == 'todo'
+      k = i['kind'].to_s
+      todo[k] += 1 if todo.key?(k)
+    end
+    thin = todo.select { |_, n| n < THIN_LANE }.sort_by.with_index { |(_, n), idx| [n, idx] }.map(&:first)
+    fullest = todo.max_by { |_, n| n }&.first
+    {
+      'todo_by_kind' => todo,
+      'feed_first'   => thin,
+      'guidance'     => if thin.empty?
+                          'No lane is thin; propose in whichever lane each page truly serves.'
+                        else
+                          "Thin lanes (< #{THIN_LANE} todo): #{thin.join(', ')}. Before proposing a " \
+                            "#{fullest} (#{todo[fullest]} todo already), look for a #{thin.join('/')} " \
+                            'angle on the same page and propose that first. Never force a page ' \
+                            'into a pillar it does not serve.'
+                        end
+    }
+  end
+
   # Next free SRC-### id given the items already present (+ any staged this run).
   # Its own series — never collides with the human HACK-/TOOL-/DOC- or explorer
   # EXP- series.
@@ -283,6 +313,16 @@ if $PROGRAM_NAME == __FILE__ && ARGV.include?('--self-test')
   t.call('render -> valid YAML', parsed.is_a?(Hash))
   t.call('rendered entry keeps source_url', parsed && parsed['source_url'] == good['source_url'])
   t.call('rendered entry is todo/P3', parsed && parsed['status'] == 'todo' && parsed['priority'] == 'P3')
+
+  # lane balance flags the starved lanes and ignores done/ops/wire items
+  lb = Scout.lane_balance([{ 'kind' => 'hack', 'status' => 'todo' }, { 'kind' => 'hack', 'status' => 'todo' },
+                           { 'kind' => 'doc', 'status' => 'todo' }, { 'kind' => 'tool', 'status' => 'done' },
+                           { 'kind' => 'wire', 'status' => 'todo' }, { 'kind' => 'ops', 'status' => 'todo' }])
+  t.call('lane_balance counts todo per collection', lb['todo_by_kind'] == { 'hack' => 2, 'tool' => 0, 'post' => 0, 'doc' => 1 })
+  t.call('lane_balance feeds thin lanes first, emptiest first', lb['feed_first'] == %w[tool post doc hack])
+  t.call('lane_balance guidance names the thin lanes', lb['guidance'].include?('tool, post, doc'))
+  full = Scout::COLLECTIONS.flat_map { |c| [{ 'kind' => c, 'status' => 'todo' }] * Scout::THIN_LANE }
+  t.call('lane_balance with no thin lane', Scout.lane_balance(full)['feed_first'].empty?)
 
   puts "\n[self-test] #{ok} passed, #{fail} failed"
   exit(fail.zero? ? 0 : 1)

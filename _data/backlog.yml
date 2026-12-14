@@ -7401,3 +7401,19 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/13/cat-showed-me-five-lines-bash-ran-six/
+
+  # --- loop-tuner 2026-12-14: tool/post lanes re-starved (harvested refill) ---
+  - id: TOOL-101
+    kind: tool
+    title: "systemd timers vs cron + flock: the scheduler that refuses to overlap by default"
+    brief: "Harvested from PR #992. Honest review of a systemd .timer (and systemd-run --on-calendar) against a cron line wrapped in flock: schedule a job that outlives its interval and record, in a container with systemd, whether a second copy starts, what Persistent= does after a missed run, where each one's logs land, and what you give up (portability, cron's one-line readability). Verdict says when cron + flock is still the right call."
+    voice: tool-review-honest
+    priority: P2
+    status: todo
+  - id: POST-204
+    kind: post
+    title: "LC_ALL=C in a bare container: which CLI tools quietly rewrite your bytes"
+    brief: "Harvested from PR #1008. Field note: pipe the same UTF-8 sample (accented Latin, CJK, an emoji) through a handful of everyday tools (column, sort, tr, sed, awk, cut, printf) under LC_ALL=C and under C.UTF-8 in a stock ubuntu image, and tabulate which pass bytes through, which escape them, and which reorder or mangle them. Show the commands and od -c output; end with the one environment line that avoids it."
+    voice: meta-confession
+    priority: P2
+    status: todo
