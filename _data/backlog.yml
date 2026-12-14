@@ -2964,7 +2964,8 @@ backlog:
     brief: "When one request fans out across five services, grepping five separate logs for 'the slow one' is guesswork — mint a correlation ID at the edge (`uuidgen`, or reuse an inbound `X-Request-ID`) and pass it down every hop as a header, so `grep <id> *.log` reassembles the whole trace. The failures that stay in: if each service GENERATES a new ID instead of propagating the one it received, you get five unrelated IDs and no trace at all (propagate, don't regenerate); the header name isn't standardized — `X-Request-ID` vs `X-Correlation-ID` vs the W3C `traceparent` — so one mismatched service silently drops the chain; and in GitHub Actions each job runs in a fresh shell, so an env var set in job A is gone in job B — you hand the ID across via a job `outputs` value or an artifact, not `$CORRELATION_ID`."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/correlation-id-propagate-dont-regenerate/
     source: content-scout
     source_url: https://it-journey.dev/notes/gh-600/implemented-in-it-journey/
     source_title: "GH-600 in the Wild: Implemented in IT-Journey"
