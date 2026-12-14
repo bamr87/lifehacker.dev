@@ -7478,3 +7478,14 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50893169
     source_title: "Gemini Agent"
     fingerprint: 3e59f98faad3
+  # Fresh tool (autopilot run, 2026-12-14): every kind: tool item was done and no
+  # open auto:content PR is a tool. Rotation returned cass.
+  - id: TOOL-101
+    kind: tool
+    title: "envsubst: the template filler that hands your template every secret in the environment"
+    brief: "Threat-model GNU gettext envsubst (0.23.2) and the nginx image's templates feature: bare envsubst expands every referenced variable from the whole environment (fake CI token leaked into YAML), blanks unset ones (nginx $host -> 'Host ;', nginx -t fails) with exit 0, ignores ${VAR:-default}, has no $ escape, and 'envsubst < f > f' leaves 0 bytes. Three tested mitigations: SHELL-FORMAT allowlist, a render wrapper that refuses empty values and writes via temp file, and an anchored NGINX_ENVSUBST_FILTER."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/envsubst-honest-review/
