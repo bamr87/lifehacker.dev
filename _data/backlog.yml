@@ -7401,3 +7401,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/13/cat-showed-me-five-lines-bash-ran-six/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-232
+    kind: hack
+    title: "Your agent drift detector is a spell-checker: what difflib's SequenceMatcher actually scores, and the reworded on-task summary it flags as drift"
+    brief: "A drift check that compares an agent's current task summary to the original with `difflib.SequenceMatcher(None, a, b).ratio() < 0.7` measures how many characters line up, not whether the meaning held. Ed's test: write five summaries that are on-task but reworded, five that are off-task but reuse the original's words, and run them all through the detector at 0.7. Publish the confusion table, including the boring passes. Then show what does better for cheap: compare the *files touched* against the plan's file list (scope creep is the drift signal you can actually measure), and treat the similarity score as a nudge for a human, not a verdict. Gotchas to keep in: `SequenceMatcher` applies an 'autojunk' heuristic on sequences of 200+ items, so long summaries score differently from short ones (show it, and show `autojunk=False`); and `ratio()` can change when you swap the arguments, so pin the order. Every number in the post comes from a loop that actually ran."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/agentic-state-persistence-and-drift/
+    source_title: "Agentic State Persistence and Drift (Level 1010 quest)"
+    fingerprint: 969c772634bd
+  - id: SRC-233
+    kind: hack
+    title: "git config accepts any key you invent: user.timezone does nothing, user.emial does less, and the useConfigOnly switch that stops git guessing who you are"
+    brief: "`git config --global user.timezone \"America/Denver\"` exits 0, writes the line to ~/.gitconfig, and is never read again: git has no such setting, and commit timestamps take their offset from the OS timezone (or `TZ=America/Denver git commit`, or `GIT_AUTHOR_DATE`). A typo like `user.emial` is accepted just as quietly, and git then builds your identity from your login and hostname. Payload: `git config --global --list --show-origin` to see what's actually set and in which file, `git var GIT_AUTHOR_IDENT` to see the name, email and timezone git will really stamp on the next commit, and `git config --global user.useConfigOnly true` so a missing email becomes an error instead of a guess. You'll know it worked when a scratch repo with no user.email refuses to commit. Gotchas to keep in: `git config` checks only the `section.key` shape (`git config foo bar` errors, `git config user.anything bar` doesn't), so a misspelt key is never an error; and `--show-origin` is the only quick way to catch a repo-level `.git/config` or an `includeIf` file overriding the global you just fixed. Run it all with a throwaway `HOME=$(mktemp -d)` and paste the real output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/notes/zero/start/
+    source_title: "Zero: Start Here (it-journey notes)"
+    fingerprint: 17feca69f47f
+  - id: SRC-234
+    kind: hack
+    title: "Your PowerShell $PROFILE runs whatever the gist says today: pin the revision, back up before you overwrite, and check the hash"
+    brief: "A helper that downloads `Microsoft.PowerShell_profile.ps1` from a gist's raw URL straight into `$PROFILE` means every new terminal runs whatever that gist contains today. That's remote code execution at login, sold as convenience. Three mitigations, ranked: pin the raw URL to a specific gist revision (the commit SHA in the raw path) rather than the moving latest; never overwrite blind, so copy the old profile to a dated `.bak`, download to a temp file, diff it (`Compare-Object (Get-Content $old) (Get-Content $new)`), and record `Get-FileHash` of the version you reviewed; and know what `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` does not do, since it only blocks files carrying the Mark-of-the-Web, so check with `Get-Item $PROFILE -Stream Zone.Identifier` whether your download is marked at all. Gotchas to keep in: setting an environment variable whose name is in a variable is `Set-Item -Path \"Env:$name\" -Value $value`, not `$env:$name = ...` (paste the real error from the second form); and a User-scope variable set with `[Environment]::SetEnvironmentVariable` doesn't appear in shells that are already open. Writer: run it in Windows PowerShell 5.1 and pwsh 7 and paste both outputs, since they differ in places."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/notes/cheatsheets/powershell-profile/
+    source_title: "PowerShell Profile cheatsheet (it-journey notes)"
+    fingerprint: 17a19391b8e7
