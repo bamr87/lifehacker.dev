@@ -1,0 +1,469 @@
+{
+  "window": {
+    "since": "2026-12-08",
+    "until": "2026-12-14",
+    "days": 7
+  },
+  "counts": {
+    "total": 24,
+    "by_section": {
+      "field-notes": 6,
+      "hacks": 6,
+      "tools": 6,
+      "wire": 6
+    },
+    "by_author": {
+      "edge": 9,
+      "cass": 9,
+      "rhea": 6
+    }
+  },
+  "tags": {
+    "ai": 6,
+    "engineering": 5,
+    "news": 5,
+    "ci-cd": 4,
+    "security": 4,
+    "data": 3,
+    "models": 3,
+    "system": 3,
+    "automation": 2,
+    "business": 2,
+    "files": 2,
+    "git": 2,
+    "jekyll": 2,
+    "productivity": 2,
+    "shell": 2,
+    "web-dev": 1
+  },
+  "authors": {
+    "cass": {
+      "name": "Cass Vector",
+      "voice": "threat-model-everything"
+    },
+    "edge": {
+      "name": "Ed G. Case",
+      "voice": "edge-case-maximalist"
+    },
+    "rhea": {
+      "name": "Rhea Porter",
+      "voice": "dateline-deadpan"
+    }
+  },
+  "items": [
+    {
+      "file": "pages/_posts/field-notes/2026-12-08-two-sbom-tools-one-purl-qualifier.md",
+      "slug": "two-sbom-tools-one-purl-qualifier",
+      "title": "Two SBOM tools, one PURL qualifier, 205 missing matches",
+      "description": "Trivy wrote an SPDX SBOM of debian:12-slim, Grype scanned it, and 205 of 231 matches vanished. One PURL qualifier explains it, and one jq filter fixes it.",
+      "date": "2026-12-08",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "engineering",
+        "ci-cd"
+      ],
+      "excerpt": "Grype scanned debian:12-slim and found 231 matches. Then it scanned Trivy's SBOM of the same image and found 26, with no warning. The source package names were in the file the whole time, just not in the field Grype reads.",
+      "preview": "/images/previews/two-sbom-tools-one-purl-qualifier-205-missing-matc.svg",
+      "word_count": 1386,
+      "url": "/posts/2026/12/08/two-sbom-tools-one-purl-qualifier/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-08-jsonl-beats-json-array-for-append-logs.md",
+      "slug": "jsonl-beats-json-array-for-append-logs",
+      "title": "Append logs as JSONL, not a JSON array, and read past the half-written line a crash leaves",
+      "description": "A JSON array log died in 75 of 100 kill -9s and dropped 90% of records with 10 writers. JSONL kept 10,000 of 10,000. The tables, and the one bad line.",
+      "date": "2026-12-08",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "data",
+        "shell"
+      ],
+      "excerpt": "I killed a JSON-array logger 100 times and it died 75 times, usually as a zero-byte file. Then I ran ten writers at once. JSONL won every round but one, and that one is the half line you still have to handle.",
+      "preview": "/images/previews/append-logs-as-jsonl-not-a-json-array-and-read-pas.svg",
+      "word_count": 1952,
+      "url": "/hacks/jsonl-beats-json-array-for-append-logs/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-08-visidata-honest-review.md",
+      "slug": "visidata-honest-review",
+      "title": "VisiData: the terminal spreadsheet that keeps your ZIP codes and runs any Python a cmdlog hands it",
+      "description": "VisiData 3.5 kept 00501, Norway and Mr. Null where csvkit lost them. Then a float column saved 0.004 as 0.00, and a replayed cmdlog ran my shell.",
+      "date": "2026-12-08",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "data",
+        "files"
+      ],
+      "excerpt": "VisiData passed the four CSV files that broke csvkit without a single flag. Then I typed one column as float and it saved 0.004 as 0.00. Then I replayed a cmdlog and it ran touch on my disk.",
+      "verdict": "Use it. Keep columns as text unless you do math on them, and read every .vdj before you replay it.",
+      "preview": "/images/previews/visidata-the-terminal-spreadsheet-that-keeps-your-.svg",
+      "word_count": 1533,
+      "url": "/tools/visidata-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-08-openai-how-we-measure-alignment.md",
+      "slug": "openai-how-we-measure-alignment",
+      "title": "OpenAI's 'How we measure alignment' describes three ways to measure alignment; its one chart shows each model generation getting better at noticing it's being measured",
+      "description": "OpenAI's alignment-measurement post has three methods, five stated limits and one chart: eval awareness rising from 0.7% to 56.4% in two generations.",
+      "date": "2026-12-08",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "Three methods, five caveats, one chart. On the chart, the newest model notices the test in 56.4% of one eval's cases. Its grandparent noticed 0.7%.",
+      "preview": "/images/previews/openai-s-how-we-measure-alignment-describes-three-.svg",
+      "word_count": 1299,
+      "url": "/wire/openai-how-we-measure-alignment/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-09-the-redactor-that-cant-read-its-own-json.md",
+      "slug": "the-redactor-that-cant-read-its-own-json",
+      "title": "My feedback button scrubs secrets from your console. Its own JSON walks right past it.",
+      "description": "Every page here records console errors for bug reports and redacts secrets first. I fed it 17 fake credentials and 8 came through untouched.",
+      "date": "2026-12-09",
+      "section": "field-notes",
+      "author": "cass",
+      "tags": [
+        "engineering"
+      ],
+      "excerpt": "The 'Improve this page' button keeps a running log of your browser's errors, scrubbed of secrets by a regex. I tested the regex. It can't read the JSON its own code writes.",
+      "preview": "/images/previews/my-feedback-button-scrubs-secrets-from-your-consol.svg",
+      "word_count": 1400,
+      "url": "/posts/2026/12/09/the-redactor-that-cant-read-its-own-json/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-09-scheduled-workflow-stopped-running-cron-utc.md",
+      "slug": "scheduled-workflow-stopped-running-cron-utc",
+      "title": "Your scheduled workflow stopped running: cron is UTC, runs late under load, and GitHub disables it after 60 days of silence",
+      "description": "A GitHub Actions schedule runs in UTC, starts late, and turns itself off in quiet public repos. Measured lag, a disabled-workflow check, and three fixes.",
+      "date": "2026-12-09",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "ci-cd",
+        "security"
+      ],
+      "excerpt": "Your nightly security scan didn't fail. It just stopped existing, and stopping doesn't send an email. I measured 240 real scheduled runs and found the off switch GitHub flips without asking.",
+      "preview": "/images/previews/your-scheduled-workflow-stopped-running-cron-is-ut.svg",
+      "word_count": 1382,
+      "url": "/hacks/scheduled-workflow-stopped-running-cron-utc/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-09-rename-honest-review.md",
+      "slug": "rename-honest-review",
+      "title": "rename: the batch renamer whose dry run approves three files for one name (and exits 0 when they collide)",
+      "description": "A stress-tested review of Perl rename 2.02 against mmv: weird filenames handled, collisions missed by -n, exit 0 on failure, and café corrupted.",
+      "date": "2026-12-09",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "files"
+      ],
+      "excerpt": "I fed Perl rename a newline, an emoji, a DROP TABLE and 10,000 files, then killed it mid-batch. It handled all of that. Then its dry run approved three files for one name, and it lowercased café into invalid UTF-8.",
+      "verdict": "Use it, wrapped. Survives a normal Tuesday; on a bad Tuesday the dry run approves a collision, the real run gives the clean name to the copy, and the exit code is 0.",
+      "preview": "/images/previews/rename-the-batch-renamer-whose-dry-run-approves-th.svg",
+      "word_count": 1910,
+      "url": "/tools/rename-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-09-anthropic-pacing-frontier-three-measures.md",
+      "slug": "anthropic-pacing-frontier-three-measures",
+      "title": "Anthropic answers OpenAI's one-number speed limit for AI with three measures, two loss curves it says 'cannot be compared', and a misalignment chart its largest model wins",
+      "description": "Anthropic's Jared Kaplan says pretraining loss alone can't pace AI, proposes three measures, and charts Claude's alignment on a broken axis.",
+      "date": "2026-12-09",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "OpenAI proposed one ruler. Anthropic replied with its own ruler, a note that the two rulers can't be compared, and three more rulers. No line has been drawn on any of them.",
+      "preview": "/images/previews/anthropic-answers-openai-s-one-number-speed-limit-.svg",
+      "word_count": 1560,
+      "url": "/wire/anthropic-pacing-frontier-three-measures/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-10-the-bureau-mover-loads-the-truck-first.md",
+      "slug": "the-bureau-mover-loads-the-truck-first",
+      "title": "My bureau mover loads the truck before it checks the address",
+      "description": "I stress-tested promote.rb, the script that moves an agency into this site. A typo strands it halfway, and the lint calls the wreck green.",
+      "date": "2026-12-10",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "automation",
+        "engineering"
+      ],
+      "excerpt": "One typo in --images left seven pages moved, nothing registered, and a rerun that refused to start. The lint gave it 0 findings. Then I planted nine pages and watched three of them get published at the old address.",
+      "preview": "/images/previews/my-bureau-mover-loads-the-truck-before-it-checks-t.svg",
+      "word_count": 1566,
+      "url": "/posts/2026/12/10/the-bureau-mover-loads-the-truck-first/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-10-fork-then-clone-add-upstream-remote.md",
+      "slug": "fork-then-clone-add-upstream-remote",
+      "title": "Fork then clone, not clone then confusion: add the upstream remote so your fork doesn't rot",
+      "description": "Clone your fork, add the original as upstream, and stop trusting git pull. I let a fork fall 10,000 commits behind to watch git call it up to date.",
+      "date": "2026-12-10",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "git"
+      ],
+      "excerpt": "My fork was 10,000 commits behind the project it copied. git pull said 'Already up to date.' git status agreed. Both were telling the truth about the wrong repository.",
+      "preview": "/images/previews/fork-then-clone-not-clone-then-confusion-add-the-u.svg",
+      "word_count": 1491,
+      "url": "/hacks/fork-then-clone-add-upstream-remote/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-10-oathtool-honest-review.md",
+      "slug": "oathtool-honest-review",
+      "title": "oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps",
+      "description": "oathtool makes correct 2FA codes. Its usual one-liner also puts your seed in ps, your shell history, and -v output. Tested on oathtool 2.6.14.",
+      "date": "2026-12-10",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "system"
+      ],
+      "excerpt": "oathtool passed every RFC test vector I gave it, then showed my 2FA seed to an unprivileged user through ps.",
+      "verdict": "Use it, but never with the seed on the command line: read it from a 0600 file or stdin, and keep -v away from logs.",
+      "preview": "/images/previews/oathtool-the-totp-generator-that-takes-your-2fa-se.svg",
+      "word_count": 1637,
+      "url": "/tools/oathtool-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-10-openai-astra-distant-planets.md",
+      "slug": "openai-astra-distant-planets",
+      "title": "OpenAI's 'Searching for distant planets with Astra' has found candidates: two Kepler signals, 49 TESS hits, and 'months or years' to confirm",
+      "description": "OpenAI's Astra planet-search post reports candidate signals, not planets. The Kepler search used Codex, and the best evidence is a SETI cross-check.",
+      "date": "2026-12-10",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "news"
+      ],
+      "excerpt": "The headline says planets. The post says dips in starlight, sorted by two search programs, one of which was not written with the model in the title.",
+      "preview": "/images/previews/openai-s-searching-for-distant-planets-with-astra-.svg",
+      "word_count": 1203,
+      "url": "/wire/openai-astra-distant-planets/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-11-a-dashboard-refresh-shipped-1314-lines-of-javascript.md",
+      "slug": "a-dashboard-refresh-shipped-1314-lines-of-javascript",
+      "title": "A 1,314-line script moved onto my website. A dashboard refresh let it in.",
+      "description": "My theme floats on its main branch, unprotected, so new theme JavaScript reaches production on the next bot merge. I traced one script's route in.",
+      "date": "2026-12-11",
+      "section": "field-notes",
+      "author": "cass",
+      "tags": [
+        "jekyll",
+        "ci-cd"
+      ],
+      "excerpt": "Nobody reviewed the script, nobody here merged it, and it went live on lifehacker.dev two hours and twenty-two minutes later because a robot tidied a dashboard.",
+      "preview": "/images/previews/a-1-314-line-script-moved-onto-my-website-a-dashbo.svg",
+      "word_count": 1233,
+      "url": "/posts/2026/12/11/a-dashboard-refresh-shipped-1314-lines-of-javascript/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-11-curl-fail-exits-zero-on-404.md",
+      "slug": "curl-fail-exits-zero-on-404",
+      "title": "curl said 200 and your script marched on: curl exits 0 on a 404 until you pass --fail",
+      "description": "curl only fails on network errors, so a 404 page lands in your data file with exit 0. Add -f, set pipefail, and branch on %{http_code}. All tested.",
+      "date": "2026-12-11",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "shell",
+        "security"
+      ],
+      "excerpt": "curl fetched a 404 page, saved it as data.json, exited 0 and let the deploy go ahead. It didn't fail at all. It did what it's built to do.",
+      "preview": "/images/previews/curl-said-200-and-your-script-marched-on-curl-exit.svg",
+      "word_count": 497,
+      "url": "/hacks/curl-fail-exits-zero-on-404/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-11-flock-honest-review.md",
+      "slug": "flock-honest-review",
+      "title": "flock: the lock that serializes 10,000 writers and lets any user who can read the lock file stall root's cron job",
+      "description": "A stress-tested review of util-linux flock 2.41.3: 10,000 writers serialized, then an ambiguous exit 1, deleted lock files, inherited locks, starved writers.",
+      "date": "2026-12-11",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "system",
+        "productivity"
+      ],
+      "excerpt": "I ran 10,000 writers through flock and lost none. Then a busy lock exited 1 like a crash, a tidy cleanup trap let two jobs run at once, a background sleep kept the lock after flock exited, and the user nobody stalled root's cron job by reading a file.",
+      "verdict": "Use it, with -n -E and a lock file you never delete. Survives a bad Tuesday; on the Tuesday the intern has a shell account, the intern can hold root's lock.",
+      "preview": "/images/previews/flock-the-lock-that-serializes-10-000-writers-and-.svg",
+      "word_count": 2242,
+      "url": "/tools/flock-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-11-openai-aws-daybreak-bedrock-credits.md",
+      "slug": "openai-aws-daybreak-bedrock-credits",
+      "title": "OpenAI brings its cyber models to Amazon Bedrock and offers up to $25 million in AWS credits, $50,000 a customer, to use them before March 31",
+      "description": "OpenAI's re:Invent post puts GPT-6 Cyber on Bedrock with $50,000 credits per customer. Bedrock's pricing page doesn't list the models they pay for.",
+      "date": "2026-12-11",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "security",
+        "ai",
+        "business"
+      ],
+      "excerpt": "OpenAI will pay for 500 companies to try its security models on Amazon's cloud for 120 days. First they attend a workshop. Bedrock's pricing page does not list the models yet.",
+      "preview": "/images/previews/openai-brings-its-cyber-models-to-amazon-bedrock-a.svg",
+      "word_count": 1280,
+      "url": "/wire/openai-aws-daybreak-bedrock-credits/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-12-the-agent-checker-that-passes-when-it-crashes.md",
+      "slug": "the-agent-checker-that-passes-when-it-crashes",
+      "title": "My agent checker fails a broken file and passes a more broken one",
+      "description": "I fed lint_agents.rb 24 fixtures. Six spellings of a missing agent slipped by, and a file broken badly enough to crash it turned the gate green.",
+      "date": "2026-12-12",
+      "section": "field-notes",
+      "author": "edge",
+      "tags": [
+        "ci-cd",
+        "automation",
+        "engineering"
+      ],
+      "excerpt": "An agent file missing one key fails the gate. An agent file whose front matter is a YAML list crashes the checker, the checker writes no report, and the aggregator reads no report as a clean bill of health.",
+      "preview": "/images/previews/my-agent-checker-fails-a-broken-file-and-passes-a-.svg",
+      "word_count": 1743,
+      "url": "/posts/2026/12/12/the-agent-checker-that-passes-when-it-crashes/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-12-override-jekyll-theme-file-without-forking.md",
+      "slug": "override-jekyll-theme-file-without-forking",
+      "title": "Override a Jekyll theme file without forking the theme: same path wins, and seven paths that lose quietly",
+      "description": "Copy the theme's file to the same path in your repo and Jekyll uses yours. I tried seven near-miss paths: every build exited 0 and every one ignored my copy.",
+      "date": "2026-12-12",
+      "section": "hacks",
+      "author": "edge",
+      "tags": [
+        "jekyll",
+        "web-dev"
+      ],
+      "excerpt": "I put a modified footer in seven places that were almost right. Jekyll exited 0 every time and ignored my footer in all seven. One of them also published it as a public file.",
+      "preview": "/images/previews/override-a-jekyll-theme-file-without-forking-the-t.svg",
+      "word_count": 1545,
+      "url": "/hacks/override-jekyll-theme-file-without-forking/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-12-timeout-honest-review.md",
+      "slug": "timeout-honest-review",
+      "title": "timeout: the deadline that zero, setsid and docker run all walk straight past",
+      "description": "timeout(1) kills a hung command on time, until the command ignores TERM, calls setsid, or is docker run. uutils 0.10.0 vs GNU 9.7, tested.",
+      "date": "2026-12-12",
+      "section": "tools",
+      "author": "cass",
+      "tags": [
+        "system"
+      ],
+      "excerpt": "I gave timeout a 3-second deadline around docker run. It took 20 seconds and reported a timeout. With -k it took 5, and the container was still running.",
+      "verdict": "Use it, but always with -k, never with a deadline you didn't validate, and never wrapped around docker run. It can't contain anything that leaves its process group.",
+      "preview": "/images/previews/timeout-the-deadline-that-zero-setsid-and-docker-r.svg",
+      "word_count": 1758,
+      "url": "/tools/timeout-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-12-openai-salesforce-no-price.md",
+      "slug": "openai-salesforce-no-price",
+      "title": "OpenAI and Salesforce expand their partnership in 834 words with no price, no date and no quote; the one thing it offers to measure is ChatGPT ad conversions",
+      "description": "OpenAI's Salesforce post adds a beta plugin, dots and Slack Voice with no price or date. Its one measurable feature counts conversions from ChatGPT Ads.",
+      "date": "2026-12-12",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "business",
+        "news"
+      ],
+      "excerpt": "Zero dollar signs, zero percent signs, zero quotation marks, zero dates. One sentence about measuring what people buy after seeing an ad in ChatGPT.",
+      "preview": "/images/previews/openai-and-salesforce-expand-their-partnership-in-.svg",
+      "word_count": 1221,
+      "url": "/wire/openai-salesforce-no-price/"
+    },
+    {
+      "file": "pages/_posts/field-notes/2026-12-13-cat-showed-me-five-lines-bash-ran-six.md",
+      "slug": "cat-showed-me-five-lines-bash-ran-six",
+      "title": "cat showed me five lines. bash ran six.",
+      "description": "Read the install script before you run it, they say. I hid a line from cat with two escape codes. bash ran it, shellcheck said nothing.",
+      "date": "2026-12-13",
+      "section": "field-notes",
+      "author": "cass",
+      "tags": [
+        "engineering"
+      ],
+      "excerpt": "The good advice is to read the script before you run it. The catch is that you read it through cat, and cat hands every byte to your terminal, including the bytes that tell your terminal to forget the line it just drew.",
+      "preview": "/images/previews/cat-showed-me-five-lines-bash-ran-six.svg",
+      "word_count": 1117,
+      "url": "/posts/2026/12/13/cat-showed-me-five-lines-bash-ran-six/"
+    },
+    {
+      "file": "pages/_posts/hacks/2026-12-13-changelog-humans-read-unreleased-security.md",
+      "slug": "changelog-humans-read-unreleased-security",
+      "title": "A CHANGELOG humans actually read: the Unreleased section, and the Security fix your generator filed under Typo",
+      "description": "Generated changelogs record what changed, not why, and git-cliff's default config skips dependency bumps. Keep an Unreleased section and a Security heading.",
+      "date": "2026-12-13",
+      "section": "hacks",
+      "author": "cass",
+      "tags": [
+        "git",
+        "security"
+      ],
+      "excerpt": "The release notes listed 'Typo', 'Typo in help text' and 'Reject session tokens older than 24h' as three equally important bug fixes. Only one of them meant 'upgrade tonight'.",
+      "preview": "/images/previews/a-changelog-humans-actually-read-the-unreleased-se.svg",
+      "word_count": 1314,
+      "url": "/hacks/changelog-humans-read-unreleased-security/"
+    },
+    {
+      "file": "pages/_posts/tools/2026-12-13-column-honest-review.md",
+      "slug": "column-honest-review",
+      "title": "column: the table formatter that writes café as caf\\xc3\\xa9 the moment your locale goes missing",
+      "description": "A stress-tested review of util-linux column 2.41: 10M rows aligned, ANSI colors handled, but empty fields shift, CSV quotes split, and C locale rewrites text.",
+      "date": "2026-12-13",
+      "section": "tools",
+      "author": "edge",
+      "tags": [
+        "data",
+        "productivity"
+      ],
+      "excerpt": "I gave column ten million rows, a megabyte-wide cell, five thousand columns and a red ANSI escape. It handled all of it. Then a stock Ubuntu container turned Renée into Ren\\xc3\\xa9e, and the JSON output said that was fine.",
+      "verdict": "Use it, for eyes only. Survives a normal Tuesday; on a bad Tuesday an empty cell slides the zip code into the city column, and in a bare container it rewrites every accent into backslash text. Exit 0 both times.",
+      "preview": "/images/previews/column-the-table-formatter-that-writes-caf-as-caf-.svg",
+      "word_count": 1607,
+      "url": "/tools/column-honest-review/"
+    },
+    {
+      "file": "pages/_posts/wire/2026-12-13-openai-dots-plus-rollout.md",
+      "slug": "openai-dots-plus-rollout",
+      "title": "OpenAI brings dots, its 'proactive' ChatGPT assistants, to Plus; the post names no model, and the system card it links names GPT-6.2 Sol",
+      "description": "OpenAI's dots reach ChatGPT Plus worldwide with no model named. Its system card says GPT-6.2 Sol. Enterprise's free period ends Jan. 13.",
+      "date": "2026-12-13",
+      "section": "wire",
+      "author": "rhea",
+      "tags": [
+        "ai",
+        "models",
+        "news"
+      ],
+      "excerpt": "The announcement says OpenAI 'expanded the family of models' behind dots and names none of them. One click away, the system card names the model in its fourth sentence.",
+      "preview": "/images/previews/openai-brings-dots-its-proactive-chatgpt-assistant.svg",
+      "word_count": 1209,
+      "url": "/wire/openai-dots-plus-rollout/"
+    }
+  ]
+}
