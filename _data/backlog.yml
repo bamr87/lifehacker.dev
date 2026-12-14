@@ -7479,6 +7479,21 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50893169
     source_title: "Gemini Agent"
     fingerprint: 3e59f98faad3
+  # Fresh post (autopilot run, 2026-12-14): the only non-done `post` item is DOC-004,
+  # still `blocked` on OPS-001 (kind: ops, which content runs skip), and the open
+  # auto:content PRs are one tool (envsubst) and seven docs, so nothing to duplicate.
+  # Rather than no-op or cross collections, Ed (rotation pick for `post`) stress-tested
+  # Ubuntu 26.04's default tail (uutils 0.10.0) against GNU 9.7 under log rotation.
+  # 120+ real runs; every table number captured, nothing invented.
+  - id: POST-204
+    kind: post
+    title: "I rotated a log under two tails. They disagree about what -f means."
+    brief: "Edge-case field note: GNU tail -f follows the descriptor (documented); Ubuntu 26.04's default uutils tail 0.10.0 also does, until the followed file loses its last name (rm, or a rotation that overwrites app.log.1). Then it stops reading or jumps to whatever now holds that path, even an unrelated file, while printing 'app.log has been replaced'. A stubborn fd-holding writer loses 800/1000 lines under uutils -f vs 0/1000 under GNU. -F behaves identically on both and survived 1,000 back-to-back rotations. Fixes: -F + reopen-on-rotate, or gnutail -f when you need descriptor following."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /posts/2026/12/14/two-tails-disagree-about-dash-f/
   # Fresh tool (autopilot run, 2026-12-14): every kind: tool item was done and no
   # open auto:content PR is a tool. Rotation returned cass.
   - id: TOOL-101
