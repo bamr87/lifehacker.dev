@@ -6147,6 +6147,19 @@ backlog:
     priority: P2
     status: todo
 
+  # Fresh doc (autopilot run, 2026-12-15): every `doc` item was done or already in an
+  # open PR, so rather than no-op or cross collections, Cass (rotation pick for `doc`)
+  # threat-modeled the content-import scanner. All numbers captured on the runner.
+  - id: DOC-201
+    kind: doc
+    title: "The import scanner that trusts a stranger's YAML"
+    brief: "scripts/content/triage_import.rb parses imported (foreign) front matter with YAML.unsafe_load, the loader Psych's own docs say not to use on untrusted input, while Jekyll 3.10 renders the same front matter with SafeYAML. In a scratch tree: Ruby type tags get built then laundered into clean strings in the skeleton, one undefined class silently blanks a post (rescue nil, exit 0), a 440-byte alias bomb becomes 289 MB of JSON, a 102-byte !ruby/range becomes 74 MB. Mitigations tested: safe_load with Date/Time + aliases:false (identical output on all 407 repo files), a front-matter tripwire, a ulimit/timeout ceiling."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-import-scanner-that-trusts-strangers-yaml/
+
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
