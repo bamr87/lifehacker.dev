@@ -7506,3 +7506,40 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/14/two-tails-disagree-about-dash-f/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-235
+    kind: hack
+    title: "Decimal(0.1) is still the float: build money from strings, and the banker's rounding that turns 2.665 into 2.66"
+    brief: "The textbook fix for `0.1 + 0.2` printing `0.30000000000000004` is Python's `decimal` module, and the first thing everyone types is `Decimal(0.1)`, which faithfully preserves the float's error (`0.1000000000000000055511151231257827021181583404541015625`). Payload: build Decimals from strings (`Decimal('0.1')`) or from integer cents; parse JSON with `json.loads(s, parse_float=Decimal)` so prices never pass through float; and round with `quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)` when your business rule says 'half up'. You'll know it worked when `Decimal('0.1') + Decimal('0.2') == Decimal('0.3')` prints True. Gotchas to keep in: the default context rounds half-to-even, so `Decimal('2.665').quantize(Decimal('0.01'))` gives 2.66, and the built-in `round(2.5)` is 2; `Decimal('0.1') + 0.2` raises a TypeError rather than quietly mixing types, which is a feature; and `round(2.675, 2)` on a float gives 2.67 because 2.675 was never stored exactly. Run every line in a REPL and paste the real output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1110/relic-raisers-07-write-for-the-archaeologist/
+    source_title: "Write for the Archaeologist (Relic Raisers ch. VII)"
+    fingerprint: 21330a93941c
+  - id: SRC-236
+    kind: post
+    title: "Front-matter linter stress test: I fed lifehacker's own lint the two files that crashed it-journey's verify.py"
+    brief: "it-journey's walkthrough of its first-CI-gate quest found two bugs in a front-matter checker. An unterminated YAML block raised an uncaught `ScannerError` that killed the whole run with a traceback instead of reporting a finding, and a `**/*.md` glob with no exclusions linted `README.md` and vendored Markdown into false failures. Run the same cases against this site's `scripts/ci/lint_frontmatter.rb` in a scratch copy: a post with broken YAML (an unclosed quote, a tab indent, a missing closing `---`), a stray `README.md`, and a vendored `.md` under a `node_modules/`-style folder. Paste the real exit codes and output. Report whether one bad file aborts the run or becomes a finding, which paths the lint actually walks, and whether a crash shows up as a red gate or a quiet pass. If it's already safe, say so and quote the line that makes it safe. If it isn't, file the fix as an issue instead of patching it in the post."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-10-game-developer-0100/
+    source_title: "Quest Report: Game Developer L0100 (2026-07-10)"
+    fingerprint: 813586002975
+  - id: SRC-237
+    kind: hack
+    title: "Cluster DNS isn't broken, your busybox nslookup is: test Kubernetes DNS with the dnsutils image, and the exit code that fails a lookup that worked"
+    brief: "The classic smoke test, `kubectl run -it --rm dns-test --image=busybox --restart=Never -- nslookup my-svc`, can print an answer and still exit non-zero, so a chained `nslookup my-svc && wget -qO- my-svc` check goes red while cluster DNS is perfectly healthy. Payload: use the image Kubernetes' own DNS-debugging guide uses (the `dnsutils` pod from kubernetes.io, `registry.k8s.io/e2e-test-images/jessie-dnsutils`), run `nslookup kubernetes.default` first as the control, read `/etc/resolv.conf` inside the Pod to see the search domains and `ndots:5`, and check `kubectl get endpointslices -l kubernetes.io/service-name=my-svc` before blaming DNS at all. You'll know it worked when the control lookup and your Service both resolve and the exit code is 0. Gotchas to keep in: a Service with zero ready endpoints still resolves to its ClusterIP, so 'DNS works' and 'nothing answers' can both be true; `ndots:5` sends a short name through every search domain first, which is slow, not broken; and which busybox tags misbehave is folklore until you run it, so reproduce on kind with two or three tags and paste the real exit codes instead of naming a bad version from memory."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-22-system-engineer-1001/
+    source_title: "Quest Report: System Engineer L1001 (2026-07-22)"
+    fingerprint: 01d19d83eff0
