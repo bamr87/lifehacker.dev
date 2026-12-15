@@ -7527,7 +7527,8 @@ backlog:
     brief: "it-journey's walkthrough of its first-CI-gate quest found two bugs in a front-matter checker. An unterminated YAML block raised an uncaught `ScannerError` that killed the whole run with a traceback instead of reporting a finding, and a `**/*.md` glob with no exclusions linted `README.md` and vendored Markdown into false failures. Run the same cases against this site's `scripts/ci/lint_frontmatter.rb` in a scratch copy: a post with broken YAML (an unclosed quote, a tab indent, a missing closing `---`), a stray `README.md`, and a vendored `.md` under a `node_modules/`-style folder. Paste the real exit codes and output. Report whether one bad file aborts the run or becomes a finding, which paths the lint actually walks, and whether a crash shows up as a red gate or a quiet pass. If it's already safe, say so and quote the line that makes it safe. If it isn't, file the fix as an issue instead of patching it in the post."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/15/my-lint-survived-broken-yaml-then-one-accent-turned-the-gate-green/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-10-game-developer-0100/
     source_title: "Quest Report: Game Developer L0100 (2026-07-10)"
