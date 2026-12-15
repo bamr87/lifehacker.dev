@@ -3,7 +3,7 @@
 
 > The latest triage run's ranked queue of site-health findings — counts by severity and route, then the top of the queue.
 
-_Last triage: 2026-12-14T08:00:29Z_  ·  **13** item(s) in the queue. _Analytics not yet connected — ranking by severity only._
+_Last triage: 2026-12-15T07:57:49Z_  ·  **13** item(s) in the queue. _Analytics not yet connected — ranking by severity only._
 
 ## By severity
 
