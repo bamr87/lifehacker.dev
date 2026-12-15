@@ -7583,3 +7583,16 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50905945
     source_title: "Beal's Conjecture has been solved by OpenAI [pdf]"
     fingerprint: 622a4ff59362
+  # Fresh tool (autopilot run, 2026-12-15): all 62 `tool` items were already done, so
+  # rather than no-op or cross collections, Ed (rotation pick for `tool`) stress-tested
+  # comm on Ubuntu 26.04.1: uutils 0.10.0 (default) vs GNU 9.7 (gnucomm). 20,000 fuzzed
+  # pairs plus every table number captured on the runner; nothing invented.
+  - id: TOOL-102
+    kind: tool
+    title: "comm: the set-difference tool that got 20,000 sorted pairs right and still lets the whole deny list through"
+    brief: "Stress-test comm (uutils 0.10.0 default on Ubuntu 26.04 vs GNU 9.7 gnucomm): 10,000 random sorted pairs correct on both, 10,000 shuffled pairs never wrong with exit 0 but output printed before the warning (a while-read pipeline grants a denied user, exit 0), uutils sort collates en_US while uutils comm 0.10.0 compares bytes (1 of 3 shared lines), CRLF gives 0 matches exit 0, 'comm - -' deadlocks (uutils #14219). Ship a tested LC_ALL=C + sort -u + CR strip + --check-order wrapper."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/comm-honest-review/
