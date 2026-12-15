@@ -2987,7 +2987,8 @@ backlog:
     brief: "The app connects as root because the tutorial did, so one SQL injection owns the whole server. Make a user that can only touch its own schema — `CREATE USER app@'%' IDENTIFIED BY '...'` then `GRANT SELECT, INSERT, UPDATE, DELETE ON app.* TO app@'%'`, never `ALL PRIVILEGES` — and prove the limit with `SHOW GRANTS FOR app@'%'` before you trust it. Two failures stay in: the one-liner every old tutorial pastes, `GRANT ... ON app.* TO app@'%' IDENTIFIED BY 'pw'`, is a syntax error in MySQL 8 (GRANT no longer creates the user — `CREATE USER` first), and a privilege change never reaches a connection that's already open, so your freshly-locked-down app keeps its old god-mode session until it reconnects. Reproducible in a throwaway Docker MySQL."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/mysql-least-privilege-app-user-show-grants/
     source: content-scout
     source_url: https://it-journey.dev/quest-reports/2026-07-15-security-specialist-1011/
     source_title: "Quest Report: Security Specialist Level 1011"
