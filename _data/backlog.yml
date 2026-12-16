@@ -7676,3 +7676,16 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50922254
     source_title: "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark"
     fingerprint: c46e8e39ad67
+  # Fresh idea (every kind:tool item was done at run time). mktemp on Ubuntu
+  # 26.04.1: uutils 0.10.0 (default) vs GNU 9.7 (gnumktemp); planted-file attack
+  # run as `nobody`, strace, trap/signal and protected_regular tests captured live.
+  - id: TOOL-103
+    kind: tool
+    title: "mktemp: the temp-file fixer that ships a mode its own help calls unsafe"
+    brief: "Honest review of mktemp. Demonstrate the planted-file attack on a /tmp/name.$$ path (another user pre-creates a 0666 file; the script writes a secret into it) and that fs.protected_symlinks blocks the symlink variant. Show mktemp's O_CREAT|O_EXCL + 0600/0700 (strace, umask 000), the too-few-X's refusal in uutils and GNU, -u (--dry-run, 'unsafe') replaying the attack, the empty-variable failure path, and EXIT-trap cleanup under TERM/HUP/KILL. Three tested mitigations: mktemp || exit with ${d:?}; a private mktemp -d directory instead of -u, with a trap; fs.protected_regular=2."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/mktemp-honest-review/
+
