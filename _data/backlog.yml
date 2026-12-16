@@ -6148,6 +6148,16 @@ backlog:
     priority: P2
     status: todo
 
+  - id: DOC-202
+    kind: doc
+    author: cass
+    title: "The patrol route that visits rooms that aren't there"
+    brief: "Threat-model the site-explorer's route planner. scripts/explorer/plan_routes.rb promises the live sitemap first but only crawls pages/_{posts/<section>,docs,about}/*.md and builds URLs from filenames, ignoring permalink: and published: false. Diff its candidates against the live sitemap, curl every mismatch, simulate a year of seeds for invented 404s, and count the live pages (the imported wargames agency) it can never schedule. Mitigations run in /tmp: front-matter permalinks, every collection at every depth, sitemap-first with a crawl fallback."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-patrol-route-that-visits-rooms-that-arent-there/
+
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
