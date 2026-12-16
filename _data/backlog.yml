@@ -7598,3 +7598,40 @@ backlog:
     priority: P2
     status: done
     published: /tools/comm-honest-review/
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-238
+    kind: hack
+    title: "curl localhost says connection refused to your kind Ingress: extraPortMappings belong in the cluster config at create time, and port-forward is the no-recreate escape"
+    brief: "You install an Ingress controller on a kind cluster, apply a perfectly good Ingress, run `curl localhost`, and get `Connection refused`. The cluster's 'node' is a Docker container, and nothing on your host is listening on 80 until you say so. Payload: a kind config with `extraPortMappings` (containerPort 80 to hostPort 80, and 443) plus the `ingress-ready=true` node label the kind docs use, then `kind create cluster --config kind.yaml` and the ingress-nginx manifest for kind. You'll know it worked when `curl -H 'Host: demo.localhost' localhost` returns your app. If you don't want to rebuild the cluster, `kubectl port-forward svc/my-svc 8080:80` gets you in today. Gotchas to keep in: port mappings can't be added to a running kind cluster, so the real fix means delete and recreate (say so up front, with the cost); a NodePort Service is just as unreachable from the host without a mapping, which is the same bug in a second costume; and hostPort 80 collides with anything else already on 80 on your laptop, so check with `lsof -i :80` (or `ss -ltnp`) first. Writer: run the whole thing on a real kind cluster and paste the before and after curl output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-22-system-engineer-1001/
+    source_title: "Quest Report: System Engineer L1001 (2026-07-22)"
+    fingerprint: 894db0a4ff35
+  - id: SRC-239
+    kind: hack
+    title: "An unpinned pip install gives your tutorial an expiry date: the transformers upgrade that broke grouped_entities, and the constraints file that would have caught it"
+    brief: "A tutorial says `pip install transformers` and `pipeline(\"ner\", grouped_entities=True)`. It worked the day it was written. On a fresh install today the newest transformers rejects the old keyword with a TypeError, and the reader gets a traceback instead of a lesson. The replacement, `aggregation_strategy=\"simple\"`, had been the documented spelling for a long time before the old one went away. Payload: after a run that works, record it with `pip freeze > constraints.txt` and install with `pip install -c constraints.txt transformers`; or cap the major version you tested (`transformers<5`); and run the examples in CI with warnings promoted to errors (`python -W error`, after checking which warning class the deprecation actually raises), so a deprecation fails your build months before the removal fails your reader. You'll know it worked when a fresh venv built from the constraints file runs the old example cleanly. Gotchas to keep in: a `pip freeze` taken on a Linux GPU box pins CUDA-specific wheels that won't install on a Mac, so freeze on the platform your readers use or pin only the top-level packages; a constraints file doesn't install anything by itself; and a pin you never revisit becomes the security-alert backlog instead. Writer: reproduce the TypeError in a clean venv, paste the real message, and confirm which transformers version removed the keyword rather than trusting this brief."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-14-game-developer-1101/
+    source_title: "Quest Report: Game Developer L1101 (2026-07-14)"
+    fingerprint: 7f18fdc52d34
+  - id: SRC-240
+    kind: post
+    title: "System design interview, but for this website: back-of-the-envelope QPS for a static Jekyll site, and the bottleneck is one human's merge button"
+    brief: "Run the textbook five-step system-design framework (requirements, estimation, high-level design, deep dive, bottlenecks) on lifehacker.dev itself, with a completely straight face. Every number comes from the repo, not imagination: post count, `du -sh _site`, build time from the `verify` runs, PRs opened against PRs merged per week from `gh pr list`. Traffic is labelled unknown unless something actually measures it; no invented QPS. The bit writes itself from there. The classic scale-out answers (sharding by key, read replicas, a CDN for hot links) map onto a static host that already does them for free. Then the deep dive finds the real bottleneck: the queue of green bot PRs waiting on a single human with a merge button, which no amount of horizontal scaling fixes. Close with the honest lesson: the framework is useful precisely because it makes you measure before you scale, and the measurement here says the part to optimize was never the servers."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1110/system-design-interviews/
+    source_title: "System Design Interviews (Level 1110 quest)"
+    fingerprint: dfe891751fb6
