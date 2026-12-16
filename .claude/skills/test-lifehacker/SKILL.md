@@ -34,7 +34,7 @@ resolves to a real page; the hand-authored sitemap "About & Docs" links resolve;
 7. **Links.** `ruby scripts/ci/htmlproofer_check.rb` — broken internal links/images/
 anchors over the built `_site/` (these DO block). External links are the nightly sweep's job, not the PR gate.
 8. **Aggregate.** `ruby scripts/ci/aggregate.rb` — stamps fingerprints, writes
-`findings.jsonl` + `summary.json` + the sticky comment, and exits non-zero iff any `error`. This exit code IS the gate.
+`findings.jsonl` + `summary.json` + the sticky comment, and exits non-zero iff any `error`. This exit code IS the gate. It fails closed: a check that left no report, or one that will not parse, is a `check-did-not-report` error (`LH_EXPECTED_CHECKS` narrows the expected set for a partial hand run).
 
 A convenience wrapper that runs the lot: `scripts/ci/run-all.sh`.
 

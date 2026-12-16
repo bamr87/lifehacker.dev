@@ -16,6 +16,14 @@
 #
 # Exit code: 1 if any finding is severity:error (fails the merge gate), else 0.
 #
+# Fail closed: a check that was expected to run but left no report, or a report
+# that will not parse as a JSON array, becomes an error finding
+# `check-did-not-report` (check_id `aggregate`) and fails the gate. A crashed lint
+# and a clean lint used to look the same here (#1028). The expected set is every
+# CHECK_FILES entry — run-all.sh always writes all of them, `build` and
+# `htmlproofer` included under LH_SKIP_BUILD — unless LH_EXPECTED_CHECKS (a
+# whitespace/comma list) narrows it for a partial or hand-run aggregate.
+#
 # PR scoping: set LH_CHANGED_FILES (a path to a newline-separated changed-file
 # list, or an inline list) and the COMMENT + GATE narrow to findings on those
 # files — plus global findings (build/drift) — so a content PR isn't drowned in or
@@ -55,12 +63,30 @@ CHECK_FILES = %w[frontmatter drift brand prime-directive preview htmlproofer bui
                  artifacts agents oneline wire tokens agencies]
 SEV_ORDER = { 'error' => 0, 'warning' => 1, 'info' => 2 }.freeze
 
+expected_raw = ENV['LH_EXPECTED_CHECKS'].to_s.strip
+EXPECTED = expected_raw.empty? ? CHECK_FILES : expected_raw.split(/[\s,]+/).reject(&:empty?)
+unknown  = EXPECTED - CHECK_FILES
+warn "[aggregate] LH_EXPECTED_CHECKS names unknown check(s): #{unknown.join(', ')}" unless unknown.empty?
+
 findings = []
+did_not_report = lambda do |name, why|
+  # file stays empty: a global finding, so PR scoping (LH_CHANGED_FILES) can never
+  # hide it. The check name joins the fingerprint so each silent check is its own issue.
+  f = LH.finding(check_id: 'aggregate', severity: 'error', rule: 'check-did-not-report',
+                 file: '', evidence: "#{name}: #{why} — a check that crashed is not a clean check")
+  findings << f.merge('fingerprint' => Digest::SHA1.hexdigest("aggregate|#{name}|check-did-not-report")[0, 12])
+end
 CHECK_FILES.each do |name|
   path = File.join(LH::RESULTS, "#{name}.json")
-  next unless File.exist?(path)
-  data = (JSON.parse(File.read(path, encoding: 'UTF-8')) rescue [])
-  next unless data.is_a?(Array)
+  unless File.exist?(path)
+    did_not_report.call(name, "no #{name}.json in the results dir") if EXPECTED.include?(name)
+    next
+  end
+  data = (JSON.parse(File.read(path, encoding: 'UTF-8')) rescue nil)
+  unless data.is_a?(Array)
+    did_not_report.call(name, "#{name}.json is not a JSON array of findings")
+    next
+  end
   data.each do |f|
     next unless f.is_a?(Hash) && f['check_id']
     fp = Digest::SHA1.hexdigest("#{f['check_id']}|#{f['file'].to_s.downcase}|#{f['rule']}")[0, 12]
