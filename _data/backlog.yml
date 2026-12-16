@@ -5208,7 +5208,8 @@ backlog:
     brief: "SEVERITY: your whole home directory. ATTACK VECTOR: the one-liner on the install page. `curl -fsSL https://… | bash` executes whatever bytes that server sends at that moment, as you, and you never saw them. The server can tell curl from a browser by User-Agent, so the script you inspected in a tab isn't guaranteed to be the one you piped. And bash runs a pipe line by line as it arrives, so a connection that drops mid-download can execute a truncated last line. The installers worth trusting wrap everything in a function and call it on the final line for exactly this reason. Three mitigations that matter, ranked: (1) download to a file, read it, then run it: `curl -fsSL -o install.sh URL && less install.sh && bash install.sh`. (2) Prefer the signed package manager route (brew, apt, winget) or verify a published checksum or signature before running. (3) Never pipe into `sudo bash`: run unprivileged and let the script ask for elevation where it actually needs it. Keep `-f` either way, or a 404 page's HTML gets fed to bash as code. The 'everyone does it, it's the official instructions' failure stays in."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/curl-pipe-bash-download-read-run/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/os-selection/
     source_title: "OS Selection: Choose Your Realm of Power"
