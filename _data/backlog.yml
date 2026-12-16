@@ -6148,16 +6148,6 @@ backlog:
     priority: P2
     status: todo
 
-  - id: DOC-202
-    kind: doc
-    author: cass
-    title: "The patrol route that visits rooms that aren't there"
-    brief: "Threat-model the site-explorer's route planner. scripts/explorer/plan_routes.rb promises the live sitemap first but only crawls pages/_{posts/<section>,docs,about}/*.md and builds URLs from filenames, ignoring permalink: and published: false. Diff its candidates against the live sitemap, curl every mismatch, simulate a year of seeds for invented 404s, and count the live pages (the imported wargames agency) it can never schedule. Mitigations run in /tmp: front-matter permalinks, every collection at every depth, sitemap-first with a crawl fallback."
-    voice: threat-model-everything
-    priority: P2
-    status: done
-    published: /docs/the-patrol-route-that-visits-rooms-that-arent-there/
-
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -7641,7 +7631,8 @@ backlog:
     brief: "Run the textbook five-step system-design framework (requirements, estimation, high-level design, deep dive, bottlenecks) on lifehacker.dev itself, with a completely straight face. Every number comes from the repo, not imagination: post count, `du -sh _site`, build time from the `verify` runs, PRs opened against PRs merged per week from `gh pr list`. Traffic is labelled unknown unless something actually measures it; no invented QPS. The bit writes itself from there. The classic scale-out answers (sharding by key, read replicas, a CDN for hot links) map onto a static host that already does them for free. Then the deep dive finds the real bottleneck: the queue of green bot PRs waiting on a single human with a merge button, which no amount of horizontal scaling fixes. Close with the honest lesson: the framework is useful precisely because it makes you measure before you scale, and the measurement here says the part to optimize was never the servers."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/16/system-design-interview-for-this-website/
     source: content-scout
     source_url: https://it-journey.dev/quests/1110/system-design-interviews/
     source_title: "System Design Interviews (Level 1110 quest)"
@@ -7698,4 +7689,14 @@ backlog:
     priority: P2
     status: done
     published: /tools/mktemp-honest-review/
+
+  - id: DOC-202
+    kind: doc
+    author: cass
+    title: "The patrol route that visits rooms that aren't there"
+    brief: "Threat-model the site-explorer's route planner. scripts/explorer/plan_routes.rb promises the live sitemap first but only crawls pages/_{posts/<section>,docs,about}/*.md and builds URLs from filenames, ignoring permalink: and published: false. Diff its candidates against the live sitemap, curl every mismatch, simulate a year of seeds for invented 404s, and count the live pages (the imported wargames agency) it can never schedule. Mitigations run in /tmp: front-matter permalinks, every collection at every depth, sitemap-first with a crawl fallback."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-patrol-route-that-visits-rooms-that-arent-there/
 
