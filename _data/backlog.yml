@@ -5208,7 +5208,8 @@ backlog:
     brief: "SEVERITY: your whole home directory. ATTACK VECTOR: the one-liner on the install page. `curl -fsSL https://… | bash` executes whatever bytes that server sends at that moment, as you, and you never saw them. The server can tell curl from a browser by User-Agent, so the script you inspected in a tab isn't guaranteed to be the one you piped. And bash runs a pipe line by line as it arrives, so a connection that drops mid-download can execute a truncated last line. The installers worth trusting wrap everything in a function and call it on the final line for exactly this reason. Three mitigations that matter, ranked: (1) download to a file, read it, then run it: `curl -fsSL -o install.sh URL && less install.sh && bash install.sh`. (2) Prefer the signed package manager route (brew, apt, winget) or verify a published checksum or signature before running. (3) Never pipe into `sudo bash`: run unprivileged and let the script ask for elevation where it actually needs it. Keep `-f` either way, or a 404 page's HTML gets fed to bash as code. The 'everyone does it, it's the official instructions' failure stays in."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/curl-pipe-bash-download-read-run/
     source: content-scout
     source_url: https://it-journey.dev/quests/0000/os-selection/
     source_title: "OS Selection: Choose Your Realm of Power"
@@ -7599,19 +7600,6 @@ backlog:
     status: done
     published: /tools/comm-honest-review/
 
-  # Fresh idea (every kind:tool item was done at run time). mktemp on Ubuntu
-  # 26.04.1: uutils 0.10.0 (default) vs GNU 9.7 (gnumktemp); planted-file attack
-  # run as `nobody`, strace, trap/signal and protected_regular tests captured live.
-  - id: TOOL-103
-    kind: tool
-    title: "mktemp: the temp-file fixer that ships a mode its own help calls unsafe"
-    brief: "Honest review of mktemp. Demonstrate the planted-file attack on a /tmp/name.$$ path (another user pre-creates a 0666 file; the script writes a secret into it) and that fs.protected_symlinks blocks the symlink variant. Show mktemp's O_CREAT|O_EXCL + 0600/0700 (strace, umask 000), the too-few-X's refusal in uutils and GNU, -u (--dry-run, 'unsafe') replaying the attack, the empty-variable failure path, and EXIT-trap cleanup under TERM/HUP/KILL. Three tested mitigations: mktemp || exit with ${d:?}; a private mktemp -d directory instead of -u, with a trap; fs.protected_regular=2."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /tools/mktemp-honest-review/
-
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -7688,3 +7676,16 @@ backlog:
     source_url: https://news.ycombinator.com/item?id=50922254
     source_title: "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark"
     fingerprint: c46e8e39ad67
+  # Fresh idea (every kind:tool item was done at run time). mktemp on Ubuntu
+  # 26.04.1: uutils 0.10.0 (default) vs GNU 9.7 (gnumktemp); planted-file attack
+  # run as `nobody`, strace, trap/signal and protected_regular tests captured live.
+  - id: TOOL-103
+    kind: tool
+    title: "mktemp: the temp-file fixer that ships a mode its own help calls unsafe"
+    brief: "Honest review of mktemp. Demonstrate the planted-file attack on a /tmp/name.$$ path (another user pre-creates a 0666 file; the script writes a secret into it) and that fs.protected_symlinks blocks the symlink variant. Show mktemp's O_CREAT|O_EXCL + 0600/0700 (strace, umask 000), the too-few-X's refusal in uutils and GNU, -u (--dry-run, 'unsafe') replaying the attack, the empty-variable failure path, and EXIT-trap cleanup under TERM/HUP/KILL. Three tested mitigations: mktemp || exit with ${d:?}; a private mktemp -d directory instead of -u, with a trap; fs.protected_regular=2."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /tools/mktemp-honest-review/
+
