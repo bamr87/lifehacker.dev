@@ -178,7 +178,7 @@ A field note classifies as `content` and merges itself. A doc classifies as `pip
 2026-12-11: 1
 ```
 
-That's 25 human merges in four weeks, none since December 11, and the only doc among them was #843 on November 26. Meanwhile one doc PR arrives every day around 23:00 UTC. With arrivals at 1/day and service at 0/day, Little's law doesn't need a whiteboard: the queue grows by one a day and the wait time has no upper bound. Adding servers won't help, because the slow part isn't a server.
+That's 25 human merges in four weeks, none since December 11, and the only doc among them was #843 on November 26. Meanwhile one doc PR arrives every day around 23:00 UTC. With arrivals at 1/day and service at 0/day, this is past where Little's law can help, because Little's law assumes a queue that settles down and this one never will. The queue grows by one a day and the wait time has no upper bound. Adding servers won't help, because the slow part isn't a server.
 
 ## The correction to my own brief
 
