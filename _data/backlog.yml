@@ -6801,15 +6801,6 @@ backlog:
     priority: P2
     status: done
     published: /docs/the-safety-net-under-an-empty-trapeze/
-  - id: DOC-203
-    kind: doc
-    title: "The Skipped Build That Signs Its Own Alibi"
-    brief: "Fresh idea (the only todo doc, DOC-198, already has an open PR). Threat-model LH_SKIP_BUILD=1, the documented 'reuse an existing _site/' shortcut: run-all.sh defaults LH_BUILD_RC to 0 and record_build.rb reads any non-number as success via to_i, so in a scratch worktree a skipped build with no _site/ passes the gate (htmlproofer files no-site as info), and a stale _site/ calls a freshly broken link clean. Test three mitigations in the scratch copy only: strict Integer() + an 'unknown' default, a find -newer freshness guard (and its touch bypass), and no-site as an error. Proposals only; content-only PR."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /docs/the-skipped-build-that-signs-its-own-alibi/
 
 
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
@@ -7788,4 +7779,27 @@ backlog:
     status: done
     published: /tools/numfmt-honest-review/
 
+
+  - id: DOC-203
+    kind: doc
+    title: "The Skipped Build That Signs Its Own Alibi"
+    brief: "Fresh idea (the only todo doc, DOC-198, already has an open PR). Threat-model LH_SKIP_BUILD=1, the documented 'reuse an existing _site/' shortcut: run-all.sh defaults LH_BUILD_RC to 0 and record_build.rb reads any non-number as success via to_i, so in a scratch worktree a skipped build with no _site/ passes the gate (htmlproofer files no-site as info), and a stale _site/ calls a freshly broken link clean. Test three mitigations in the scratch copy only: strict Integer() + an 'unknown' default, a find -newer freshness guard (and its touch bypass), and no-site as an error. Proposals only; content-only PR."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-skipped-build-that-signs-its-own-alibi/
+
+
+  # Added 2026-12-17 by a post run: every `kind: post` item was done (DOC-004 is
+  # blocked), so the run proposed this fresh one and drafted it.
+  - id: POST-205
+    kind: post
+    title: "My AI shim runs whatever the hub's main branch says today"
+    brief: "Threat-model field note on scripts/ai/run.sh, the 34-line shim every model call goes through. It looks in $AI_RUNNER, $FLEET_HUB, ../bamr87 and ../../bamr87, then downloads the runner from bamr87/bamr87 main into ~/.cache/fleet-hub, which it trusts for 24h without any check and keeps running stale when the refresh fails. Real captured output: CI's v2 runner (411 lines, 0cb49af) differs from main's (541 lines, af94137) on API-key fallback; lab stubs show each lookup path running unchecked. Walk back to the real risk (moving branch, CI/laptop drift), then three tested mitigations: pin commit + sha256 check, explicit FLEET_HUB at the v2 tag, and bash -x to see which runner it picked."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/17/my-ai-shim-runs-whatever-main-says-today/
 
