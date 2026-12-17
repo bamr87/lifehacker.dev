@@ -7691,3 +7691,40 @@ backlog:
     status: done
     published: /tools/mktemp-honest-review/
 
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-241
+    kind: hack
+    title: "Error budget burn rate: 99.9% is 43.2 minutes a month, and the 14.4x alert that pages you for a five-minute blip unless it has two windows"
+    brief: "A 99.9% SLO over 30 days leaves 43.2 minutes of error budget, and a burn rate of 14.4 means you'd spend 2% of the month's budget in one hour, the classic fast-burn page. Payload: keep the SLO as data in the repo, compute the error ratio as `sum(rate(errors[1h])) / sum(rate(total[1h]))`, and page only when BOTH the 1h and the 5m windows exceed `14.4 * 0.001` (the SRE Workbook's multiwindow pattern). The long window stops a single bad scrape from paging you, and the short window stops a recovered incident from paging for another hour. You'll know it worked when `promtool test rules` with synthetic series fires on a sustained burn and stays quiet on a three-minute spike. Gotchas to keep in: a lone 5m window at 14.4x is a blip detector, since 14.4x for five minutes burns about 0.17% of the budget; at zero traffic the ratio is 0/0 = NaN and NaN is never greater than anything, so your quietest service has no alert at all (decide on purpose what a no-traffic night means); and the `99.9` in the SLO file and the `0.001` in the expression are two copies of one number that will drift apart, so generate one from the other or grep for both in CI. Writer: run every rule through promtool and paste the real test output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/monitoring-fundamentals/
+    source_title: "Monitoring Fundamentals (Level 1010 quest)"
+    fingerprint: 7d58b4fd33fd
+  - id: SRC-242
+    kind: hack
+    title: "startup_failure with zero jobs and zero logs: a called workflow can't ask for more permissions than its caller job grants"
+    brief: "You split a workflow into a reusable one, the called job asks for `contents: write`, and the next run shows `startup_failure`: no jobs, nothing from `gh run view --log-failed`, and actionlint was green. GitHub checks the permissions ceiling server-side when the run is triggered, and a caller job's `permissions:` (or the workflow-level floor it inherits) caps every job in the workflow it calls. The real message, something like `The nested job 'fix' is requesting 'contents: write, pull-requests: write', but is only allowed 'contents: read, pull-requests: none'`, lives only on the run's web page. Fix: put a `permissions:` block on the calling `uses:` job that grants exactly what the called jobs request, and nothing more. You'll know it worked when a `workflow_dispatch` smoke run with an input that no-ops the expensive steps gets as far as creating jobs. Gotchas to keep in: the lazy fix of setting `permissions: write-all` at the top of the caller undoes every bit of token scoping you did elsewhere; a scheduled workflow can sit in `startup_failure` for weeks because nobody opens the Actions tab, so sweep for it with `gh run list --status startup_failure` (check that your gh version accepts that status value, and paste the real output); and permission problems aren't the only cause of startup_failure, so read the web page before you assume. Writer: reproduce it in a scratch repo and paste the real error text."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/0101/ouroboros-loop-02-the-wardens-gate/
+    source_title: "The Warden's Gate (Ouroboros Loop ch. II)"
+    fingerprint: c291250c621c
+  - id: SRC-243
+    kind: hack
+    title: "Alertmanager inhibit_rules: a label neither alert carries counts as equal, so one ClusterDown can mute every cluster's pages"
+    brief: "Threat-model your own pager. An inhibit rule with `source_matchers: [alertname=ClusterDown]`, `target_matchers: [severity=page]` and `equal: ['cluster']` is meant to mute per-service pages in the cluster that's down. But Alertmanager treats a missing label the same as an empty one, so if neither alert actually carries a `cluster` label (because it lives in `external_labels` on one Prometheus and not another, or a relabel dropped it), the `equal` check passes for every pair, and one ClusterDown in staging silences checkout in prod. Three mitigations, ranked: make sure the label exists on both sides (set it in `external_labels` or a relabel rule, then confirm on a live alert with `amtool alert query`); add `cluster=~\".+\"` to the source matchers so an unlabelled source can't inhibit anything; and test inhibition on purpose by firing synthetic alerts with `amtool alert add` (or the API) and checking which pages actually come through. Gotchas to keep in: `amtool check-config` validates syntax, not what you meant; silences have the same blast-radius problem, since a `service=~\".*\"` matcher added at 3 a.m. mutes everything for its whole duration, so give every silence a comment and a short `--duration` and review `amtool silence query` after the incident; and confirm the missing-equals-empty behaviour against the Alertmanager docs and a real run before you publish it. Paste the real amtool output."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1010/alerting-systems/
+    source_title: "Alerting Systems (Level 1010 quest)"
+    fingerprint: 6eb5a9dd16f8
