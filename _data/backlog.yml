@@ -7511,18 +7511,6 @@ backlog:
     status: done
     published: /posts/2026/12/14/two-tails-disagree-about-dash-f/
 
-  # Added 2026-12-17 by a post run: every `kind: post` item was done (DOC-004 is
-  # blocked), so the run proposed this fresh one and drafted it.
-  - id: POST-205
-    kind: post
-    title: "My AI shim runs whatever the hub's main branch says today"
-    brief: "Threat-model field note on scripts/ai/run.sh, the 34-line shim every model call goes through. It looks in $AI_RUNNER, $FLEET_HUB, ../bamr87 and ../../bamr87, then downloads the runner from bamr87/bamr87 main into ~/.cache/fleet-hub, which it trusts for 24h without any check and keeps running stale when the refresh fails. Real captured output: CI's v2 runner (411 lines, 0cb49af) differs from main's (541 lines, af94137) on API-key fallback; lab stubs show each lookup path running unchecked. Walk back to the real risk (moving branch, CI/laptop drift), then three tested mitigations: pin commit + sha256 check, explicit FLEET_HUB at the v2 tag, and bash -x to see which runner it picked."
-    voice: threat-model-everything
-    author: cass
-    priority: P2
-    status: done
-    published: /posts/2026/12/17/my-ai-shim-runs-whatever-main-says-today/
-
   # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
   # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
   # links that page in the published piece. Default P3 — human items outrank these.
@@ -7781,3 +7769,26 @@ backlog:
     source_url: https://openai.com/index/enterprise-ai-in-2027/
     source_title: "AI use is accelerating. So is the gap between companies."
     fingerprint: ae1f916539fe
+  # Added 2026-12-17 by a post run: every `kind: post` item was done (DOC-004 is
+  # blocked), so the run proposed this fresh one and drafted it.
+  - id: POST-205
+    kind: post
+    title: "My AI shim runs whatever the hub's main branch says today"
+    brief: "Threat-model field note on scripts/ai/run.sh, the 34-line shim every model call goes through. It looks in $AI_RUNNER, $FLEET_HUB, ../bamr87 and ../../bamr87, then downloads the runner from bamr87/bamr87 main into ~/.cache/fleet-hub, which it trusts for 24h without any check and keeps running stale when the refresh fails. Real captured output: CI's v2 runner (411 lines, 0cb49af) differs from main's (541 lines, af94137) on API-key fallback; lab stubs show each lookup path running unchecked. Walk back to the real risk (moving branch, CI/laptop drift), then three tested mitigations: pin commit + sha256 check, explicit FLEET_HUB at the v2 tag, and bash -x to see which runner it picked."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /posts/2026/12/17/my-ai-shim-runs-whatever-main-says-today/
+
+  - id: TOOL-104
+    kind: tool
+    title: "numfmt: the byte formatter that turns 1001 into 1.1k and reads its own 1.0K back as 1000"
+    brief: "Stress-test numfmt (uutils 0.10.0 default on Ubuntu 26.04 vs GNU 9.7 gnunumfmt): 10,000 random sizes agree on both for --to=si/iec/iec-i, default from-zero rounding overstates up to ~10% (1001 -> 1.1k), --to=iec output re-read with --from=auto shrinks up to 13% (K read as 1000), a blank line or garbage aborts the stream with exit 2 that a pipeline swallows, whitespace before the converted field collapses tabs to spaces, and an exhaustive 5,994-value --from=si sweep finds off-by-one-byte parses on both (uutils ignores --round on suffixed input, uutils #16672; plain 0.07 -> 0.08, #16548). Ship a tested display-only wrapper: LC_ALL=C, --to=iec-i --suffix=B --round=nearest --invalid=fail -d TAB."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/numfmt-honest-review/
+
+
