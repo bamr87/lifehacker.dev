@@ -2976,7 +2976,8 @@ backlog:
     brief: "Your shell already ships a text editor's worth of shortcuts — jump to line start/end with Ctrl-A / Ctrl-E, delete the last word with Ctrl-W and the whole line with Ctrl-U, paste the previous command's final argument with Alt-. , and when a line gets truly gnarly, Ctrl-x Ctrl-e opens it in `$EDITOR` to fix and run. All offline, all readline. The failures that stay in: these are the EMACS keymap defaults, so the moment you (or a dotfile) run `set -o vi` they vanish and you're in a different game; Ctrl-S doesn't 'save', it freezes the terminal via flow control (Ctrl-Q thaws it; `stty -ixon` disables the trap so Ctrl-S is free to rebind); and a REPL that doesn't link readline gives you none of them, which is why the same Ctrl-A jumps to line start in bash and prints garbage elsewhere."
     voice: how-to-practical
     priority: P3
-    status: todo
+    status: done
+    published: /hacks/readline-shortcuts-vi-mode/
     source: content-scout
     source_url: https://it-journey.dev/notes/cheatsheets/
     source_title: "IT-Journey Cheatsheets"
