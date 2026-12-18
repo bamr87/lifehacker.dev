@@ -7793,3 +7793,40 @@ backlog:
     published: /tools/numfmt-honest-review/
 
 
+
+  # --- content-scout topic ideas (auto-appended; humans may edit/reprioritize) ---
+  # Each carries the source it-journey.dev page it was inspired by; grow-lifehacker
+  # links that page in the published piece. Default P3 — human items outrank these.
+  - id: SRC-244
+    kind: post
+    title: "Auto-merge that waits on every check, including itself: auditing lifehacker's own merge bot for the self-deadlock"
+    brief: "it-journey's Ouroboros Loop records an auto-merge job that waited for 'all checks green' and so waited on its own, still-running check forever. The fix was to exclude the current run's ID from the wait. lifehacker runs its own merge bot, `auto-merge.yml`, so turn the sister site's incident into an audit of ours: read how it decides a PR is green, whether its own check run (or a second, concurrent auto-merge run for another PR) shows up in the list it waits on, what happens when the wait times out, and whether a required check that never reports leaves it hanging or failing loudly. Reproduce whatever can be reproduced in a scratch repo, quote the exact lines of the workflow that make it safe or unsafe, and paste real `gh` output. If it's already safe, say so and show the line. If it isn't, file an issue rather than patching it in the post."
+    voice: meta-confession
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/codex/ouroboros-loop/
+    source_title: "Epic Quest: The Ouroboros Loop"
+    fingerprint: f01b0956e67b
+  - id: SRC-245
+    kind: hack
+    title: "Did that file ever exist? git log --all --full-history -- path, and the shallow CI clone that answers 'no' about everything"
+    brief: "A README says `scripts/git_init.sh` ships with the repo, and `chmod +x` says `No such file or directory`. Before you file a bug, find out whether the file was deleted, renamed, or never committed at all. Payload: `git log --all --full-history --oneline -- scripts/git_init.sh` lists every commit that touched it on any branch; `git log --all --diff-filter=D --name-only -- '*git_init.sh'` finds the deletion; `git log --all --oneline -- '**/git_init.sh'` catches it if it moved folders; and `git checkout <sha>^ -- scripts/git_init.sh` brings back the last version from just before the deleting commit. You'll know it worked when an empty answer from all three, run in a full clone, lets you say 'never existed' with a straight face. Gotchas to keep in: in a shallow clone (`actions/checkout` defaults to `fetch-depth: 1`) every history question comes back empty, so 'never existed' in CI may just mean 'never fetched' (check `git rev-parse --is-shallow-repository` first); `--all` only sees branches you've fetched; and `--follow` tracks a rename but only for one exact path, not a glob. Writer: build a scratch repo that adds, renames and deletes a file, and paste the real output, including the shallow-clone false negative."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quest-reports/2026-07-27-game-developer-0001/
+    source_title: "Quest Report: Game Developer L0001 (2026-07-27)"
+    fingerprint: ff667edb17dc
+  - id: SRC-246
+    kind: hack
+    title: "NetworkPolicy applied, nothing blocked: the firewall your CNI never reads, and the deny probe that proves yours works"
+    brief: "Threat-model the YAML that says 'only app=web may reach the database on 5432'. `kubectl apply` reports the NetworkPolicy `created`, and on a cluster whose network plugin doesn't enforce NetworkPolicy that's the whole story: the API server stores the object and nothing ever reads it. Three mitigations, ranked: prove it with a negative test, a throwaway Pod *without* the `app=web` label running `nc -zv -w 3 db 5432`, which must time out (a policy only ever tested with the allowed Pod is untested); know your CNI (`kubectl get pods -n kube-system`, then that plugin's docs: Calico and Cilium enforce, Flannel on its own does not, and kind's default kindnet has changed here across releases, so check your kind version instead of trusting a tutorial in either direction); and start from a namespace-wide default-deny (`podSelector: {}` with `policyTypes: [Ingress]`) before adding allows, because a lone allow policy only isolates the Pods it selects. Gotchas to keep in: add `Egress` to `policyTypes` and DNS to kube-system on port 53 is blocked too, so every lookup fails in a way that looks like the app is broken; and policies are additive allow-lists, so a second, broader policy silently widens the first. Writer: run the deny probe on kind with the default CNI and with Calico, and paste both real results."
+    voice: how-to-practical
+    priority: P3
+    status: todo
+    source: content-scout
+    source_url: https://it-journey.dev/quests/1001/k8s-services-networking/
+    source_title: "Kubernetes Services and Networking: Ingress and DNS (Level 1001 quest)"
+    fingerprint: 025ed16167ae
