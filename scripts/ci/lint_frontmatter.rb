@@ -194,5 +194,29 @@ SPECS.each do |spec|
   end
 end
 
+# --- Encoding ------------------------------------------------------------------
+# Every markdown file the harness may read must be valid UTF-8. LH.read scrubs bad
+# bytes so no lint crashes on one, which means the file itself has to be named
+# here — or the scrub would quietly hide it (#1028). Tracked plus untracked,
+# non-ignored files (a new draft counts); falls back to a glob without git.
+def lh_markdown_files
+  out = IO.popen(['git', '-C', LH::ROOT, 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.md'],
+                 err: File::NULL, &:read)
+  raise 'git ls-files failed' unless $?.success?
+  out.split("\0").reject(&:empty?).map { |f| File.join(LH::ROOT, f) }
+rescue StandardError
+  Dir.glob(File.join(LH::ROOT, '**', '*.md')).reject { |f| LH.rel(f) =~ %r{\A(_site|node_modules|vendor|test-results)/} }
+end
+
+lh_markdown_files.uniq.sort.each do |path|
+  next unless File.file?(path)
+  rel = LH.rel(path)
+  next if SCOPE && !SCOPE.include?(rel)
+  next if LH.valid_utf8?(path)
+  findings << LH.finding(check_id: 'frontmatter', severity: 'error',
+                         rule: 'invalid-utf8', file: rel,
+                         evidence: 'file is not valid UTF-8; re-save it as UTF-8 (the harness read it with the bad bytes replaced by U+FFFD)')
+end
+
 errs = LH.write('frontmatter', findings)
 exit(errs.zero? ? 0 : 1)

@@ -1,16 +1,17 @@
-generated_at: '2026-12-13T07:56:00Z'
-queue_size: 13
+generated_at: '2026-12-18T07:54:58Z'
+queue_size: 14
 by_severity:
   sev2: 1
   sev3: 9
-  sev4: 3
+  sev4: 4
 by_type:
   type/content-bug: 1
   type/ci-bug: 9
   type/other: 2
+  type/brand-lint: 1
   type/link-rot: 1
 by_route:
-  local: 12
+  local: 13
   upstream: 1
 top:
 - severity: sev2
