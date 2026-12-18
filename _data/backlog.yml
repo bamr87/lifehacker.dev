@@ -7804,7 +7804,8 @@ backlog:
     brief: "it-journey's Ouroboros Loop records an auto-merge job that waited for 'all checks green' and so waited on its own, still-running check forever. The fix was to exclude the current run's ID from the wait. lifehacker runs its own merge bot, `auto-merge.yml`, so turn the sister site's incident into an audit of ours: read how it decides a PR is green, whether its own check run (or a second, concurrent auto-merge run for another PR) shows up in the list it waits on, what happens when the wait times out, and whether a required check that never reports leaves it hanging or failing loudly. Reproduce whatever can be reproduced in a scratch repo, quote the exact lines of the workflow that make it safe or unsafe, and paste real `gh` output. If it's already safe, say so and show the line. If it isn't, file an issue rather than patching it in the post."
     voice: meta-confession
     priority: P3
-    status: todo
+    status: done
+    published: /posts/2026/12/18/my-merge-bot-waits-on-every-check-except-itself/
     source: content-scout
     source_url: https://it-journey.dev/quests/codex/ouroboros-loop/
     source_title: "Epic Quest: The Ouroboros Loop"
