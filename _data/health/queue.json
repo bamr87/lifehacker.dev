@@ -231,6 +231,27 @@
     "title": "[sev4] other: shared-preview (/posts/2024/06/17/wizard-topples-capitalist-dominance-ingeniously/)"
   },
   {
+    "fingerprint": "c6409a804bb1",
+    "check_id": "brand",
+    "rule": "banned-when-sincere:10x",
+    "file": "pages/_posts/field-notes/2026-12-16-system-design-interview-for-this-website.md",
+    "line": 114,
+    "evidence": "The quest says the bottleneck step impresses interviewers most: \"Where does it fall over at 10x?\" I tried three 10x scenarios, from sensible",
+    "type": "type/brand-lint",
+    "area": "area/voice",
+    "severity": "sev4",
+    "route": "local",
+    "repo": "bamr87/lifehacker.dev",
+    "url_path": "/posts/2026/12/16/system-design-interview-for-this-website/",
+    "reach_views": 0,
+    "occurrences": 3,
+    "prime_directive_candidate": false,
+    "score": 0.7,
+    "issue_number": null,
+    "blocked_on": null,
+    "title": "[sev4] brand-lint: banned-when-sincere:10x (/posts/2026/12/16/system-design-interview-for-this-website/)"
+  },
+  {
     "fingerprint": "42b93db0b984",
     "check_id": "preview",
     "rule": "shared-preview",
