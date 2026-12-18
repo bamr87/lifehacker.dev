@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img"
+     data-schema="trace-bloom-motif/1" data-model="claude-sonnet-5-5" data-attempts="1" data-digest="b5a0fc95">
+<title>A right-skewed histogram of kinase rank errors, with a tall cluster of bars at the low ranks and a long tail to the right. An accent line marks the median, a warm line marks the much farther mean, and an arrow spans the gap between them.</title>
+<!-- Preview only: the banner compositor ignores this block and resolves the
+     tokens against the article's own section palette. -->
+<style>:root{--ink:#fff6ea;--cool:#fbbf24;--warm:#f87171;--accent:#f59e0b;--grid:#43301b;--muted:#b39a7c;--bg0:#0d0804;--bg1:#1f1208}</style>
+  <g>
+    <line x1="100" y1="810" x2="920" y2="810" stroke="var(--grid)" stroke-width="10"/>
+    <line x1="100" y1="810" x2="100" y2="200" stroke="var(--grid)" stroke-width="10"/>
+    <rect x="120" y="290" width="48" height="520" fill="var(--ink)"/>
+    <rect x="176" y="380" width="48" height="430" fill="var(--ink)"/>
+    <rect x="232" y="480" width="48" height="330" fill="var(--cool)"/>
+    <rect x="288" y="560" width="48" height="250" fill="var(--cool)"/>
+    <rect x="344" y="620" width="48" height="190" fill="var(--cool)"/>
+    <rect x="400" y="660" width="48" height="150" fill="var(--cool)"/>
+    <rect x="456" y="690" width="48" height="120" fill="var(--cool)"/>
+    <rect x="512" y="710" width="48" height="100" fill="var(--cool)"/>
+    <rect x="568" y="725" width="48" height="85" fill="var(--muted)"/>
+    <rect x="624" y="740" width="48" height="70" fill="var(--muted)"/>
+    <rect x="680" y="750" width="48" height="60" fill="var(--muted)"/>
+    <rect x="736" y="760" width="48" height="50" fill="var(--muted)"/>
+    <rect x="792" y="770" width="48" height="40" fill="var(--muted)"/>
+    <rect x="848" y="780" width="48" height="30" fill="var(--muted)"/>
+    <line x1="214" y1="250" x2="214" y2="840" stroke="var(--accent)" stroke-width="10"/>
+    <line x1="590" y1="250" x2="590" y2="840" stroke="var(--warm)" stroke-width="10"/>
+    <line x1="214" y1="230" x2="560" y2="230" stroke="var(--warm)" stroke-width="8"/>
+    <polygon points="590,230 550,208 550,252" fill="var(--warm)"/>
+    <circle cx="214" cy="230" r="18" fill="var(--accent)"/>
+    <circle cx="590" cy="230" r="18" fill="var(--warm)"/>
+    <path d="M120 270 L120 245 L212 245" fill="none" stroke="var(--ink)" stroke-width="8"/>
+    <circle cx="780" cy="400" r="46" fill="none" stroke="var(--cool)" stroke-width="10"/>
+    <circle cx="780" cy="400" r="16" fill="var(--ink)"/>
+    <circle cx="860" cy="330" r="14" fill="var(--accent)"/>
+    <line x1="796" y1="386" x2="848" y2="340" stroke="var(--accent)" stroke-width="8"/>
+  </g>
+</svg>
