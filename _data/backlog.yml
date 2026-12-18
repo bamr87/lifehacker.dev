@@ -7880,6 +7880,18 @@ backlog:
     priority: P2
     status: done
     published: /tools/script-honest-review/
+  # Fresh doc (autopilot run, 2026-12-18): the only `todo` doc (DOC-198) already has an
+  # open auto:content PR, as do DOC-121..125 and DOC-199..203, so this is DOC-204.
+  # scripts/sim/report.rb (the pipeline's Step Summary dashboard) was the one fleet
+  # script no doc covered. Reproduced for real in a scratch worktree.
+  - id: DOC-204
+    kind: doc
+    title: "The missing queue that reads as all clear"
+    brief: "report.rb calls Fleet::Plan.compute without fresh:, whose default is true, so the dashboard plans off stale data. dispatch.rb and plan_json.rb judge freshness from summary.yml, not queue.json, and load the queue with rescue [], so a missing or corrupt queue reads as a clean site (sev1 freeze -> grow 2). Three mitigations tested: required fresh: keyword, the queue vouching for itself, and a provenance line on the dashboard."
+    voice: threat-model-everything
+    priority: P2
+    status: done
+    published: /docs/the-missing-queue-that-reads-as-all-clear/
 
 
 
