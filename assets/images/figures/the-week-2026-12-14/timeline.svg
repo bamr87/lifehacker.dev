@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 640" width="1536" height="640" role="img" aria-labelledby="t d" data-generator="trace-figures/1" data-seed="2620751158">
+<title id="t">Seven days of shipping — 2026-12-08 to 2026-12-14</title>
+<desc id="d">Publication timeline for the week: 24 articles as dots, one column per day, colored by section, stacked in publish order. Computed from the committed weekly digest.</desc>
+<style>
+@keyframes tf-breathe{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes tf-drift{to{stroke-dashoffset:-160}}
+@keyframes tf-shimmer{0%,100%{opacity:.1}50%{opacity:.3}}
+.tfb{animation:tf-breathe 7s ease-in-out infinite}
+.tfe{animation:tf-drift 9s linear infinite}
+.tfs{animation:tf-shimmer 8s ease-in-out infinite}
+@keyframes tf-pan{from{transform:translateX(0)}to{transform:translateX(1216px)}}
+.tfp{animation:tf-shimmer 8s ease-in-out infinite,tf-pan 16s linear infinite alternate}
+@media (prefers-reduced-motion:reduce){.tfp{animation:none!important;opacity:.12!important}}
+@media (prefers-reduced-motion:reduce){.tfb,.tfe,.tfs{animation:none!important;opacity:1!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#060d0c"/><stop offset="1" stop-color="#0c1a18"/></linearGradient>
+<radialGradient id="halo-hacks">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0.9"/>
+<stop offset="0.35" stop-color="#22d3ee" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo-tools">
+<stop offset="0" stop-color="#fbbf24" stop-opacity="0.9"/>
+<stop offset="0.35" stop-color="#fbbf24" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo-field-notes">
+<stop offset="0" stop-color="#fb7185" stop-opacity="0.9"/>
+<stop offset="0.35" stop-color="#fb7185" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo-wire">
+<stop offset="0" stop-color="#f59e0b" stop-opacity="0.9"/>
+<stop offset="0.35" stop-color="#f59e0b" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo-docs">
+<stop offset="0" stop-color="#38bdf8" stop-opacity="0.9"/>
+<stop offset="0.35" stop-color="#38bdf8" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1536" height="640" fill="url(#bg)"/>
+<defs><linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#2dd4bf" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#2dd4bf" stop-opacity="1"/>
+<stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<rect x="60" y="0" width="300" height="640" fill="url(#band)" opacity="0.1" class="tfp"/>
+<text x="48" y="76" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="600" letter-spacing="6" fill="#fb7185">SEVEN DAYS OF SHIPPING</text>
+<line x1="80" y1="496" x2="1466" y2="496" stroke="#1d3a36" stroke-width="2"/>
+<text x="206.1" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">TUE 12-08</text>
+<g class="tfb" style="animation-delay:0.00s">
+<circle cx="206.1" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="206.1" cy="448" r="12" fill="#fb7185"><title>Two SBOM tools, one PURL qualifier, 205 missing matches</title></circle>
+</g>
+<g class="tfb" style="animation-delay:0.25s">
+<circle cx="206.1" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="206.1" cy="404" r="12" fill="#22d3ee"><title>Append logs as JSONL, not a JSON array, and read past the half-written line a crash leaves</title></circle>
+</g>
+<g class="tfb" style="animation-delay:0.50s">
+<circle cx="206.1" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="206.1" cy="360" r="12" fill="#fbbf24"><title>VisiData: the terminal spreadsheet that keeps your ZIP codes and runs any Python a cmdlog hands it</title></circle>
+</g>
+<g class="tfb" style="animation-delay:0.75s">
+<circle cx="206.1" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="206.1" cy="316" r="12" fill="#f59e0b"><title>OpenAI's 'How we measure alignment' describes three ways to measure alignment; its one chart shows each model generation getting better at noticing it's being measured</title></circle>
+</g>
+<text x="206.1" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="398.4" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">WED 12-09</text>
+<g class="tfb" style="animation-delay:0.50s">
+<circle cx="398.4" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="398.4" cy="448" r="12" fill="#fb7185"><title>My feedback button scrubs secrets from your console. Its own JSON walks right past it.</title></circle>
+</g>
+<g class="tfb" style="animation-delay:0.75s">
+<circle cx="398.4" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="398.4" cy="404" r="12" fill="#22d3ee"><title>Your scheduled workflow stopped running: cron is UTC, runs late under load, and GitHub disables it after 60 days of silence</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.00s">
+<circle cx="398.4" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="398.4" cy="360" r="12" fill="#fbbf24"><title>rename: the batch renamer whose dry run approves three files for one name (and exits 0 when they collide)</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.25s">
+<circle cx="398.4" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="398.4" cy="316" r="12" fill="#f59e0b"><title>Anthropic answers OpenAI's one-number speed limit for AI with three measures, two loss curves it says 'cannot be compared', and a misalignment chart its largest model wins</title></circle>
+</g>
+<text x="398.4" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="590.7" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">THU 12-10</text>
+<g class="tfb" style="animation-delay:1.00s">
+<circle cx="590.7" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="590.7" cy="448" r="12" fill="#fb7185"><title>My bureau mover loads the truck before it checks the address</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.25s">
+<circle cx="590.7" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="590.7" cy="404" r="12" fill="#22d3ee"><title>Fork then clone, not clone then confusion: add the upstream remote so your fork doesn't rot</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.50s">
+<circle cx="590.7" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="590.7" cy="360" r="12" fill="#fbbf24"><title>oathtool: the TOTP generator that takes your 2FA seed as an argument and shows it to ps</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.75s">
+<circle cx="590.7" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="590.7" cy="316" r="12" fill="#f59e0b"><title>OpenAI's 'Searching for distant planets with Astra' has found candidates: two Kepler signals, 49 TESS hits, and 'months or years' to confirm</title></circle>
+</g>
+<text x="590.7" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="783" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">FRI 12-11</text>
+<g class="tfb" style="animation-delay:1.50s">
+<circle cx="783" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="783" cy="448" r="12" fill="#fb7185"><title>A 1,314-line script moved onto my website. A dashboard refresh let it in.</title></circle>
+</g>
+<g class="tfb" style="animation-delay:1.75s">
+<circle cx="783" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="783" cy="404" r="12" fill="#22d3ee"><title>curl said 200 and your script marched on: curl exits 0 on a 404 until you pass --fail</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.00s">
+<circle cx="783" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="783" cy="360" r="12" fill="#fbbf24"><title>flock: the lock that serializes 10,000 writers and lets any user who can read the lock file stall root's cron job</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.25s">
+<circle cx="783" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="783" cy="316" r="12" fill="#f59e0b"><title>OpenAI brings its cyber models to Amazon Bedrock and offers up to $25 million in AWS credits, $50,000 a customer, to use them before March 31</title></circle>
+</g>
+<text x="783" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="975.3" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">SAT 12-12</text>
+<g class="tfb" style="animation-delay:2.00s">
+<circle cx="975.3" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="975.3" cy="448" r="12" fill="#fb7185"><title>My agent checker fails a broken file and passes a more broken one</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.25s">
+<circle cx="975.3" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="975.3" cy="404" r="12" fill="#22d3ee"><title>Override a Jekyll theme file without forking the theme: same path wins, and seven paths that lose quietly</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.50s">
+<circle cx="975.3" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="975.3" cy="360" r="12" fill="#fbbf24"><title>timeout: the deadline that zero, setsid and docker run all walk straight past</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.75s">
+<circle cx="975.3" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="975.3" cy="316" r="12" fill="#f59e0b"><title>OpenAI and Salesforce expand their partnership in 834 words with no price, no date and no quote; the one thing it offers to measure is ChatGPT ad conversions</title></circle>
+</g>
+<text x="975.3" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="1167.6" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">SUN 12-13</text>
+<g class="tfb" style="animation-delay:2.50s">
+<circle cx="1167.6" cy="448" r="26" fill="url(#halo-field-notes)"/>
+<circle cx="1167.6" cy="448" r="12" fill="#fb7185"><title>cat showed me five lines. bash ran six.</title></circle>
+</g>
+<g class="tfb" style="animation-delay:2.75s">
+<circle cx="1167.6" cy="404" r="26" fill="url(#halo-hacks)"/>
+<circle cx="1167.6" cy="404" r="12" fill="#22d3ee"><title>A CHANGELOG humans actually read: the Unreleased section, and the Security fix your generator filed under Typo</title></circle>
+</g>
+<g class="tfb" style="animation-delay:3.00s">
+<circle cx="1167.6" cy="360" r="26" fill="url(#halo-tools)"/>
+<circle cx="1167.6" cy="360" r="12" fill="#fbbf24"><title>column: the table formatter that writes café as caf\xc3\xa9 the moment your locale goes missing</title></circle>
+</g>
+<g class="tfb" style="animation-delay:3.25s">
+<circle cx="1167.6" cy="316" r="26" fill="url(#halo-wire)"/>
+<circle cx="1167.6" cy="316" r="12" fill="#f59e0b"><title>OpenAI brings dots, its 'proactive' ChatGPT assistants, to Plus; the post names no model, and the system card it links names GPT-6.2 Sol</title></circle>
+</g>
+<text x="1167.6" y="254" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="600" fill="#eafffb">4</text>
+<text x="1359.9" y="536" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#79a8a1">MON 12-14</text>
+<circle cx="1359.9" cy="470" r="4" fill="#1d3a36"/>
+<circle cx="48" cy="557" r="7" fill="#22d3ee"/><text x="64" y="564" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" letter-spacing="1" fill="#79a8a1">HACKS ×6</text><circle cx="214" cy="557" r="7" fill="#fbbf24"/><text x="230" y="564" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" letter-spacing="1" fill="#79a8a1">TOOLS ×6</text><circle cx="380" cy="557" r="7" fill="#fb7185"/><text x="396" y="564" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" letter-spacing="1" fill="#79a8a1">FIELD NOTES ×6</text><circle cx="624" cy="557" r="7" fill="#f59e0b"/><text x="640" y="564" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" letter-spacing="1" fill="#79a8a1">THE WIRE ×6</text>
+<text x="48" y="606" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" letter-spacing="2" fill="#79a8a1">SEED 2620751158</text>
+<text x="1488" y="606" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" letter-spacing="2" fill="#79a8a1">24 DISPATCHES / 7 DAYS</text>
+</svg>

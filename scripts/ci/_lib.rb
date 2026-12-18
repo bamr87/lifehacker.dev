@@ -55,8 +55,18 @@ module LH
 
   # Read a file as UTF-8 (content has em-dashes, ™, etc.; Ruby 2.6 defaults to
   # US-ASCII external encoding and would choke on a regex match otherwise).
+  # `encoding:` only TAGS the bytes, it does not validate them, so a Latin-1 file
+  # used to raise ArgumentError on the first regex (LH.parse) and crash every lint
+  # that read it before it wrote its report (#1028). Invalid bytes are scrubbed to
+  # U+FFFD here; lint_frontmatter.rb reports the file itself (`invalid-utf8`).
   def read(path)
-    File.read(path, encoding: 'UTF-8')
+    s = File.read(path, encoding: 'UTF-8')
+    s.valid_encoding? ? s : s.scrub("\uFFFD")
+  end
+
+  # True when the file's bytes are valid UTF-8 (what LH.read would not scrub).
+  def valid_utf8?(path)
+    File.binread(path).force_encoding('UTF-8').valid_encoding?
   end
 
   # Returns [frontmatter_hash_or_nil, body_string].
