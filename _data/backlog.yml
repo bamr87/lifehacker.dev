@@ -7770,6 +7770,28 @@ backlog:
     source_url: https://openai.com/index/enterprise-ai-in-2027/
     source_title: "AI use is accelerating. So is the gap between companies."
     fingerprint: ae1f916539fe
+  - id: TOOL-104
+    kind: tool
+    title: "numfmt: the byte formatter that turns 1001 into 1.1k and reads its own 1.0K back as 1000"
+    brief: "Stress-test numfmt (uutils 0.10.0 default on Ubuntu 26.04 vs GNU 9.7 gnunumfmt): 10,000 random sizes agree on both for --to=si/iec/iec-i, default from-zero rounding overstates up to ~10% (1001 -> 1.1k), --to=iec output re-read with --from=auto shrinks up to 13% (K read as 1000), a blank line or garbage aborts the stream with exit 2 that a pipeline swallows, whitespace before the converted field collapses tabs to spaces, and an exhaustive 5,994-value --from=si sweep finds off-by-one-byte parses on both (uutils ignores --round on suffixed input, uutils #16672; plain 0.07 -> 0.08, #16548). Ship a tested display-only wrapper: LC_ALL=C, --to=iec-i --suffix=B --round=nearest --invalid=fail -d TAB."
+    voice: edge-case-maximalist
+    author: edge
+    priority: P2
+    status: done
+    published: /tools/numfmt-honest-review/
+
+
+  - id: DOC-203
+    kind: doc
+    title: "The Skipped Build That Signs Its Own Alibi"
+    brief: "Fresh idea (the only todo doc, DOC-198, already has an open PR). Threat-model LH_SKIP_BUILD=1, the documented 'reuse an existing _site/' shortcut: run-all.sh defaults LH_BUILD_RC to 0 and record_build.rb reads any non-number as success via to_i, so in a scratch worktree a skipped build with no _site/ passes the gate (htmlproofer files no-site as info), and a stale _site/ calls a freshly broken link clean. Test three mitigations in the scratch copy only: strict Integer() + an 'unknown' default, a find -newer freshness guard (and its touch bypass), and no-site as an error. Proposals only; content-only PR."
+    voice: threat-model-everything
+    author: cass
+    priority: P2
+    status: done
+    published: /docs/the-skipped-build-that-signs-its-own-alibi/
+
+
   # Added 2026-12-17 by a post run: every `kind: post` item was done (DOC-004 is
   # blocked), so the run proposed this fresh one and drafted it.
   - id: POST-205
@@ -7781,15 +7803,4 @@ backlog:
     priority: P2
     status: done
     published: /posts/2026/12/17/my-ai-shim-runs-whatever-main-says-today/
-
-  - id: TOOL-104
-    kind: tool
-    title: "numfmt: the byte formatter that turns 1001 into 1.1k and reads its own 1.0K back as 1000"
-    brief: "Stress-test numfmt (uutils 0.10.0 default on Ubuntu 26.04 vs GNU 9.7 gnunumfmt): 10,000 random sizes agree on both for --to=si/iec/iec-i, default from-zero rounding overstates up to ~10% (1001 -> 1.1k), --to=iec output re-read with --from=auto shrinks up to 13% (K read as 1000), a blank line or garbage aborts the stream with exit 2 that a pipeline swallows, whitespace before the converted field collapses tabs to spaces, and an exhaustive 5,994-value --from=si sweep finds off-by-one-byte parses on both (uutils ignores --round on suffixed input, uutils #16672; plain 0.07 -> 0.08, #16548). Ship a tested display-only wrapper: LC_ALL=C, --to=iec-i --suffix=B --round=nearest --invalid=fail -d TAB."
-    voice: edge-case-maximalist
-    author: edge
-    priority: P2
-    status: done
-    published: /tools/numfmt-honest-review/
-
 
