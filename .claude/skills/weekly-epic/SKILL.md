@@ -106,7 +106,7 @@ node scripts/media/figures.mjs gauge         --slug <slug> --value <real-number-
 node scripts/preview/generate.mjs -f pages/_posts/field-notes/YYYY-MM-DD-<slug>.md
 node scripts/preview/illustrate.mjs -f pages/_posts/field-notes/YYYY-MM-DD-<slug>.md
 ```
-Commit the banner + stamped `preview:` with the article, like every post — plus the motif the illustrator writes to `_data/preview/motifs/<slug>.svg`, which is what puts the week's subject into the cover instead of another lattice. One model call, committed.
+Commit the banner + stamped `preview:` with the article, like every post — plus the motif the illustrator writes to `_data/preview/motifs/<slug>.svg`, which is what puts the week's subject into the cover instead of another lattice. One model call, committed. **In CI (`weekly-epic.yml`), do NOT run the illustrator yourself:** a Claude CLI nested inside the agent session has no login, so it always fails there (#864). The workflow runs `illustrate.mjs` as its own step after you open the PR, on your PR's branch, and pushes the motif. Locally and in interactive sessions, run it as above.
 
 Then repoint the homepage hero — edit `_data/top_story.yml`:
 ```yaml

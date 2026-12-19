@@ -83,12 +83,20 @@ jobs:
       # spends nothing, and flipping the var alone has no key to spend with.
       OPENAI_API_KEY: ${{ vars.OPENAI_IMAGES_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
       LH_OPENAI_IMAGES: ${{ vars.OPENAI_IMAGES_ENABLED }}
-      # FLEET_TOKEN (bot PAT, contents+PRs, NO admin) so the agent can open a PR —
-      # GITHUB_TOKEN is blocked from creating PRs, and a PAT-authored PR also
-      # triggers the pipeline. Falls back to github.token (degrades to no-PR).
-      GH_TOKEN: ${{ secrets.FLEET_TOKEN || github.token }}
     steps:
       - uses: actions/checkout@v7
+      # FLEET_TOKEN (bot PAT, contents+PRs, NO admin) so the agent can open a PR
+      # and the illustrator's push re-triggers the PR's checks — GITHUB_TOKEN is
+      # blocked from creating PRs, and its pushes trigger no workflows. Probed,
+      # not presence-tested: an expired PAT degrades to github.token (no PR) with
+      # a warning instead of 401-ing mid-run (bamr87/bamr87#53; scripts/ci/lint_tokens.rb).
+      - name: Resolve a usable GitHub token
+        id: tok
+        uses: ./.github/actions/resolve-gh-token
+        with:
+          candidate: ${{ secrets.FLEET_TOKEN }}
+          fallback: ${{ github.token }}
+          candidate-name: FLEET_TOKEN
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
@@ -99,6 +107,14 @@ jobs:
       - name: Ensure the weekly-epic label exists
         run: gh label create weekly-epic --color 8250df --description "The weekly Top Story epic" --force >/dev/null 2>&1 || true
 
+      # The agent may hand back an EXISTING open weekly-epic PR instead of opening
+      # one; the post-agent illustrator must leave that PR alone. Recorded before
+      # the agent runs, outside the checkout (the illustrator switches branches).
+      - name: Record the weekly-epic PRs already open
+        run: |
+          gh pr list --state open --label weekly-epic --json url -q '.[].url' > "$RUNNER_TEMP/weekly-epic-open-prs.txt" \
+            || { echo "::notice::weekly-epic: could not list open weekly-epic PRs."; : > "$RUNNER_TEMP/weekly-epic-open-prs.txt"; }
+
       # NOT continue-on-error: a crashed run must show RED, not a silent green
       # skip. A too-quiet week is NOT a failure — the agent writes the reason to
       # pr-result.txt and the confirm step below treats that as a clean no-op.
@@ -106,7 +122,7 @@ jobs:
         uses: bamr87/bamr87/.github/actions/claude-run@v2
         with:
           agent: weekly-epic
-          prompt: "Use the weekly-epic skill to produce this week's Top Story for lifehacker.dev. FIRST run `gh pr list --state open --label weekly-epic --json number,url` — if an open weekly-epic PR already exists, write its URL to pr-result.txt and STOP. Otherwise: digest the prior 7 days (`ruby scripts/content/weekly_digest.rb --days 7`); if fewer than 3 articles fall in the window, write the reason to pr-result.txt and STOP — never pad a thin week. Else read EVERY article the digest lists, write ONE epic recap as the `fable` persona (voice profile `epic-weekly`, `series: weekly-epic`) that covers EVERY digest item — woven into the saga or in the closing dispatch roll — with every referenced post linked in-text. Commit the digest to assets/images/figures/<slug>/digest.json and generate the figures from it with scripts/media/figures.mjs (constellation + timeline; gauge when the week hands you a real number). Only if BOTH OPENAI_API_KEY and LH_OPENAI_IMAGES=true are present, additionally generate one painted hero via scripts/media/openai_image.mjs, embed it captioned as AI-generated, and commit its .prompt.json sidecar. Generate the preview banner (node scripts/preview/generate.mjs -f <file>) and illustrate it (node scripts/preview/illustrate.mjs -f <file>, committing the motif it writes), repoint _data/top_story.yml at the epic's URL (updated_by: weekly-epic), run `python3 tools/unwrap-prose.py --write`, verify with `bash scripts/ci/run-all.sh`, then open ONE pull request on branch autopilot/<slug>, label it 'auto:content' and 'weekly-epic', write the PR URL to pr-result.txt, and STOP. Never merge."
+          prompt: "Use the weekly-epic skill to produce this week's Top Story for lifehacker.dev. FIRST run `gh pr list --state open --label weekly-epic --json number,url` — if an open weekly-epic PR already exists, write its URL to pr-result.txt and STOP. Otherwise: digest the prior 7 days (`ruby scripts/content/weekly_digest.rb --days 7`); if fewer than 3 articles fall in the window, write the reason to pr-result.txt and STOP — never pad a thin week. Else read EVERY article the digest lists, write ONE epic recap as the `fable` persona (voice profile `epic-weekly`, `series: weekly-epic`) that covers EVERY digest item — woven into the saga or in the closing dispatch roll — with every referenced post linked in-text. Commit the digest to assets/images/figures/<slug>/digest.json and generate the figures from it with scripts/media/figures.mjs (constellation + timeline; gauge when the week hands you a real number). Only if BOTH OPENAI_API_KEY and LH_OPENAI_IMAGES=true are present, additionally generate one painted hero via scripts/media/openai_image.mjs, embed it captioned as AI-generated, and commit its .prompt.json sidecar. Generate the preview banner (node scripts/preview/generate.mjs -f <file>) and commit the image and the stamped `preview:` front matter with the article. Do NOT run the illustrator in this session: in CI the workflow draws the motif after you finish, on your PR's branch. Repoint _data/top_story.yml at the epic's URL (updated_by: weekly-epic), run `python3 tools/unwrap-prose.py --write`, verify with `bash scripts/ci/run-all.sh`, then open ONE pull request on branch autopilot/<slug>, label it 'auto:content' and 'weekly-epic', write the PR URL to pr-result.txt, and STOP. Never merge."
           tools: "Bash,Read,Write,Edit,Grep,Glob"
           system: "You are Fable, the lifehacker.dev weekly Top Story bard. Sing only deeds that shipped; link every one; land the real lessons in one plain-voice passage. One PR. Never merge."
 
@@ -114,3 +130,76 @@ jobs:
         run: |
           [ -s pr-result.txt ] || { echo "::error::weekly-epic: no PR and no reason recorded — see the agent step log (auth? crash? push failure?)."; exit 1; }
           echo "result: $(cat pr-result.txt)"
+
+      # ---- The illustrator, AFTER the agent (bamr87/lifehacker.dev#864; the same
+      # fix #846/#865 made in content-factory.yml). It used to run inside the
+      # agent's Bash tool, where the nested Claude CLI had no login ("Not logged
+      # in"), so the weekly epics #884 and #951 shipped without a motif while the
+      # job stayed green. Here it runs as a job step with the job's own
+      # CLAUDE_CODE_OAUTH_TOKEN. Unlike the factory, pr-result.txt may hold a
+      # REASON (a thin week) or an already-open PR's URL; both are a clean
+      # ::notice:: no-op. Non-fatal by design: the computed Trace Bloom banner
+      # already stands, so a failure is a missing drawing, never a broken cover —
+      # but a VISIBLE one: every failure path prints a ::warning:: naming the
+      # article. scripts/ci/test_content_factory_illustrate.rb runs this script
+      # with stubbed gh/git/node; keep the two in step.
+      - name: Illustrate the article (post-agent)
+        id: illustrate
+        run: |
+          article=""
+          skip() { echo "::warning::weekly-epic: no motif for ${article:-the article} — $1"; exit 0; }
+          url=$(head -n 1 pr-result.txt | tr -d '[:space:]')
+          if ! printf '%s' "$url" | grep -Eq '^https://github\.com/[^/]+/[^/]+/pull/[0-9]+$'; then
+            echo "::notice::weekly-epic: no PR opened this run (pr-result.txt: $(head -n 1 pr-result.txt)) — nothing to illustrate."
+            exit 0
+          fi
+          if grep -Fxq "$url" "$RUNNER_TEMP/weekly-epic-open-prs.txt" 2>/dev/null; then
+            echo "::notice::weekly-epic: $url was already open before this run — not illustrating it again."
+            exit 0
+          fi
+          branch=$(gh pr view "$url" --json headRefName -q .headRefName) || skip "cannot read the head branch of $url"
+          [ -n "$branch" ] || skip "cannot read the head branch of $url"
+          article=$(gh pr diff "$url" --name-only | grep -E '^pages/_[^/]+/.+\.md$' | head -n 1) || true
+          [ -n "$article" ] || skip "$url changes no article under pages/_*/ (or its diff could not be read)"
+          git fetch --no-tags --depth=1 origin "$branch" || skip "cannot fetch $branch"
+          git switch --discard-changes -C "$branch" FETCH_HEAD || skip "cannot check out $branch"
+          rc=0
+          # env -u GH_TOKEN: the illustrator needs only the Claude credential.
+          env -u GH_TOKEN timeout 600 node scripts/preview/illustrate.mjs -f "$article" || rc=$?
+          [ "$rc" -eq 0 ] || skip "illustrate.mjs exited $rc (3 = no Claude credential, 124 = timed out; see the log above). The computed banner stands"
+          motifs=$(git status --porcelain --untracked-files=all -- _data/preview/motifs)
+          if [ -z "$motifs" ]; then
+            echo "::notice::weekly-epic: illustrate.mjs drew nothing for ${article} (already illustrated, or bespoke cover art)."
+            exit 0
+          fi
+          git add -- _data/preview/motifs assets/images/previews "$article" || skip "git add failed"
+          git -c user.name="lifehacker-weekly-epic[bot]" -c user.email="weekly-epic@lifehacker.dev" \
+            commit -q -m "chore(preview): illustrate $(basename "$article" .md)" || skip "git commit failed"
+          # Push with the resolved token, not checkout's persisted github.token:
+          # a github.token push starts no workflows, which would leave the PR's
+          # new head without its required checks. The empty extraheader drops
+          # the persisted credential for this one command.
+          git -c http.https://github.com/.extraheader= \
+            push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}" \
+            || skip "push to $branch was rejected"
+          echo "illustrated: ${article} -> ${branch}"
+
+      # ---- AI usage metering for the illustrator's call. claude-run reports its
+      # own records at the end of the agent step; the illustrator's call happens
+      # after that, outside the action, so it is reported here (audit.rb §1b).
+      # usage_report.rb attributes it through pr-result.txt (untracked, so it
+      # survives the branch switch above) as part of the PR's creation cost.
+      - name: Report AI usage
+        id: usage
+        if: ${{ always() && steps.illustrate.outcome != 'skipped' }}
+        run: |
+          ruby scripts/ai/usage_report.rb \
+            || echo "::notice::AI usage report failed (non-fatal)."
+      - name: Upload AI usage artifact
+        if: ${{ always() && steps.usage.outputs.file != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.usage.outputs.name }}
+          path: ${{ steps.usage.outputs.file }}
+          if-no-files-found: ignore
+          retention-days: 30

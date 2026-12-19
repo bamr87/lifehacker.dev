@@ -57,7 +57,6 @@ MIGRATING = %w[
   auto-update.yml
   loop-tuner.yml
   quest-forge.yml
-  weekly-epic.yml
   wire-scout.yml
 ].freeze
 
