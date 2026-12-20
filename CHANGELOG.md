@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/bamr87/lifehacker.dev/compare/v0.4.1...v0.4.2) (2026-12-19)
+
+
+### Fixed
+
+* **brand:** accept literal 10x load multipliers in system-design field note ([#1044](https://github.com/bamr87/lifehacker.dev/issues/1044)) ([f13596a](https://github.com/bamr87/lifehacker.dev/commit/f13596a355fb6521120b3f7475a5edd07b5dec43))
+
 ## [0.4.1](https://github.com/bamr87/lifehacker.dev/compare/v0.4.0...v0.4.1) (2026-12-17)
 
 
