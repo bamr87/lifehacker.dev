@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/bamr87/lifehacker.dev/compare/v0.4.2...v0.4.3) (2026-12-23)
+
+
+### Fixed
+
+* **ci:** run the illustrator as a post-agent step in weekly-epic ([93a54f1](https://github.com/bamr87/lifehacker.dev/commit/93a54f1101146e455a5a8497309abee5da4ee5dc))
+
 ## [0.4.2](https://github.com/bamr87/lifehacker.dev/compare/v0.4.1...v0.4.2) (2026-12-19)
 
 
