@@ -63,6 +63,10 @@ module Triage
         # migrated) — that is a real regression and outranks tracked debt, which
         # arrives as a warning and sits at sev3.
         ['type/ci-bug', 'area/pipeline', err ? 'sev2' : 'sev3']
+      when 'aggregate'
+        # check-did-not-report: a lint crashed or wrote garbage, so its part of
+        # the gate is blind (#1028). A harness bug, not a content one.
+        ['type/ci-bug', 'area/pipeline', 'sev2']
       else
         ['type/other', 'area/site', 'sev4']
       end

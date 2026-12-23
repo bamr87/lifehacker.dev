@@ -55,3 +55,19 @@ accepted:
     key:  3942616fcd11
     note: 'quoted literal price ratio attributed to Simon Willison ("around 10x the price of GPT-6 Luna"), checked by the desk against llm-prices.com — a figure, not a claim'
     reviewed: 2026-10-29
+  # "10x" as a literal load multiplier in a system-design field note (issue #1042), not hype.
+  - file: pages/_posts/field-notes/2026-12-16-system-design-interview-for-this-website.md
+    word: 10x
+    key:  930cd70d1fab
+    note: 'quoted interview question ("Where does it fall over at 10x?") and "three 10x scenarios": a literal traffic multiplier for a load test, not a claim'
+    reviewed: 2026-12-17
+  - file: pages/_posts/field-notes/2026-12-16-system-design-interview-for-this-website.md
+    word: 10x
+    key:  5658eca2d716
+    note: 'scenario-table row "10x read traffic": a literal load multiplier, measured (100/100 cache hits), not a claim'
+    reviewed: 2026-12-17
+  - file: pages/_posts/field-notes/2026-12-16-system-design-interview-for-this-website.md
+    word: 10x
+    key:  359c0694c437
+    note: 'scenario-table row "10x write traffic": a literal load multiplier with a computed envelope (54 runner-hours/week), not a claim'
+    reviewed: 2026-12-17

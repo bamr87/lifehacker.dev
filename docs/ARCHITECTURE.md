@@ -60,7 +60,7 @@ The end-to-end simulation (`scripts/sim/simulate.rb`, 15 scenarios / 50 assertio
 ## How to extend
 
 - **Add a test:** a `scripts/ci/*.rb` that emits findings in the frozen shape via
-`LH.finding`; add it to `run-all.sh` and `aggregate.rb`'s `CHECK_FILES`. Map its `check_id`/`rule` to a tier in `Triage.classify`. Add a sim assertion to the severity-tier table.
+`LH.finding`; add it to `run-all.sh` and `aggregate.rb`'s `CHECK_FILES`. Every listed check must write its JSON on every run: a missing or unparseable report fails the gate as `check-did-not-report`. Map its `check_id`/`rule` to a tier in `Triage.classify`. Add a sim assertion to the severity-tier table.
 - **Add a triage rule:** extend `Triage.classify` (type/area/severity/route) and, if needed, the RICE inputs in `Triage.score`. Add a sim scenario.
 - **Add a fleet role:** a `.claude/skills/<role>/SKILL.md` that opens one PR and never merges; teach `Fleet::Plan.compute` when to dispatch it (key off `type`).
 

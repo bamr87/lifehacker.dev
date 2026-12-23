@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.2](https://github.com/bamr87/lifehacker.dev/compare/v0.4.1...v0.4.2) (2026-12-19)
+
+
+### Fixed
+
+* **brand:** accept literal 10x load multipliers in system-design field note ([#1044](https://github.com/bamr87/lifehacker.dev/issues/1044)) ([f13596a](https://github.com/bamr87/lifehacker.dev/commit/f13596a355fb6521120b3f7475a5edd07b5dec43))
+
+## [0.4.1](https://github.com/bamr87/lifehacker.dev/compare/v0.4.0...v0.4.1) (2026-12-17)
+
+
+### Fixed
+
+* **ci:** fail the gate closed when a check does not report; scrub non-UTF-8 markdown ([2e2750f](https://github.com/bamr87/lifehacker.dev/commit/2e2750f4c72659b08d1a283914ef8f0c4434552d)), refs [#1028](https://github.com/bamr87/lifehacker.dev/issues/1028) [#1033](https://github.com/bamr87/lifehacker.dev/issues/1033)
+* **features:** unique, numbered feature ids (LHD-011, LHD-012) + lint guard ([a54e894](https://github.com/bamr87/lifehacker.dev/commit/a54e8943b6576fa07ba852c5de3273c9fdefa20f))
+
 ## [0.4.0](https://github.com/bamr87/lifehacker.dev/compare/v0.3.0...v0.4.0) (2026-12-08)
 
 
