@@ -68,6 +68,7 @@ Process 1 is init. It belongs to user 0, and so does `toor`. `sudo userdel -f to
 $ sudo chage -E 1 toor
 $ sudo su toor -c whoami
 Your account has expired; please contact your system administrator.
+su: Authentication failure
 ```
 
 This one turned even root away. It works because the check happens when somebody signs in, so it does nothing about a session that is already open.
@@ -83,12 +84,17 @@ root
 
 "Password changed", says the tool, soothingly. The account still works for anyone who arrives without needing the password: from root, or with an SSH key where root logins are allowed. You changed the lock on a door with no wall beside it.
 
+![Terminal: awk finds root and toor, getent finds only root, toor is locked and whoami still says root, then toor is expired and refused](/assets/images/posts/lpic-1/05-two-roots.webp)
+
+*The whole investigation in one screen. Look at the line under the first `whoami`. I locked that. (Terminal: [CHUI](https://bash-365.github.io/bashos/chui/), so you can see the badges.)*
+
 ## Make it a habit
 
 A check that runs once is a mood. This one passes only if the list is exactly `root`, and the block below tests it against a clean file and a haunted one:
 
-```bash lh:run
+```bash
 #!/usr/bin/env bash
+# lh:run
 set -euo pipefail
 only_root() { [ "$(awk -F: '$3 == 0 { print $1 }' "$1")" = root ]; }
 

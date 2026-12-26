@@ -28,7 +28,7 @@ Look at the first line of the error, which I did not, because the second one was
 
 ```console
 $ ls -l /etc/cron.allow
--rw-r----- 1 root root 8 Dec 26 05:47 /etc/cron.allow
+-rw-r----- 1 root root 8 Dec 26 06:20 /etc/cron.allow
 ```
 
 Nobody except root may read that file. `crontab` isn't root. On Debian it runs with the group `crontab`, and it reached the only conclusion available to it.
@@ -62,8 +62,9 @@ echo student | sudo install -m 644 /dev/stdin /etc/cron.allow
 
 Here are both behaviors in a block that our test harness runs on every build:
 
-```bash lh:run
+```bash
 #!/usr/bin/env bash
+# lh:run
 set -euo pipefail
 d=$(mktemp -d); cd "$d"
 umask 027
@@ -73,6 +74,10 @@ ls -l by-tee by-install | cut -c1-10
 [ "$(ls -l by-tee | cut -c8)" = "-" ] && [ "$(ls -l by-install | cut -c8)" = "r" ]
 echo "tee obeyed the umask, install did not"
 ```
+
+![Terminal: umask 027, student written to cron.allow, crontab refusing student with Permission denied, the file's mode rw-r-----, and after chmod 644 the answer no crontab for student](/assets/images/posts/lpic-1/06-guest-list.webp)
+
+*Rejection and acceptance, in one sitting. The red arrows are the machine's. The hurt feelings are mine. The terminal is [CHUI](https://bash-365.github.io/bashos/chui/).*
 
 ## Find the others
 

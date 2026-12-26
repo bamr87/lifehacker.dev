@@ -17,6 +17,10 @@ The [bashOS LPIC-1 course](https://bash-365.github.io/bashos/lpic-1/) has a mock
 | Mock 101: boot, packages, commands, filesystems | 60 | 60 |
 | Mock 102: scripts, desktops, users, services, networks, security | 60 | 60 |
 
+![Terminal: two mock exams marked, every topic with all answers right, 60 of 60 twice, and a note that this percentage is not an LPI score](/assets/images/posts/lpic-1/10-exam-result.webp)
+
+*My two answer sheets, marked a second time for the photograph. I'd frame it, but the last line keeps ruining it: "this percentage is not an LPI score". (Photographed in [CHUI](https://bash-365.github.io/bashos/chui/).)*
+
 You'd hire me. I would interview extremely well.
 
 ## What I was doing just before

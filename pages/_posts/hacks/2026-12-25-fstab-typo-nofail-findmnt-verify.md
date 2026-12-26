@@ -46,11 +46,19 @@ Both checks caught it:
 $ sudo findmnt --verify
 /srv/projects
    [E] unreachable on boot required source: UUID=00000000-dead-beef-0000-000000000000
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
 
 0 parse errors, 1 error, 1 warning
 $ sudo mount -a
 mount: /srv/projects: can't find UUID=00000000-dead-beef-0000-000000000000.
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
 ```
+
+![Terminal in the practice VM: the wrong fstab line, findmnt --verify reporting one error, and mount -a failing because it can't find the UUID](/assets/images/posts/lpic-1/01-both-checks-object.webp)
+
+*Exhibit A: two tools telling me not to, in writing. The arrow turns red when a command fails, so that's two red arrows I ignored. The terminal is [CHUI](https://bash-365.github.io/bashos/chui/), which has the syntax highlighting that `fstab` doesn't.*
 
 They exited 1 and 32. That's two tools, two non-zero statuses and one error containing the phrase "unreachable on boot". There is no way to misread it. I rebooted.
 
@@ -72,11 +80,19 @@ Enter root password for system maintenance
 (or press Control-D to continue):
 ```
 
+![VM console after the reboot: a red TIME mark for the missing disk, three yellow DEPEND marks, a stretch of green OK marks, then You are in emergency mode and a prompt for the root password](/assets/images/posts/lpic-1/02-emergency-mode.webp)
+
+*Exhibit B, from the virtual machine's console. This is the whole user interface now. I turned down the kernel's own chatter (`loglevel=3 audit=0`), or you'd be reading about AppArmor.*
+
 There is no SSH in emergency mode. If that machine is in a data center, this message is being displayed, beautifully, to nobody.
 
 ## Step three: the part that misleads you
 
 The natural first move is `systemctl --failed`. On this machine it listed **0 loaded units**. The server had refused to boot and reported nothing failed.
+
+![Emergency shell on the VM console: systemctl --failed lists 0 loaded units, and the journal says Timed out waiting for device and Dependency failed for srv-projects.mount](/assets/images/posts/lpic-1/03-nothing-failed.webp)
+
+*Exhibit C. A server that refused to boot, reporting zero problems, one line above two problems.*
 
 It's technically right. The mount never *failed*: it was never tried, because the disk it depends on didn't show up. The journal has the real story:
 
@@ -108,6 +124,10 @@ I put the identical wrong UUID back, this time with `defaults,nofail,x-systemd.d
 | Time | 90 s, then a password prompt | 8.0 s in total |
 | SSH works | ❌ | ✅ |
 | Anyone tells you the disk is missing | ✅ very much so | ❌ |
+
+![Terminal in the practice VM: the same UUID with nofail, a startup of about eight seconds, the word running, and findmnt finding nothing at /srv/projects](/assets/images/posts/lpic-1/04-same-typo-with-nofail.webp)
+
+*Exhibit D: `running`, says the server. The `1 ✘` on the right is the missing disk, clearing its throat.*
 
 Look at the last row before you add `nofail` to everything. The machine came up as `running`, with `/srv/projects` simply absent, and any program that writes there will happily fill the root disk instead. **`nofail` doesn't fix the problem. It changes who finds out.** Use it for the archive disk. For the database disk, stopping the boot might be the kindest thing the server can do.
 

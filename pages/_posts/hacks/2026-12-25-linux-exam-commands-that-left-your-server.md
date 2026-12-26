@@ -18,6 +18,10 @@ bash: line 1: ifconfig: command not found
 
 The neighborhood has changed.
 
+![Terminal in the practice VM: ifconfig and netstat are not found, /etc/inittab does not exist, telinit is a link to systemctl, and ip -br address lists the network cards](/assets/images/posts/lpic-1/07-old-neighborhood.webp)
+
+*The neighborhood, photographed. The last command is the one that still has a job. In [CHUI](https://bash-365.github.io/bashos/chui/), a command that doesn't exist turns red while you type it, which is kinder than finding out afterwards.*
+
 ## The hack: ask for the new name
 
 Every command in the left column is on the exam's list. Every "none" is what this machine said when I looked. The right column is what you type instead:

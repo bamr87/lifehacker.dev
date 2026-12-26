@@ -53,6 +53,10 @@ $ grep -nF 'a.b*c' mixed.txt
 4:pattern a.b*c and axbbc
 ```
 
+![Terminal: grep highlights matches on lines 4 and 6, grep -F on lines 3 and 4, and both counts are 2](/assets/images/posts/lpic-1/08-count-that-agrees.webp)
+
+*The wrong answer and the right answer, agreeing on 2. Only the red gives it away. My shell for all of this is [CHUI](https://bash-365.github.io/bashos/chui/), bashOS's own terminal setup. The course doesn't need it. I did.*
+
 Different lines, same count. The lab grades the count. **You can do it wrong and get "ok".** One more line in the file would settle it. Until then, run it with `-n` and grade yourself.
 
 ## Nitpick three: success that breaks the next lab
@@ -74,6 +78,10 @@ $ ./lab check
   ok       error_file is right
 Passed: Configure X11 without a screen
 ```
+
+![Two runs of ./lab check 106.1: seven red missing lines, then seven green ok lines and Passed: Configure X11 without a screen](/assets/images/posts/lpic-1/09-monitor-lab.webp)
+
+*Before and after. The monitor is not pictured, because there isn't one.*
 
 I wanted to hate this. But most servers are exactly like that, the files are the real ones, and what the exam asks for is knowing which file. One reservation: it also has you write down the `xhost` command that admits an entire machine to your display. It's the correct exam answer. It's also a thing never to type. The notes save their warning for `xhost +`, which admits the whole world. I'd extend it.
 
