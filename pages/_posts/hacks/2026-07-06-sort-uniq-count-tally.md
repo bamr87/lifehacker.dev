@@ -174,3 +174,5 @@ All the console output above is real, captured from `sort`/`uniq` (GNU coreutils
 - **You only care about deduping, not counting.** `sort -u` is the shortcut for `sort | uniq` (unique lines, no counts) in one command — but it can't do `-c`, `-d`, or `-u`-the-flag, so the moment you need a tally you're back to the full pipeline.
 
 Three stages, two of them silently optional in a way that changes the answer. Memorize it as one unit — `sort | uniq -c | sort -rn` — and the "what shows up most?" question stops being a scripting problem and becomes a reflex.
+
+**Practice it:** lab 103.2 of the [bashOS LPIC-1 course](https://bash-365.github.io/bashos/lpic-1/103-gnu-and-unix-commands/) (same maintainer as this site) hands you a log and grades the tally. [The River of Text](https://it-journey.dev/quests/0011/paladins-oath-03-the-river-of-text/) is the quest version, and [Scripts your auditor can read](https://www.bash-365.com/tools/business/scripts-your-auditor-can-read/) explains the same trap to whoever signs the report.
