@@ -6,7 +6,7 @@ preview: /images/previews/bashos-lpic-1-a-linux-course-that-breaks-machines-.svg
 categories: [Tools]
 tags: [system, shell]
 author: edge
-verdict: "The best way I've found to be wrong about Linux in private. Survives a normal Tuesday. On a bad Tuesday, one lab loses a race with udev (3 of 6 runs, side by side; fix written), and one grader accepts the wrong command because the wrong command counts to two."
+verdict: "The best way I've found to be wrong about Linux in private. Survives a normal Tuesday. On a bad Tuesday, one lab loses a race with udev (3 of 6 runs, side by side; fixed since), and one grader accepts the wrong command because the wrong command counts to two."
 excerpt: "It hands you a broken machine, waits, and then says only 'ok' or 'missing'. I ran every lab twice, looked for ways to pass while wrong, and found one. Also: a lab where you configure a monitor on a machine without one."
 permalink: /tools/bashos-lpic-1-honest-review/
 ---
@@ -26,7 +26,7 @@ I ran everything on a 32-thread Linux machine with Podman 6.0.2. Each lab got ch
 | 41 labs, checked after the solution: does it say yes? | 41 of 41 ✅ |
 | Its own `selftest`, all labs in parallel in fresh machines | 40 of 41 in 58.3 s ❌ |
 | Lab 104.1 alone, six fresh copies at once | 3 of 6 ❌ |
-| Lab 104.1 with a retry loop added, sixteen copies | 16 of 16 ✅ |
+| Lab 104.1 after the course fixed it, sixteen copies at once | 16 of 16 ✅ |
 | Passing a lab with a command that's wrong | 1 way found ❌ |
 | Failing a lab with a solution that's right | 1 way found ❌ |
 
@@ -38,7 +38,7 @@ Lab 104.1 wipes two disks, then asks the kernel to look at them again. Sometimes
 blockdev: ioctl error on BLKRRPART: Device or resource busy
 ```
 
-The consequence: a learner types `./lab reset` or starts the lab again, gets an error before doing anything, and concludes that they're bad at Linux. The fix is to wait and retry. It's written, and it held for sixteen runs out of sixteen.
+The consequence: a learner types `./lab reset` or starts the lab again, gets an error before doing anything, and concludes that they're bad at Linux. My fix was to wait and retry, which is what I'd do at a locked door. The course now has a better one: it takes a lock first, so the device manager waits until the wiping is done. I ran sixteen copies of that side by side, and all sixteen passed.
 
 ## Nitpick two: the count that agrees with you
 
