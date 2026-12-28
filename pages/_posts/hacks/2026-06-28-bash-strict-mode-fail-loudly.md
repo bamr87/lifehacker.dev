@@ -229,3 +229,5 @@ Same `grep`, same non-zero exit — but inside `if`, strict mode leaves it alone
 `set -euo pipefail` doesn't make a single script run faster, and it adds two failure modes you have to know about. What it buys is the thing that actually matters: a script that breaks **stops**, and a script that exits `0` really did the work. The two backfires are a small, fixed tax — a default with `${1:-…}` here, an `i=$((i + 1))` there — paid once, in exchange for never again debugging a "successful" run that silently skipped the important part.
 
 Three lines at the top. Then let your scripts fail out loud.
+
+**Practice it:** lab 105.2 of the [bashOS LPIC-1 course](https://bash-365.github.io/bashos/lpic-1/105-shells-and-scripting/) (same maintainer as this site) grades two scripts on how well they fail. [The Written Ritual](https://it-journey.dev/quests/0100/paladins-oath-05-the-written-ritual/) is the quest version, and [Scripts your auditor can read](https://www.bash-365.com/tools/business/scripts-your-auditor-can-read/) is the one to send to finance.
