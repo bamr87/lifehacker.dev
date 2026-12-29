@@ -1,0 +1,12 @@
+/* The Arts Desk — loaded by _includes/custom/head.html on every page whose
+   `department:` is arts. Colours come from the sunrise skin's own properties, so
+   the page follows light and dark mode and any skin the reader picks. */
+
+.desk-bar { background: #4a1c0c; --bs-link-color: #ffe3d3; --bs-link-hover-color: #ffe3d3; font-family: var(--zer0-book-serif, Georgia, serif); }
+.desk-bar a { text-decoration: none; }
+.desk-bar a:is(:hover, :focus-visible, [aria-current]) { text-decoration: underline; text-underline-offset: .25em; }
+
+/* A little magazine: large light serif, a short rule under each heading. */
+.bd-content h1, .bd-content h2, .bd-content h3, .bd-main h1 { font-family: var(--zer0-book-serif, Georgia, serif); font-weight: 500; }
+.bd-content > h2::after { content: ""; display: block; width: 3rem; margin-top: .4rem; border-bottom: 2px solid var(--bs-primary); }
+.bd-content blockquote { font-family: var(--zer0-book-serif, Georgia, serif); font-size: 1.15rem; border-left-color: var(--bs-primary); }

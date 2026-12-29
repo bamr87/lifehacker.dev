@@ -12,6 +12,9 @@ require_relative '../fleet/authors' # Fleet::Authors::SECTION_AUTHORS (desk byli
 
 authors = (LH.yload(LH.read(File.join(LH::ROOT, '_data', 'authors.yml'))) rescue {})
 AUTHOR_KEYS = authors.is_a?(Hash) ? authors.keys.map(&:to_s) : []
+# The theme's book layout prints `author:` as it is written, so a picture book
+# carries the author's name where every other page carries the key.
+AUTHOR_NAMES = authors.is_a?(Hash) ? authors.values.map { |a| a['name'].to_s if a.is_a?(Hash) }.compact : []
 
 # dir, section kind, and the category each item must carry. Since issue #337 the
 # hacks/tools/field-notes are all `posts` under pages/_posts/<section>/, so the
@@ -55,7 +58,7 @@ def lh_fm_scope
   raw = ENV['LH_FRONTMATTER_CHANGED_FILES'].to_s.strip
   raw = ENV['LH_CHANGED_FILES'].to_s.strip if raw.empty?
   return nil if raw.empty?
-  listfile = File.file?(raw) && !raw.match?(%r{\A(?:\./)?pages/_\w+/.+\.md\z})
+  listfile = File.file?(raw) && !raw.match?(%r{\A(?:\./)?pages/_[^/]+/.+\.md\z})
   lh_fm_clean_paths(listfile ? File.read(raw, encoding: 'UTF-8') : raw.gsub(/[\s,]+/, "\n"))
 end
 SCOPE = lh_fm_scope
@@ -106,11 +109,12 @@ SPECS.each do |spec|
                              evidence: 'no `preview:` banner — run scripts/generate-preview-images.sh -f <file>')
     end
 
-    # author must be a known persona key.
-    if present?(fm['author']) && !AUTHOR_KEYS.include?(fm['author'].to_s)
+    # author must be a known persona key (a known name, on a book's cover).
+    known = fm['layout'] == 'book' ? AUTHOR_NAMES : AUTHOR_KEYS
+    if present?(fm['author']) && !known.include?(fm['author'].to_s)
       findings << LH.finding(check_id: 'frontmatter', severity: 'error',
                              rule: 'unknown-author', file: rel,
-                             evidence: "author `#{fm['author']}` is not a key in _data/authors.yml")
+                             evidence: "author `#{fm['author']}` is not a #{fm['layout'] == 'book' ? 'name' : 'key'} in _data/authors.yml")
     end
 
     # A desk section (fleet/authors.rb SECTION_AUTHORS: The Wire is rhea's)

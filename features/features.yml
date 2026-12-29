@@ -114,7 +114,7 @@ features:
     docs: "PRD.md"
   - id: LHD-009
     title: "Sub-agencies: self-contained site trees under agencies/"
-    description: "The content of lifehacker.dev's sub-agencies, held as self-contained site trees under `agencies/` and registered in `_data/agencies.yml` with each site's source and custody; imported only by `scripts/agencies/import.rb`, checked by `scripts/ci/lint_agencies.rb`, and excluded from the apex site's build. One agency is published as a collection of this site (LHD-010); the others are held, unpublished"
+    description: "The content of lifehacker.dev's sub-agencies, held as self-contained site trees under `agencies/` and registered in `_data/agencies.yml` with each site's source and custody; imported only by `scripts/agencies/import.rb`, checked by `scripts/ci/lint_agencies.rb`, and excluded from the apex site's build. Four agencies are published as collections of this site (LHD-010, LHD-014); the two networks are held, and linked where they are served"
     implemented: true
     status: partial
     prd: [FR6, NFR5]
@@ -123,7 +123,7 @@ features:
     docs: "agencies/README.md"
   - id: LHD-010
     title: "Wargames agency at /wargames/"
-    description: "The Wargames agency, published as a collection of this site: 219 OverTheWire game and level pages with study guides under `/wargames/`, reached from the Agencies menu and the `/agencies/` index, with a page-tree sidebar and level-to-level navigation. Kept out of the news sections and the feed"
+    description: "The Wargames agency, published as a collection of this site: 219 OverTheWire game and level pages with study guides under `/wargames/`, reached from the Agencies menu and the Training Desk, with a page-tree sidebar and level-to-level navigation. Kept out of the news sections and the feed"
     implemented: true
     status: shipped
     prd: [FR7]
@@ -134,4 +134,32 @@ features:
     evidence: ["test/evidence/agency-wargames"]
     verified:
       date: 2026-11-23
+      by: agent
+  - id: LHD-013
+    title: "Agency desks at /agencies/"
+    description: "The agencies grouped into three desks (Training, Reference, Arts), from `departments:` in `_data/agencies.yml`. Each desk has a page, a stylesheet, a banner, a theme skin and a bar across the pages of its agencies; the reader's own skin choice wins. Agencies served from their own sites are linked there"
+    implemented: true
+    status: shipped
+    prd: [FR8]
+    surface: ui
+    link: "pages/agencies"
+    docs: "docs/adr/0004-agency-departments.md"
+    scenarios: [agency-desks]
+    evidence: ["test/evidence/agency-desks"]
+    verified:
+      date: 2026-12-28
+      by: agent
+  - id: LHD-014
+    title: "1987, Irony Works and Storybooks agencies"
+    description: "Three more agencies published as collections of this site: the 1987 knowledge base under `/1987/`, the Irony Works encyclopedia under `/irony-works/` with the fields that qualify each entry, and the drsai picture books under `/books/`"
+    implemented: true
+    status: shipped
+    prd: [FR7]
+    surface: content
+    link: "_data/agencies.yml"
+    docs: "docs/adr/0004-agency-departments.md"
+    scenarios: [agency-desks]
+    evidence: ["test/evidence/agency-desks"]
+    verified:
+      date: 2026-12-28
       by: agent

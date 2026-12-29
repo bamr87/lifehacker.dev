@@ -92,12 +92,8 @@ preview_images:
 # Skins: air, aqua, dirt, neon, mint, plum, sunrise. `neon` gives lifehacker
 # its late-night-terminal, infomercial-after-dark energy.
 theme_skin               : "neon"
-# Loads assets/css/user-overrides.css and assets/js/user-overrides.js last (the
-# theme's opt-in customisation layer; it shadows no theme file). The stylesheet
-# holds the styles an agency's pages need and the theme does not ship, each
-# namespaced to those pages. The switch loads both files, so the script exists
-# and is empty.
-user_overrides           : true
+# A page that belongs to one of the agencies' desks opens in that desk's skin
+# instead (_data/agencies.yml `departments:`, _includes/custom/head.html).
 
 # Compile-time overrides of the --zer0-color-* tokens (tokens-inline.html).
 # Hex codes MUST be quoted (unquoted #abc is parsed as a YAML comment → null).
@@ -260,14 +256,24 @@ collections:
   docs:
     output: true
     permalink: /docs/:name/
-  # An agency published as a collection (docs/adr/0003-agencies-as-collections.md):
-  # its pages live in pages/_wargames/ and are served under /wargames/. Every page
-  # pins its own permalink today; the pattern is the default for one that does
-  # not. A collection's index.md has no special case in Jekyll (it would land at
-  # /wargames/<game>/index/), so an index page must always pin its permalink.
+  # The agencies published here (docs/adr/0003-agencies-as-collections.md): pages
+  # in pages/_<name>/, served under /<name>/. The pattern is the default for a page
+  # that pins no permalink. Jekyll has no special case for a collection's index.md
+  # (it would land at /<name>/<dir>/index/), so an index page must always pin its own.
   wargames:
     output: true
     permalink: /wargames/:path/
+  "1987":
+    output: true
+    permalink: /1987/:path/
+  irony-works:
+    output: true
+    permalink: /irony-works/:path/
+  # drsai's storybooks. The theme's book layouts read `site.books` and link to
+  # /books/, so this collection keeps their name.
+  books:
+    output: true
+    permalink: /books/:path/
 
 permalink: pretty
 
@@ -366,9 +372,49 @@ defaults:
       collection: docs
       sidebar:
         nav: auto
-  # The Wargames agency. The sidebar is the theme's URL-hierarchy page tree,
-  # rooted at /wargames/ and ordered by each page's nav_order, as it was on the
-  # site these pages came from. `agency:` names the row in _data/agencies.yml.
+  # The agencies. `agency:` names the row in _data/agencies.yml and `department:`
+  # its desk, which gives the page its stylesheet, skin and desk bar
+  # (_includes/custom/); `styles:` adds what the agency alone needs. The sidebar is
+  # the theme's URL-hierarchy page tree, rooted at the agency.
+  - scope:
+      path: pages/_1987
+    values:
+      layout: default
+      preview: /images/agencies/reference.svg
+      collection: "1987"
+      agency: "1987"
+      department: reference
+      sidebar:
+        nav: pages
+        base: /1987/
+        order_by: title
+        title: "1987"
+  - scope:
+      path: pages/_irony-works
+    values:
+      layout: default
+      preview: /images/irony-works/default.svg
+      collection: irony-works
+      agency: irony-works
+      department: arts
+      styles: [/assets/css/agencies/irony-works.css]
+      sidebar:
+        nav: pages
+        base: /irony-works/
+        order_by: nav_order
+        title: Irony Works
+  # Read cover to cover, so no sidebar. A book's index.md and the two pages about
+  # the shelf set their own layout.
+  - scope:
+      path: pages/_books
+    values:
+      layout: book-story
+      preview: /images/agencies/arts.svg
+      collection: books
+      agency: drsai
+      department: arts
+      sidebar: false
+      author_profile: false
   - scope:
       path: pages/_wargames
     values:
@@ -376,6 +422,8 @@ defaults:
       preview: /images/wargames/banner.svg
       collection: wargames
       agency: wargames
+      department: training
+      styles: [/assets/css/agencies/wargames.css]
       sidebar:
         nav: pages
         base: /wargames/

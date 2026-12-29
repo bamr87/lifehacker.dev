@@ -316,7 +316,7 @@ def render_index(style_tag: str, characters: list[dict],
     fm.append(f"subtitle: {yq(BOOK_SUBTITLE)}")
     fm.append("layout: book")
     fm.append(f"book: {BOOK_SLUG}")
-    fm.append('author: "Amr Abdel"')
+    fm.append('author: "Amr Abdel-Motaleb"')
     fm.append('illustrator: "OpenAI image models, art-directed by the illustration bible"')
     fm.append('audience: "Ages 4–8"')
     fm.append("status: complete")
@@ -357,7 +357,7 @@ def render_index(style_tag: str, characters: list[dict],
 
 ## How this book is made
 
-This book is the test content for the [drsai children's book platform](https://github.com/bamr87/drsai). The stories live in the [Dodge-and-Reena-Book](https://github.com/bamr87/Dodge-and-Reena-Book) repo and are imported here by `tools/import_dodge_and_reena.py`. Each story page carries the exact image prompts that produced its illustrations; missing scenes are rendered with the OpenAI Images API by `tools/generate_illustrations.py`, using the shared style and character bible so the cast looks the same on every page.
+This book was the first one made with [the storybook pipeline](../about.md). The stories are kept in their own repository and imported here by [`tools/import_dodge_and_reena.py`](https://github.com/bamr87/lifehacker.dev/blob/main/agencies/drsai/tools/import_dodge_and_reena.py). Each story page carries the exact image prompts that produced its illustrations; missing scenes are rendered with the OpenAI Images API by `tools/generate_illustrations.py`, using the shared style and character bible so the cast looks the same on every page.
 """
     return "\n".join(fm) + "\n" + body.lstrip("\n")
 
@@ -376,7 +376,11 @@ def main() -> int:
                     help="print the image<->scene matching report")
     args = ap.parse_args()
 
+    # Books and plates are published by lifehacker.dev, two levels above this tree;
+    # a copy of the tree on its own keeps them inside.
     repo = Path(__file__).resolve().parent.parent
+    if (repo.parent.parent / "pages" / "_books").is_dir():
+        repo = repo.parent.parent
     source = (repo / args.source).resolve() if not Path(args.source).is_absolute() else Path(args.source)
     if not source.is_dir():
         raise SystemExit(f"source repo not found: {source}")

@@ -1,0 +1,59 @@
+# =============================================================================
+# verify/scenarios/agency-desks.yml — a USER SCENARIO (scenario/v1)
+# =============================================================================
+# A reader opens the agencies index, finds three desks, and reaches every
+# agency: the four published here and the two networks on their own sites. Each
+# desk's pages wear its skin and its bar, and the news keeps the site's own.
+# The step grammar is documented in verify/scenarios/smoke-home.yml.
+# Decision: docs/adr/0004-agency-departments.md.
+# =============================================================================
+id: agency-desks
+feature: LHD-013
+title: "A reader reaches every agency from its desk"
+description: "The agencies index lists three desks; each desk has its page, skin and bar; 1987, Irony Works and Storybooks open here and the two networks open on their own sites."
+viewports: [desktop, mobile]
+steps:
+  - goto: /agencies/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "h2#training, h2#reference, h2#arts", min: 3, max: 3 } }
+  - expect: { count: { selector: ".list-group a[href='/1987/'], .list-group a[href='/irony-works/'], .list-group a[href='/books/'], .list-group a[href='/wargames/']", min: 4, max: 4 } }
+  - expect: { count: { selector: ".list-group a[href='https://year-of-ai.github.io/'], .list-group a[href='https://ai-world-view.github.io/']", min: 2, max: 2 } }
+  - expect: { count: { selector: ".desk-bar", max: 0 } }
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: agencies-by-desk
+
+  # The Reference Desk and 1987.
+  - goto: /agencies/reference/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "html[data-theme-skin='aqua']", min: 1 } }
+  - expect: { no_horizontal_scroll: true }
+  - screenshot: reference-desk
+  - goto: /1987/people/gary-hart/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "html[data-theme-skin='aqua']", min: 1 } }
+  - expect: { count: { selector: ".desk-bar a[aria-current][href='/1987/']", min: 1, max: 1 } }
+
+  # The Arts Desk: an entry prints the fields that qualify it.
+  - goto: /agencies/arts/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "html[data-theme-skin='sunrise']", min: 1 } }
+  - goto: /irony-works/instances/the-captcha-toll/
+  - expect: { status: 200 }
+  - expect: { count: { selector: ".irony-specimen dd", min: 2 } }
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: irony-entry
+  - goto: /books/
+  - expect: { status: 200 }
+  - expect: { count: { selector: ".bookshelf a[href='/books/dodge-and-reena/']", min: 1 } }
+  - expect: { count: { selector: ".bookshelf a[href='/books/it-alphabet/']", min: 1 } }
+  - screenshot: bookshelf
+
+  # The Training Desk, and then the news, which belongs to no desk.
+  - goto: /agencies/training/
+  - expect: { status: 200 }
+  - expect: { count: { selector: "html[data-theme-skin='mint']", min: 1 } }
+  - goto: /news/
+  - expect: { count: { selector: "html[data-theme-skin='neon']", min: 1 } }
+  - expect: { count: { selector: ".desk-bar", max: 0 } }

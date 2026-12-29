@@ -34,7 +34,10 @@ except ImportError:  # pragma: no cover
     raise SystemExit("PyYAML is required: python3 -m pip install pyyaml")
 
 REPO = Path(__file__).resolve().parent.parent
-BOOKS_DIR = REPO / "pages" / "_books"
+# The books are published by lifehacker.dev: their pages are in its pages/_books/,
+# two levels above this tree. A copy of the tree on its own keeps them inside.
+SITE = REPO.parent.parent if (REPO.parent.parent / "pages" / "_books").is_dir() else REPO
+BOOKS_DIR = SITE / "pages" / "_books"
 SPEC_DIR = REPO / "_data" / "abc_books"
 
 # Book-level front-matter fields that must equal the spec.

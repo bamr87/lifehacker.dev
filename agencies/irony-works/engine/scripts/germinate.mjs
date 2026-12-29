@@ -4,8 +4,8 @@
 // Alanis Gate; a `paradox:` family grows paradoxes through the Epimenides Gate.
 // Usage: node engine/scripts/germinate.mjs [batch]
 //   GERMINATE_DOMAIN=paradox:time-and-physics   overrides the rotation for one run
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { cfg, root, prompt, harness, parseJSON, slugify, today, writeVaultFile, appendCompost, parseDomain } from "./lib.mjs";
+import { readFileSync } from "node:fs";
+import { cfg, notes, prompt, harness, parseJSON, slugify, today, writeVaultFile, appendCompost, parseDomain } from "./lib.mjs";
 
 const batch = Number(process.argv[2] ?? cfg.batch ?? 3);
 const cycle = Number(process.env.GITHUB_RUN_NUMBER ?? 0);
@@ -14,15 +14,9 @@ const { genus, domain } = parseDomain(spec);
 
 // Existing titles across every branch of the vault, for dedupe and for
 // Rhymes-with links — which may cross genera.
-const existing = [];
-for (const dir of readdirSync(root("vault"))) {
-  if (dir.startsWith(".") || dir === "templates" || dir === "compost") continue;
-  if (!statSync(root("vault", dir)).isDirectory()) continue;
-  for (const f of readdirSync(root("vault", dir)).filter((f) => f.endsWith(".md"))) {
-    const head = readFileSync(root("vault", dir, f), "utf8").slice(0, 400);
-    existing.push(head.match(/^title:\s*"?(.+?)"?\s*$/m)?.[1] ?? f.replace(/\.md$/, ""));
-  }
-}
+const existing = notes()
+  .filter((n) => n.dir && n.dir !== "compost")
+  .map((n) => readFileSync(n.path, "utf8").slice(0, 400).match(/^title:\s*"?(.+?)"?\s*$/m)?.[1] ?? n.slug);
 
 console.log(`Cycle ${cycle} · genus: ${genus.name} · domain: ${domain} · batch: ${batch}\n`);
 

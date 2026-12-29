@@ -1,0 +1,24 @@
+{%- comment -%}
+  agencies/irony-fields.html — the fields that make an Irony Works page an entry,
+  read from its front matter: an irony's expectation and reversal, a paradox's
+  premises through fault, and the sources of either.
+  agencies/irony-works/engine/scripts/transplant.mjs puts the call in each entry.
+{%- endcomment -%}
+<div class="irony-specimen p-4 mb-4">
+<dl class="mb-0">
+{%- if page.expectation %}
+  <dt>Expectation</dt><dd>{{ page.expectation | escape }}</dd>
+  <dt>Reversal</dt><dd>{{ page.reversal | escape }}</dd>
+{%- endif -%}
+{%- if page.premises %}
+  <dt>Premises</dt><dd><ul>{% for p in page.premises %}<li>{{ p | escape }}</li>{% endfor %}</ul></dd>
+  <dt>Inference</dt><dd>{{ page.inference | escape }}</dd>
+  <dt>Conclusion</dt><dd>{{ page.conclusion | escape }}</dd>
+  <dt>Collision</dt><dd>{{ page.collision | escape }}</dd>
+  <dt>Fault</dt><dd>{{ page.fault | escape }}</dd>
+{%- endif -%}
+</dl>
+{%- if page.sources %}
+<details class="small"><summary>Sources ({{ page.sources.size }})</summary><ul class="mt-2 mb-0">{% for s in page.sources %}<li>{{ s | escape }}</li>{% endfor %}</ul></details>
+{%- endif %}
+</div>

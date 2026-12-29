@@ -9,7 +9,7 @@ This repository grows a knowledge base around a single **concept**. Always read 
 
 ## Categories
 
-All content belongs to exactly one category from `concept.taxonomy` in [seed.md](../../seed.md). Each taxonomy entry has a `name` and a `slug` (used for folder names and frontmatter).
+All content belongs to exactly one category from `concept.taxonomy` in [seed.md](../../seed.md). Each taxonomy entry has a `name` and a `slug` (the folder name).
 
 ## Source Standards
 
@@ -36,13 +36,12 @@ Create a dedicated file when research yields **4+ distinct facts** or the topic 
 ```markdown
 ---
 title: "<Topic Title>"
-date: <subject-appropriate date or value>
-category: "<Category name>"
+event_date: <subject-appropriate date or value>
+description: "<One line: what happened, as the category index prints it>"
 ---
 
 # <Topic Title>
 
-**Category**: <Category>
 **Key figures**: <names, or "N/A">
 
 ## Summary

@@ -52,7 +52,7 @@ node scripts/media/figures.mjs <type> …                # weekly-epic figures: 
 
 | Path | What lives there |
 | --- | --- |
-| `pages/` | All site content (`collections_dir: pages`): `_posts/{hacks,tools,field-notes,wire}/`, `_docs/`, `_about/`, the `news/` landings and loose utility pages |
+| `pages/` | All site content (`collections_dir: pages`): `_posts/{hacks,tools,field-notes,wire}/`, `_docs/`, `_about/`, the published agencies (`_wargames/`, `_1987/`, `_irony-works/`, `_books/`), the `news/` and `agencies/` landings and loose utility pages |
 | `_data/` | Brand (`brand/`), the content queue (`backlog.yml`), authors, The Wire's sources, preview tokens and motifs, health, fleet and metrics ledgers |
 | `_includes/`, `assets/` | The few site overrides, and the generated cover art in `assets/images/previews/` |
 | `scripts/` | Harness (`ci/`), pipeline audit and generators (`devops/`), cover art (`preview/`, `media/`), fleet, triage, wire, scout, explorer, retro, AI-runner shim (`ai/`), simulation (`sim/`) |
@@ -64,6 +64,7 @@ node scripts/media/figures.mjs <type> …                # weekly-epic figures: 
 
 What agents get wrong:
 
+- An agency's style comes from its desk: `department:` in its `_config.yml` `defaults:` scope, resolved by `_includes/custom/` ([ADR 0004](docs/adr/0004-agency-departments.md)). A desk is a registry row, a page, a stylesheet, a banner and a menu entry; `lint_agencies.rb` fails if one is missing.
 - The four news dirs are all the `posts` collection (issue #337). Section is `categories: [Hacks|Tools|Field Notes|The Wire]`, not a `collection:` key.
 - The collection permalink is `/posts/:year/:month/:day/:title/`. Hacks, tools and wire **must** pin `/hacks|tools|wire/:slug/`; field notes keep the dated default. Never "fix" a permalink to the collection pattern.
 - Filename `YYYY-MM-DD-…` must match front-matter `date:` (no future dates; production has no `show_drafts`).

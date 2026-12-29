@@ -1,0 +1,17 @@
+{%- comment -%}
+  custom/head.html — the theme's extension point at the end of <head>
+  (zer0-mistakes _includes/README.md, "Custom hooks"; it ships empty).
+
+  A page with a `department:` belongs to a desk of _data/agencies.yml and wears
+  its style: the desk's stylesheet, and the desk's skin until the reader picks
+  one in the Appearance panel, which the theme keeps in localStorage. Without
+  JavaScript the page keeps the site's own skin. The script is inline so the skin
+  is set before first paint. Decision: docs/adr/0004-agency-departments.md.
+{%- endcomment -%}
+{%- if page.department -%}
+{%- assign desk = site.data.agencies.departments | where: "key", page.department | first -%}
+{%- if desk %}
+<link rel="stylesheet" href="{{ '/assets/css/agencies/' | append: desk.key | append: '.css' | relative_url }}">
+<script>(function (d, skin) { try { if (localStorage.getItem("zer0-theme-skin")) return; } catch (e) {} d.setAttribute("data-theme-skin", skin); })(document.documentElement, {{ desk.skin | jsonify }});</script>
+{% endif -%}
+{%- endif -%}

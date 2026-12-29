@@ -3,11 +3,11 @@
 // slug always yields the same image, so builds are reproducible and nothing is
 // fetched at publish time. The motif is the logo's — a ring that breaks where
 // the expectation reverses — seeded into concentric arcs.
-// Usage: node engine/scripts/preview.mjs   → assets/images/previews/<slug>.svg
-import { readdirSync, writeFileSync, mkdirSync, statSync } from "node:fs";
-import { root } from "./lib.mjs";
+// Usage: node engine/scripts/preview.mjs   → assets/images/irony-works/<slug>.svg (repository root)
+import { writeFileSync, mkdirSync } from "node:fs";
+import { notes, root } from "./lib.mjs";
 
-const OUT = root("assets", "images", "previews");
+const OUT = root("plates");
 mkdirSync(OUT, { recursive: true });
 
 const INK = "#1b1b1f";
@@ -80,20 +80,10 @@ ${motes.join("")}
 
 // Run standalone: render one per note in the vault.
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const skip = new Set(["templates"]);
-  const slugs = [];
-  for (const dir of readdirSync(root("vault"))) {
-    const full = root("vault", dir);
-    if (!statSync(full).isDirectory()) {
-      if (dir.endsWith(".md")) slugs.push(dir.replace(/\.md$/, ""));
-      continue;
-    }
-    if (skip.has(dir) || dir.startsWith(".")) continue;
-    for (const f of readdirSync(full).filter((f) => f.endsWith(".md"))) slugs.push(f.replace(/\.md$/, ""));
-  }
+  const slugs = notes().map((n) => n.slug);
   for (const s of slugs) writeFileSync(`${OUT}/${s.toLowerCase()}.svg`, previewSVG(s), "utf8");
   // Textless fallback for pages that aren't vault notes (browse index, 404).
   // The OG banner carries wordmark text and must never sit behind a page title.
   writeFileSync(`${OUT}/default.svg`, previewSVG("irony-works"), "utf8");
-  console.log(`Rendered ${slugs.length + 1} preview images → assets/images/previews/`);
+  console.log(`Rendered ${slugs.length + 1} preview images → assets/images/irony-works/`);
 }

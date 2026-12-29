@@ -1,0 +1,28 @@
+{%- comment -%}
+  custom/body-start.html — the theme's extension point at the top of <body>.
+
+  The desk bar: which desk this page belongs to, and the other agencies on it.
+  Only pages with a `department:` have one. See custom/head.html.
+
+  The hook renders above the header, so the bar's links would come before the
+  theme's skip link; the script moves it below. The navbar is fixed, so nothing
+  shifts on screen.
+{%- endcomment -%}
+{%- if page.department -%}
+{%- assign desk = site.data.agencies.departments | where: "key", page.department | first -%}
+{%- if desk -%}
+{%- assign desk_url = "/agencies/" | append: desk.key | append: "/" %}
+<nav class="desk-bar small" aria-label="{{ desk.name | escape }}">
+  <div class="container-xxl d-flex flex-wrap column-gap-3 px-3 py-1">
+    <a class="fw-semibold" href="{{ desk_url | relative_url }}"{% if page.url == desk_url %} aria-current="page"{% endif %}><i class="bi {{ desk.icon }} me-1" aria-hidden="true"></i>{{ desk.name }}</a>
+    {%- for agency in site.data.agencies.agencies -%}
+    {%- if agency.department == desk.key %}
+    {% include agencies/link.html agency=agency current=page.agency %}
+    {%- endif -%}
+    {%- endfor %}
+    <a class="ms-auto" href="{{ '/agencies/' | relative_url }}">All agencies</a>
+  </div>
+</nav>
+<script>document.addEventListener("DOMContentLoaded", function () { var h = document.querySelector("body > header"), b = document.querySelector("body > .desk-bar"); if (h && b) h.after(b); });</script>
+{% endif -%}
+{%- endif -%}

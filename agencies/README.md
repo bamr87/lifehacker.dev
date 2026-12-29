@@ -10,10 +10,10 @@ The registry [`_data/agencies.yml`](../_data/agencies.yml) is the list of record
 
 ```text
 agencies/
-├── 1987/             single-site agencies: the site is the directory
-├── drsai/
+├── 1987/             published: these four are back offices; their pages are in
+├── drsai/            pages/_1987/, _books/, _irony-works/ and _wargames/
 ├── irony-works/
-├── wargames/         published: its pages are in pages/_wargames/; this is its back office
+├── wargames/
 ├── year-of-ai/       networks: a hub and one directory per member
 │   ├── hub/
 │   └── 1776/ … 2014/
@@ -21,6 +21,8 @@ agencies/
     ├── hub/
     └── china/ japan/ north-korea/ south-korea/
 ```
+
+The registry also groups the agencies into desks (`departments:`). A desk is not a directory: it is what a reader sees at [/agencies/](https://lifehacker.dev/agencies/), and it gives its agencies their style ([Desks](#desks)).
 
 A site tree is whole. It carries its content, its own site configuration and its own tooling, as its source repository had them, and nothing in it assumes it is the root of a git repository. Where a tree has its own `AGENTS.md` or `README.md`, that file governs the tree: read it before changing anything inside. Those guides were moved unedited, so some still name commands from where the tree used to live; see the last section.
 
@@ -54,12 +56,26 @@ ruby scripts/agencies/promote.rb agencies/wargames --pages overthewire --collect
      --url-from /docs/wargames/ --author bamr87=amr --images assets/images/wargames
 ```
 
-It moves the pages to `pages/_<collection>/` and the images to `assets/images/<collection>/` with `git mv`, rewrites the URL base the pages carried and their byline keys, and writes a `published:` block on the site's registry row. Three things are then done by hand: declare the collection and its `defaults:` scope in `_config.yml`, add the agency to the Agencies menu in `_data/navigation/main.yml`, and run the harness. The [agencies index](../pages/agencies.md), the sitemap, the tags page and the gates read the registry and need no edit. What stays under `agencies/<agency>/` is the back office: guides, licence, tooling and the old site configuration.
+It moves the pages to `pages/_<collection>/` and the images to `assets/images/<collection>/` with `git mv`, rewrites the URL base the pages carried and their byline keys, and writes a `published:` block on the site's registry row. Three things are then done by hand: declare the collection and its `defaults:` scope in `_config.yml` (with the `department:` of its registry row), add the agency to the Agencies menu in `_data/navigation/main.yml`, and run the harness. The desk pages, the sitemap, the tags page and the gates read the registry and need no edit. What stays under `agencies/<agency>/` is the back office: guides, licence, tooling and the old site configuration.
+
+## Desks
+
+Every agency belongs to one desk, and a desk carries its own style ([ADR 0004](../docs/adr/0004-agency-departments.md)). The desk's key names all its parts:
+
+| Part | Where |
+| --- | --- |
+| Name, beat, icon and theme skin | its row in `departments:`, [`_data/agencies.yml`](../_data/agencies.yml) |
+| Page, at `/agencies/<key>/` | `pages/agencies/<key>.md` |
+| Stylesheet | `assets/css/agencies/<key>.css` |
+| Banner | `assets/images/agencies/<key>.svg` |
+| Menu entry | `_data/navigation/main.yml` |
+
+A page wears the style because its `defaults:` scope sets `department: <key>`; [`_includes/custom/head.html`](../_includes/custom/head.html) and [`body-start.html`](../_includes/custom/body-start.html) do the rest. Rules only one agency needs go in `assets/css/agencies/<agency>.css`, listed under `styles:` in the same scope. To add a desk, add the five parts; to move an agency, change `department:` in the registry and in its scope. `scripts/ci/lint_agencies.rb` fails if anything is missing or disagrees.
 
 ## What is not built yet
 
-- **Publishing the rest.** Wargames is published, at `/wargames/`. The others are held: the sites with a `live_url` in the registry are still served by their source repositories, and 1987, drsai and irony-works are not public anywhere today.
+- **Publishing the networks.** Year of AI and AI World View are still served from their own sites, and their desk links there.
 - **Cutover of the mirrors.** The two networks still grow in their own organizations. Until the maintainer moves a site's write side here and marks it `home`, refresh it; do not edit it.
-- **Building the held trees that came from zer0-CMS.** The guides of 1987 and drsai still tell you to run `python3 ../../tools/jekyll_theme.py build <site>`, and drsai's `_config.yml` names zer0-CMS's image generator by a relative path. Neither exists here: those were zer0-CMS's tools, and it cannot build a checkout outside its own repository yet. (`../../tools/unwrap-prose.py` in the same guides does resolve, to this repository's copy.) 1987 has no `_config.yml`, so the platform cannot register it either.
+- **Tidying the back offices.** The published trees still hold their old site configuration and theme files, which build nothing, and some of their guides still name commands from where the tree used to live. The note at the top of each guide says what changed.
 - **A scheduled Wargames refresh.** Refreshing from OverTheWire is a person's procedure, run from the back office; the note at the top of the tree's guides gives the steps. Three pages have changed upstream since the last refresh and have not been applied.
 - **Lighter CI for agency-only changes.** A pull request that touches only `agencies/` runs the full pipeline, because the change classifier does not know the directory yet.

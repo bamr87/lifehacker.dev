@@ -43,16 +43,18 @@ The [Newsroom](/news/) collects it all; each section below is also its own landi
 </ul>
 
 ## Agencies
-{% comment %}Self-healing: every agency published as a collection (_data/agencies.yml `published:`) lists its own pages, so a new bureau needs no edit here.{% endcomment %}
+{% comment %}Self-healing: desks and agencies come from _data/agencies.yml, so a new one needs no edit here.{% endcomment %}
 
-The [agencies](/agencies/) keep their own archives. Each is listed here in full.
+The [agencies](/agencies/) keep their own archives. Each one published here is listed in full; the others link to the site they are served from.
 
-{% for agency in site.data.agencies.agencies %}{% for s in agency.sites %}{% if s.published %}
-{% assign coll = site.collections | where: "label", s.published.collection | first %}
-<h3><a href="{{ s.published.url | relative_url }}">{{ agency.name }}</a></h3>
+{% for desk in site.data.agencies.departments %}
+<h3><a href="{{ '/agencies/' | append: desk.key | append: '/' | relative_url }}">{{ desk.name }}</a></h3>
+{% for agency in site.data.agencies.agencies %}{% if agency.department == desk.key %}
+<h4>{% include agencies/link.html agency=agency %}</h4>
 <ul>
-{% assign filed = coll.docs | sort: 'url' %}
-{% for p in filed %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+{% for s in agency.sites %}{% if s.published %}{% assign coll = site.collections | where: "label", s.published.collection | first %}{% assign filed = coll.docs | sort: 'url' %}{% for p in filed %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{% endfor %}{% elsif s.key != "hub" %}<li><a href="{{ s.live_url }}">{{ s.name | default: s.key }}</a></li>
+{% endif %}{% endfor %}
 </ul>
 {% endif %}{% endfor %}{% endfor %}
 

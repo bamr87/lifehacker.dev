@@ -55,7 +55,7 @@ preserve all other content.
 
 - **Path** (`concept.conventions.file_path`): `<category-slug>/<topic-slug>.md` (slug = lowercase, hyphens, no special characters).
 - **Create the file** using the template in
-[content.instructions.md](../../instructions/content.instructions.md) (frontmatter `title`, `date`, `category`; sections Summary, Significance, Sources).
+[content.instructions.md](../../instructions/content.instructions.md) (frontmatter `title`, `event_date`, `description`; sections Summary, Significance, Sources).
 - **Link from README**: turn the item's table cell into a link
   `| [Item](<slug>/<topic-slug>.md) | ... |`.
 

@@ -18,9 +18,13 @@
     // posts belong in a section folder, so creation is off here.
     { "title": "Posts (no section folder)", "path": "[[workspace]]/pages/_posts", "contentTypes": ["field-note"], "excludeSubdir": true, "disableCreation": true, "filePrefix": "{{date|yyyy-MM-dd}}" },
     { "title": "Docs", "path": "[[workspace]]/pages/_docs", "contentTypes": ["doc"], "filePrefix": null },
-    // An agency published as a collection (docs/adr/0003-agencies-as-collections.md). Its pages are
-    // synced from OverTheWire, so they are edited here but not created here.
+    // The agencies published as collections (docs/adr/0003-agencies-as-collections.md). Their pages
+    // are made by each agency's own tools, so they are edited here but not created here.
     { "title": "Wargames (agency)", "path": "[[workspace]]/pages/_wargames", "contentTypes": ["doc"], "filePrefix": null, "disableCreation": true },
+    { "title": "1987 (agency)", "path": "[[workspace]]/pages/_1987", "contentTypes": ["doc"], "filePrefix": null, "disableCreation": true },
+    { "title": "Irony Works (agency)", "path": "[[workspace]]/pages/_irony-works", "contentTypes": ["doc"], "filePrefix": null, "disableCreation": true },
+    { "title": "Storybooks (agency)", "path": "[[workspace]]/pages/_books", "contentTypes": ["doc"], "filePrefix": null, "disableCreation": true },
+    { "title": "Agency desks", "path": "[[workspace]]/pages/agencies", "contentTypes": ["page"], "filePrefix": null, "disableCreation": true },
     { "title": "About", "path": "[[workspace]]/pages/_about", "contentTypes": ["page"], "filePrefix": null, "disableCreation": true },
     { "title": "News landings", "path": "[[workspace]]/pages/news", "contentTypes": ["page"], "filePrefix": null, "disableCreation": true },
     { "title": "Pages", "path": "[[workspace]]/pages", "contentTypes": ["page"], "excludeSubdir": true, "filePrefix": null, "disableCreation": true }

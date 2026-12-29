@@ -11,7 +11,7 @@ Five prompts, three scripts, one gate — and a second genus with three prompts 
 
 ### The paradox genus (`prompts/paradox/`)
 - **scout.md** — proposes candidate paradoxes for the cycle's family: old, new, debated, or hypothetical
-- **scribe.md** — drafts a candidate against `vault/templates/paradox.md` (premises, inference, conclusion, collision; kind, standing, hypothesis, fault)
+- **scribe.md** — drafts a candidate against `engine/templates/paradox.md` (premises, inference, conclusion, collision; kind, standing, hypothesis, fault)
 - **epimenides-gate.md** — the rubric: plausibility, validity, collision, cost, specificity; verdicts MERELY-SURPRISING · EQUIVOCATION · TRANSPARENT-FALLACY · DILEMMA · ANOMALY · NOT-EVEN-WRONG
 
 The framework these prompts enforce is `vault/the-anatomy-of-a-paradox.md`.
@@ -20,7 +20,7 @@ The framework these prompts enforce is `vault/the-anatomy-of-a-paradox.md`.
 - **lib.mjs** — harness call (Claude Code CLI on OAuth, API-key fallback), config, path guardrails, and `genusOf()` / `parseDomain()`: the lookup that turns a rotation entry into a template, a prompt set, a threshold, and a ledger
 - **germinate.mjs** — full cycle: scout → gate → scribe → nursery + compost, for whichever genus the rotation entry names (`history-of-science` is irony; `paradox:time-and-physics` is paradox). `GERMINATE_DOMAIN` overrides the rotation for one run.
 - **gate.mjs** — standalone gate for PR checks (used by alanis-gate.yml); routes each file by its `type:` frontmatter and reports notes with nothing to score as UNGATED
-- **transplant.mjs** — vault → Jekyll collection (wikilinks → permalinks) for zer0-mistakes publishing
+- **transplant.mjs** — makes new notes publishable in place: wikilinks → links, missing keys, the fields include (`--check` writes nothing)
 - **preview.mjs** — deterministic hero art, one plate per note
 - **usage-ledger.mjs** — rolls the per-run meter into AI_USAGE.md
 
