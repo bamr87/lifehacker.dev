@@ -4,7 +4,7 @@
 # -----------------------------------------------------------------------------
 # lifehacker.dev holds its sub-agencies as self-contained site trees under
 # agencies/, described in _data/agencies.yml (agencies/README.md,
-# docs/adr/0002-agencies.md). Three things can go wrong quietly, and this check
+# docs/adr/0002-agencies.md). Four things can go wrong quietly, and this check
 # makes each one loud:
 #
 #   * A tree nobody registered, or a registered tree that is not there. The
@@ -17,6 +17,10 @@
 #     only pages/, _data/, _includes/ and assets/ — so without that exclude
 #     every agency page would be published on the apex domain by a build no gate
 #     ever saw. This is the one error here that protects readers.
+#   * An agency a reader cannot reach, or a desk without its style. A desk
+#     (`departments:`) is a page, a stylesheet, a banner and a menu entry that
+#     share its key, and an agency's `defaults:` scope must name the same desk as
+#     its row (docs/adr/0004-agency-departments.md).
 #
 # It does not re-check a tree against its source: a `home` tree is edited here
 # and is supposed to drift from its import. `import.rb --verify` answers that
@@ -52,6 +56,9 @@ end
 add.call('error', 'schema', "schema is #{registry['schema'].inspect}, expected \"agencies/v1\"") unless registry['schema'] == 'agencies/v1'
 
 agencies = registry['agencies'].is_a?(Array) ? registry['agencies'] : []
+departments = registry['departments'].is_a?(Array) ? registry['departments'] : []
+desk_keys = departments.map { |d| d['key'].to_s }
+SKINS = %w[air aqua dirt neon mint plum sunrise].freeze # zer0-mistakes _data/theme_skins.yml
 seen_keys  = {}
 seen_paths = {}
 expected   = {}   # agency key => the site directory names it must hold (network) or nil (single)
@@ -65,6 +72,7 @@ agencies.each do |agency|
   add.call('error', 'agency-key', "agency #{key} is listed twice") if seen_keys[key]
   seen_keys[key] = true
   %w[name beat].each { |f| add.call('error', 'agency-field', "agency #{key} has no #{f}") if agency[f].to_s.strip.empty? }
+  add.call('error', 'agency-department', "agency #{key} is on the desk #{agency['department'].inspect}, which `departments:` does not list") unless desk_keys.include?(agency['department'].to_s)
   kind = agency['kind']
   add.call('error', 'agency-kind', "agency #{key} has kind #{kind.inspect}; it is single or network") unless %w[single network].include?(kind)
   sites = agency['sites'].is_a?(Array) ? agency['sites'] : []
@@ -153,6 +161,37 @@ agencies.each do |agency|
       add.call('error', 'published-collection', "#{where}: the #{name} collection is not declared with `output: true` under `collections:` in _config.yml, so none of its pages is built", '_config.yml')
     end
   end
+end
+
+# Every agency has a front door, and every desk is wired in all its places.
+navigation = (LH.yload(LH.read(File.join(LH::ROOT, '_data', 'navigation', 'main.yml'))) rescue nil)
+menu = Array(navigation).flat_map { |item| [item['url']] + Array(item['children']).map { |c| c['url'] } }.compact
+scopes = Array(config['defaults']).to_h { |d| [d.dig('scope', 'path').to_s, d['values'] || {}] }
+agencies.each do |agency|
+  (agency['sites'].is_a?(Array) ? agency['sites'] : []).each do |site|
+    where = "#{agency['key']}/#{site['key']}"
+    pub = site['published']
+    unless pub.is_a?(Hash)
+      add.call('error', 'agency-unreachable', "#{where}: neither published here nor served at a live_url, so no reader can reach it") if site['live_url'].to_s.strip.empty?
+      next
+    end
+    named = scopes.dig("pages/_#{pub['collection']}", 'department')
+    add.call('error', 'department-scope', "#{where}: the `defaults:` scope for pages/_#{pub['collection']} sets department #{named.inspect}, and the registry says #{agency['department'].inspect}", '_config.yml') unless named == agency['department']
+    add.call('error', 'agency-menu', "#{where}: #{pub['url']} is not in the menu", '_data/navigation/main.yml') unless menu.include?(pub['url'])
+  end
+end
+departments.each_with_index do |desk, i|
+  key = desk['key'].to_s
+  add.call('error', 'department-key', "department #{i + 1} has no key") if key.empty?
+  next if key.empty?
+  add.call('error', 'department-key', "department #{key} is listed twice") if desk_keys.count(key) > 1
+  %w[name beat icon].each { |f| add.call('error', 'department-field', "department #{key} has no #{f}") if desk[f].to_s.strip.empty? }
+  add.call('error', 'department-skin', "department #{key}: #{desk['skin'].inspect} is not a skin of the theme (#{SKINS.join(', ')})") unless SKINS.include?(desk['skin'])
+  add.call('error', 'department-empty', "department #{key} has no agencies") if agencies.none? { |a| a['department'] == key }
+  ["pages/agencies/#{key}.md", "assets/css/agencies/#{key}.css", "assets/images/agencies/#{key}.svg"].each do |rel|
+    add.call('error', 'department-file', "department #{key}: #{rel} is missing", rel) unless File.file?(File.join(LH::ROOT, rel))
+  end
+  add.call('error', 'department-menu', "department #{key}: /agencies/#{key}/ is not in the menu", '_data/navigation/main.yml') unless menu.include?("/agencies/#{key}/")
 end
 
 # The reader-facing guard: nothing under agencies/ reaches the apex site.

@@ -18,7 +18,7 @@ Wargames went first because it risks least and fits best: 219 pages of security 
 1. **A published agency is a Jekyll collection of this site.** Its pages live in `pages/_<name>/` and are served under `/<name>/`. The collection is declared in `_config.yml` (`collections:`) with a `defaults:` scope that sets its layout, banner, sidebar and an `agency:` key naming its row in the registry.
 2. **Promotion is one tool, run once, for a site written here.** [`scripts/agencies/promote.rb`](../../scripts/agencies/promote.rb) moves the pages out of the tree with `git mv`, rewrites the URL base they carried and their byline keys, moves their images to `assets/images/<name>/`, and writes a `published:` block on the site's registry row. It refuses a `mirror`: publishing a copy of a site that is still written elsewhere would put the same pages on two sites.
 3. **Pages pin their permalinks, and an index page must.** Jekyll has no special case for a collection's `index.md` (it would land at `/<name>/<dir>/index/`), so the collection's `permalink:` pattern is only the default for a page that pins nothing.
-4. **An agency is not news.** Its pages are not in the `posts` collection, the feed or the news landings. The front door is the [`/agencies/`](../../pages/agencies.md) index, a navbar entry and a section of the sitemap, all driven by the registry; a news post may point into an agency like any other link.
+4. **An agency is not news.** Its pages are not in the `posts` collection, the feed or the news landings. The front door is the [`/agencies/`](../../pages/agencies/index.md) index, a navbar entry and a section of the sitemap, all driven by the registry; a news post may point into an agency like any other link.
 5. **A lenient gate, read from the registry.** `lint_frontmatter.rb` holds every published collection to what `docs` is held to (a title, a description, a known byline, no future date), through its nested directories. `check_drift.rb` knows its URLs. `lint_agencies.rb` fails when a published site's collection is missing, undeclared or published from a mirror. The brand, preview and wire gates stay scoped to the news: an agency keeps its own voice ([constitution § 9](../constitution.md#9-agencies) rule 5).
 6. **Styles an agency needs go in the theme's opt-in layer, namespaced.** `user_overrides: true` loads `assets/css/user-overrides.css`; every rule there is scoped to a class the agency's pages carry, so no other page changes.
 7. **What stays in the tree is its back office.** Guides, licence, tooling and the old site configuration remain under `agencies/<agency>/`, still excluded from the build.
@@ -57,4 +57,4 @@ For Wargames: `agencies/wargames/overthewire/` became `pages/_wargames/`; `/docs
 ## Supersedes / Superseded by
 
 - Supersedes: none (it settles the publishing question [ADR 0002](0002-agencies.md) left open)
-- Superseded by: none
+- Superseded by: [ADR 0004](0004-agency-departments.md), decision 6 only

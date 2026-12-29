@@ -112,7 +112,7 @@ The pipeline runs only the tier each change needs. A `changes` job classifies th
 
 | Change kind | Examples | Runs |
 |---|---|---|
-| **content** | `pages/**` (except the human-gated `pages/_docs/` and agency collections like `pages/_wargames/`, which class as `other`), `_data/brand|navigation`, backlog, `_data/wire/sources.yml`, root content pages, assets | `verify` (build + content gate) + `content-review` |
+| **content** | `pages/**` (except the human-gated `pages/_docs/` and agency collections like `pages/_wargames/` and `pages/_books/`, which class as `other`), `_data/brand|navigation`, backlog, `_data/wire/sources.yml`, root content pages, assets | `verify` (build + content gate) + `content-review` |
 | **deps** | `Gemfile*`, `_config*.yml` | `verify` + `fast` (build + harness + audit + sim) |
 | **pipeline** | `scripts/**`, `.github/**`, `.claude/**` | `verify` + `fast` (audit + sim test the changed machinery) |
 | **data** | `_data/health|fleet|analytics`, `SITE_HEALTH.md` | `verify` only |

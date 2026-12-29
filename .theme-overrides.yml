@@ -14,6 +14,9 @@
 #     the theme does not ship (UNIQUE, not an override).
 #   * assets/images/wizard-on-journey.png — byte-identical to the theme's copy
 #     (IDENTICAL: the theme's version would serve the same bytes).
+#   * _includes/custom/head.html, _includes/custom/body-start.html — the theme's
+#     documented extension points, which it ships empty for a site to fill. They
+#     style the agencies' desks (docs/adr/0004-agency-departments.md).
 #
 # Theme bugs go upstream, never patched around here (CLAUDE.md), so a new entry
 # needs a reason AND an upstream issue; delete the fork once upstream fixes it.

@@ -1,0 +1,30 @@
+{%- comment -%}
+  agencies/roster.html — the agencies of one desk, from _data/agencies.yml. An
+  agency published here links to its collection; one still served from its own
+  site links there. A network also lists its members.
+
+  Params:
+    department : the desk's key
+{%- endcomment -%}
+<div class="list-group mb-3">
+{%- for agency in site.data.agencies.agencies -%}
+{%- if agency.department == include.department -%}
+{%- assign front = agency.sites | first -%}
+{%- if front.published -%}
+  {%- assign coll = site.collections | where: "label", front.published.collection | first %}
+  <a class="list-group-item list-group-item-action" href="{{ front.published.url | relative_url }}">
+    <h3 class="h5 mt-0 mb-1">{{ agency.name }}</h3>
+    <p class="text-body-secondary mb-2">{{ agency.beat }}</p>
+    <p class="small text-body mb-0">{{ coll.docs.size }} pages, filed under <code>{{ front.published.url }}</code></p>
+  </a>
+{%- else %}
+  <div class="list-group-item">
+    <h3 class="h5 mt-0 mb-1"><a href="{{ front.live_url }}">{{ agency.name }}<i class="bi bi-box-arrow-up-right ms-2 small" aria-hidden="true"></i></a></h3>
+    <p class="text-body-secondary mb-2">{{ agency.beat }}</p>
+    <p class="small mb-0">On its own site:
+    {%- for member in agency.sites offset: 1 %} <a class="text-nowrap" href="{{ member.live_url }}">{{ member.name | default: member.key }}</a>{% unless forloop.last %} ·{% endunless %}{% endfor %}</p>
+  </div>
+{%- endif -%}
+{%- endif -%}
+{%- endfor %}
+</div>

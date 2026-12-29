@@ -1,5 +1,5 @@
 // Irony Works engine library — harness, config, guardrails, genera.
-import { readFileSync, appendFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, appendFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -8,7 +8,31 @@ const yaml = createRequire(import.meta.url)("js-yaml"); // installed in-workflow
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const cfg = yaml.load(readFileSync(join(ROOT, "engine", "seed.config.yml"), "utf8"));
-export const root = (...p) => join(ROOT, ...p);
+
+// The vault is published: it lives in the lifehacker.dev site as the collection
+// pages/_irony-works/, and its plates in assets/images/irony-works/. Prompts,
+// config and guardrails keep calling them `vault/…` and `plates/…`; this is the
+// only place that knows where those names point.
+const SITE = resolve(ROOT, "..", "..");
+const MOUNTS = { vault: join(SITE, "pages", "_irony-works"), plates: join(SITE, "assets", "images", "irony-works") };
+export const root = (...p) => {
+  const [head, ...rest] = join(...p).split("/");
+  return MOUNTS[head] ? join(MOUNTS[head], ...rest) : join(ROOT, head, ...rest);
+};
+
+// Every note in the vault, as { dir, file, slug, path }. A section's index.md is
+// a page of the site, not a note, and Obsidian's own folder is neither.
+export function notes() {
+  const out = [];
+  const add = (dir, file) => {
+    if (file.endsWith(".md") && file !== "index.md") out.push({ dir, file, slug: file.replace(/\.md$/, ""), path: root("vault", dir, file) });
+  };
+  for (const name of readdirSync(root("vault")).filter((n) => !n.startsWith(".")).sort()) {
+    if (statSync(root("vault", name)).isDirectory()) readdirSync(root("vault", name)).sort().forEach((f) => add(name, f));
+    else add("", name);
+  }
+  return out;
+}
 
 // ---------- guardrails: the engine's entire writable filesystem ----------
 export function assertWritable(relPath) {

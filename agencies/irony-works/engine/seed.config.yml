@@ -29,13 +29,13 @@ domains:
 # guardrails, and the human merge; lib.mjs → genusOf() resolves the rest.
 genera:
   irony:
-    template: vault/templates/entry.md
+    template: engine/templates/entry.md
     prompts: { scout: scout, scribe: scribe, gate: alanis-gate }   # engine/prompts/<name>.md
     gate:
       threshold: 7        # of 10 — see engine/prompts/alanis-gate.md
       compost: vault/compost/the-merely-unfortunate.md
   paradox:
-    template: vault/templates/paradox.md
+    template: engine/templates/paradox.md
     prompts: { scout: paradox/scout, scribe: paradox/scribe, gate: paradox/epimenides-gate }
     gate:
       threshold: 7        # of 10 — see engine/prompts/paradox/epimenides-gate.md

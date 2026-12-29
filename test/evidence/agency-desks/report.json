@@ -1,0 +1,760 @@
+{
+  "id": "agency-desks",
+  "title": "A reader reaches every agency from its desk",
+  "features": [
+    "LHD-013"
+  ],
+  "path": "verify/scenarios/agency-desks.yml",
+  "started": "2026-12-29T05:31:39.481Z",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/agencies/",
+          "ok": true,
+          "ms": 557
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h2#training, h2#reference, h2#arts",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "ok": true,
+          "value": 3,
+          "ms": 12
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".list-group a[href='/1987/'], .list-group a[href='/irony-works/'], .list-group a[href='/books/'], .list-group a[href='/wargames/']",
+              "min": 4,
+              "max": 4
+            }
+          },
+          "ok": true,
+          "value": 4,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".list-group a[href='https://year-of-ai.github.io/'], .list-group a[href='https://ai-world-view.github.io/']",
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ok": true,
+          "value": 2,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar",
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "agencies-by-desk",
+          "ok": true,
+          "file": "../ev/agency-desks/desktop-agencies-by-desk.png",
+          "ms": 73
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/reference/",
+          "ok": true,
+          "ms": 536
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='aqua']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "reference-desk",
+          "ok": true,
+          "file": "../ev/agency-desks/desktop-reference-desk.png",
+          "ms": 78
+        },
+        {
+          "step": "goto",
+          "arg": "/1987/people/gary-hart/",
+          "ok": true,
+          "ms": 550
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='aqua']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar a[aria-current][href='/1987/']",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/arts/",
+          "ok": true,
+          "ms": 539
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='sunrise']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 8
+        },
+        {
+          "step": "goto",
+          "arg": "/irony-works/instances/the-captcha-toll/",
+          "ok": true,
+          "ms": 545
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".irony-specimen dd",
+              "min": 2
+            }
+          },
+          "ok": true,
+          "value": 2,
+          "ms": 8
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "irony-entry",
+          "ok": true,
+          "file": "../ev/agency-desks/desktop-irony-entry.png",
+          "ms": 47
+        },
+        {
+          "step": "goto",
+          "arg": "/books/",
+          "ok": true,
+          "ms": 539
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".bookshelf a[href='/books/dodge-and-reena/']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".bookshelf a[href='/books/it-alphabet/']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "bookshelf",
+          "ok": true,
+          "file": "../ev/agency-desks/desktop-bookshelf.png",
+          "ms": 60
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/training/",
+          "ok": true,
+          "ms": 534
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='mint']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "goto",
+          "arg": "/news/",
+          "ok": true,
+          "ms": 570
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='neon']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 10
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar",
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 0
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "../ev/agency-desks/desktop-agencies-by-desk.png",
+        "../ev/agency-desks/desktop-reference-desk.png",
+        "../ev/agency-desks/desktop-irony-entry.png",
+        "../ev/agency-desks/desktop-bookshelf.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4000/news/"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/agencies/",
+          "ok": true,
+          "ms": 556
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h2#training, h2#reference, h2#arts",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "ok": true,
+          "value": 3,
+          "ms": 10
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".list-group a[href='/1987/'], .list-group a[href='/irony-works/'], .list-group a[href='/books/'], .list-group a[href='/wargames/']",
+              "min": 4,
+              "max": 4
+            }
+          },
+          "ok": true,
+          "value": 4,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".list-group a[href='https://year-of-ai.github.io/'], .list-group a[href='https://ai-world-view.github.io/']",
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ok": true,
+          "value": 2,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar",
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "agencies-by-desk",
+          "ok": true,
+          "file": "../ev/agency-desks/mobile-agencies-by-desk.png",
+          "ms": 46
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/reference/",
+          "ok": true,
+          "ms": 538
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='aqua']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 8
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "reference-desk",
+          "ok": true,
+          "file": "../ev/agency-desks/mobile-reference-desk.png",
+          "ms": 36
+        },
+        {
+          "step": "goto",
+          "arg": "/1987/people/gary-hart/",
+          "ok": true,
+          "ms": 544
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='aqua']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar a[aria-current][href='/1987/']",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/arts/",
+          "ok": true,
+          "ms": 534
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='sunrise']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 8
+        },
+        {
+          "step": "goto",
+          "arg": "/irony-works/instances/the-captcha-toll/",
+          "ok": true,
+          "ms": 546
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".irony-specimen dd",
+              "min": 2
+            }
+          },
+          "ok": true,
+          "value": 2,
+          "ms": 10
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "irony-entry",
+          "ok": true,
+          "file": "../ev/agency-desks/mobile-irony-entry.png",
+          "ms": 23
+        },
+        {
+          "step": "goto",
+          "arg": "/books/",
+          "ok": true,
+          "ms": 536
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".bookshelf a[href='/books/dodge-and-reena/']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 10
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".bookshelf a[href='/books/it-alphabet/']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "bookshelf",
+          "ok": true,
+          "file": "../ev/agency-desks/mobile-bookshelf.png",
+          "ms": 43
+        },
+        {
+          "step": "goto",
+          "arg": "/agencies/training/",
+          "ok": true,
+          "ms": 533
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='mint']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 8
+        },
+        {
+          "step": "goto",
+          "arg": "/news/",
+          "ok": true,
+          "ms": 545
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "html[data-theme-skin='neon']",
+              "min": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 9
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": ".desk-bar",
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "../ev/agency-desks/mobile-agencies-by-desk.png",
+        "../ev/agency-desks/mobile-reference-desk.png",
+        "../ev/agency-desks/mobile-irony-entry.png",
+        "../ev/agency-desks/mobile-bookshelf.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4000/news/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-29T05:31:48.788Z",
+  "base": "http://127.0.0.1:4000"
+}

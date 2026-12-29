@@ -6,14 +6,14 @@
   // _entries/ (the one collection _config.yml declares) is NOT registered on purpose:
   // it is gitignored output that engine/scripts/transplant.mjs regenerates from
   // vault/ on every publish, so an edit there would be lost, and on a clean checkout
-  // the folder does not exist. vault/templates/ is not content and stays out.
+  // the folder does not exist. engine/templates/ is not content and stays out.
   //
   // Each folder binds exactly one content type. A note's own `type:` key (figure,
   // form, future, paradox) selects its type first, so a paradox filed under mirrors/
   // or nursery/ still resolves to `paradox`; notes with no `type:` fall to the folder.
   //
   // There is no deterministic front-matter validator here (the gates are LLM judges),
-  // so required fields follow the vault/templates/ shapes and the load-bearing walls
+  // so required fields follow the engine/templates/ shapes and the load-bearing walls
   // the docs name: `title` everywhere (transplant.mjs indexes it), expectation +
   // reversal for an irony, premises + inference + conclusion + collision for a paradox.
   // Choice lists cover every value the vault actually uses (veracity includes the

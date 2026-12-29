@@ -7,9 +7,20 @@
 # agencies/. Rules and layout: agencies/README.md. Decision: docs/adr/0002-agencies.md.
 #
 # Schema agencies/v1 (checked by scripts/ci/lint_agencies.rb):
+#   departments[]: the desks the agencies are grouped into, in display order
+#                  (docs/adr/0004-agency-departments.md)
+#     key      the desk's slug (unique). It names three things: its page
+#              /agencies/<key>/, its stylesheet assets/css/agencies/<key>.css and
+#              its banner assets/images/agencies/<key>.svg
+#     name     display name
+#     beat     one line: what the desk covers
+#     icon     a Bootstrap Icons class (bi-*)
+#     skin     the zer0-mistakes skin its pages open in, until the reader picks
+#              another (_includes/custom/head.html)
 #   agencies[]:
 #     key      directory name under agencies/ (unique)
 #     name     display name
+#     department  the key of the desk it belongs to
 #     beat     one line: what the agency covers
 #     kind     single (one site, at agencies/<key>) | network (a hub and members,
 #              each at agencies/<key>/<site>)
@@ -19,8 +30,11 @@
 #       custody  home   — this tree is the only place the site is written
 #                mirror — the source repository is still written; this copy is
 #                         refreshed with scripts/agencies/import.rb, not edited
-#       live_url the public URL the site answers at today, if any (checked by
-#                hand on the import date; absent = not published anywhere)
+#       name     what readers see for a network's member, when the key will not do
+#       live_url the public URL the site answers at today, if it is not published
+#                here (checked by hand on the import date)
+#       published  the collection of this site its pages are in — written by
+#                  scripts/agencies/promote.rb (docs/adr/0003-agencies-as-collections.md)
 #       upstream the repository the site first lived in, when that is not `source.repo`
 #       note     anything a reader of this row needs that the fields do not say
 #       source:  where the tree was imported from — written by import.rb, never by hand
@@ -35,11 +49,28 @@
 # LH.ywrite, which keeps this header). Put commentary here, not between rows.
 # =============================================================================
 schema: agencies/v1
+departments:
+- key: training
+  name: The Training Desk
+  beat: Practice you do with your hands, on machines that are meant to be broken into.
+  icon: bi-terminal
+  skin: mint
+- key: reference
+  name: The Reference Desk
+  beat: Years and countries, one knowledge base each, researched and written by machine.
+  icon: bi-globe-americas
+  skin: aqua
+- key: arts
+  name: The Arts Desk
+  beat: Irony, paradox and picture books. Only one of those is suitable for bedtime.
+  icon: bi-palette
+  skin: sunrise
 agencies:
 - key: '1987'
   name: '1987'
-  beat: A self-growing knowledge base about the year 1987 — history and politics,
-    science and technology, arts and culture, society and economics, and people.
+  department: reference
+  beat: One year, on file — its history and politics, science and technology, arts and
+    culture, society and economics, and people.
   kind: single
   sites:
   - key: '1987'
@@ -57,10 +88,16 @@ agencies:
       files: 73
       tree_sha256: c1a09a6ed4314e3ce45e1ee764ea324bc47d0f0a77e077f0afb7f41d7a079452
       reflowed: 11
+    published:
+      collection: '1987'
+      url: "/1987/"
+      date: '2026-12-28'
+      pages: 33
 - key: drsai
-  name: drsai — AI storybooks
-  beat: Children's picture books written with AI assistance, with the Python story
-    engine and the importers that build them.
+  name: Storybooks
+  department: arts
+  beat: Children's picture books written and illustrated with AI, one shelf of tales
+    and one of alphabets.
   kind: single
   sites:
   - key: drsai
@@ -77,10 +114,16 @@ agencies:
       files: 109
       tree_sha256: 87d5902cdc6866d7228bea5afbc4524655bc91affdfd7ef925aee8927bb36629
       reflowed: 1
+    published:
+      collection: books
+      url: "/books/"
+      date: '2026-12-28'
+      pages: 14
 - key: irony-works
   name: Irony Works
-  beat: The perpetual encyclopedia of irony and paradox — an Obsidian vault grown
-    by a germination engine and transplanted into a Jekyll collection.
+  department: arts
+  beat: An encyclopedia of irony and paradox in which every entry has to prove it
+    is one.
   kind: single
   sites:
   - key: irony-works
@@ -97,10 +140,16 @@ agencies:
       files: 140
       tree_sha256: 9150614d4df7ff7768470cca474ca8fb0111a0aeb7a5a61d6b1c1d42a4af2d28
       reflowed: 2
+    published:
+      collection: irony-works
+      url: "/irony-works/"
+      date: '2026-12-28'
+      pages: 57
 - key: wargames
   name: Wargames
-  beat: OverTheWire security wargames mirrored as a study site, with hint-level study
-    guides and no solutions.
+  department: training
+  beat: The OverTheWire security wargames as a study site, with hint-level guides
+    at every level and no solutions.
   kind: single
   sites:
   - key: wargames
@@ -124,8 +173,9 @@ agencies:
       pages: 219
 - key: year-of-ai
   name: Year of AI
-  beat: A federated network of self-growing, year-by-year knowledge bases, with the
-    hub that presents them, grows them and holds the network's genome.
+  department: reference
+  beat: One knowledge base per year, in a network that grows itself — the American
+    founding, and the internet growing up.
   kind: network
   sites:
   - key: hub
@@ -305,8 +355,8 @@ agencies:
       reflowed: 16
 - key: ai-world-view
   name: AI World View
-  beat: A federated network of self-growing, country-by-country knowledge bases written
-    from the model's own knowledge, with the hub that presents and grows them.
+  department: reference
+  beat: One knowledge base per country, written from the model's own knowledge.
   kind: network
   sites:
   - key: hub
@@ -323,6 +373,7 @@ agencies:
       tree_sha256: 7fa57fbb5a5f27cc66d1356ca183e3acbb52ca7eb2fb77ea7b410528ba048e6c
       reflowed: 51
   - key: china
+    name: China
     path: agencies/ai-world-view/china
     custody: mirror
     live_url: https://ai-world-view.github.io/china/
@@ -335,6 +386,7 @@ agencies:
       tree_sha256: 752b8ed71a0e60d56b49112ac4330bf3bc2f374ef52014d3e04833d403aa8d40
       reflowed: 17
   - key: japan
+    name: Japan
     path: agencies/ai-world-view/japan
     custody: mirror
     live_url: https://ai-world-view.github.io/japan/
@@ -347,6 +399,7 @@ agencies:
       tree_sha256: 4279d1dabc8a9c0c85512e97cf17d268b80f063c91435ebaa43f6adf72d22cfa
       reflowed: 21
   - key: north-korea
+    name: North Korea
     path: agencies/ai-world-view/north-korea
     custody: mirror
     live_url: https://ai-world-view.github.io/north-korea/
@@ -359,6 +412,7 @@ agencies:
       tree_sha256: cf9f742a7abdca96b8e5b15115d2ebbcf8bad90c405795f66526724df26e9db2
       reflowed: 23
   - key: south-korea
+    name: South Korea
     path: agencies/ai-world-view/south-korea
     custody: mirror
     live_url: https://ai-world-view.github.io/south-korea/

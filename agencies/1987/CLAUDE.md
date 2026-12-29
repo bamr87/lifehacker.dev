@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+> **Since 2026-12-28 this directory is the 1987 agency's back office.** Its pages are published as a collection of lifehacker.dev: the five category folders, `index.md` and `TIMELINE.md` are in `pages/_1987/` at the repository root, served under `/1987/` on the [Reference Desk](../../_data/agencies.yml). Read every `<category-slug>/…`, `index.md` and `TIMELINE.md` path below as `pages/_1987/…`. A topic page needs a `description:` and dates its event in `event_date:`, because `date:` would print the event's date as the day the page was published; its folder is its category. The pages build with the rest of lifehacker.dev (`scripts/ci/build.sh`). Decisions: `docs/adr/0003-agencies-as-collections.md`, `docs/adr/0004-agency-departments.md`.
+
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this repo is
@@ -84,7 +87,7 @@ Authoritative source: [content.instructions.md](.github/instructions/content.ins
 
 - **Scope & sourcing**: every fact must fall within `concept.scope` and be verified against **≥2 authoritative sources** (one encyclopedic, e.g. Wikipedia/Britannica; one specialist) per `concept.source_strategy`. Skip and note anything that can't be confirmed in-scope.
 - **Knowledge table** (`## Notable Events of 1987` in [README.md](README.md)): row format `| <Item> | one-sentence description under 25 words ending in its significance |`. Never duplicate a row — count existing rows first. Link the item cell to its dedicated file when one exists.
-- **Dedicated topic file**: create when research yields **4+ distinct facts** or notable significance. Path `<category-slug>/<topic-slug>.md` (slug = lowercase, hyphens). Required frontmatter `title`, `date`, `category`, then `# Title`, **Category** / **Key figures** lines, `## Summary`, `## Significance`, `## Sources` (≥2 links). See [society-economics/black-monday.md](society-economics/black-monday.md) for the canonical shape.
+- **Dedicated topic file**: create when research yields **4+ distinct facts** or notable significance. Path `<category-slug>/<topic-slug>.md` (slug = lowercase, hyphens). Required frontmatter `title`, `event_date`, `description`, then `# Title`, a **Key figures** line, `## Summary`, `## Significance`, `## Sources` (≥2 links). See [society-economics/black-monday.md](../../pages/_1987/society-economics/black-monday.md) for the canonical shape.
 - **Tone**: factual, neutral, encyclopedic, third person — match `concept.conventions.tone`. No editorializing.
 - Content belongs to **exactly one** category from `concept.taxonomy`.
 

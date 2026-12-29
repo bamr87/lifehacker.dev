@@ -23,7 +23,7 @@ The engine's own scripts (`engine/scripts/germinate.mjs`) do this unattended thr
 
 1. Read `engine/seed.config.yml` — domains, batch size, gate threshold, writable paths.
 2. Read `engine/prompts/scout.md`, `alanis-gate.md`, and `scribe.md`. Those are the contract; this skill does not restate their rules, it obeys them.
-3. Read `vault/templates/entry.md` for the exact frontmatter shape.
+3. Read `engine/templates/entry.md` for the exact frontmatter shape.
 4. List existing titles across `vault/` — never propose a near-duplicate.
 
 ## Pick the domain
@@ -41,7 +41,7 @@ Take the next entry in rotation unless the human names one. When the domain is `
 The rotation mixes two schemas. A bare entry (`history-of-science`) grows ironies with the prompts and gate this skill describes. A `paradox:` entry (`paradox:logic-and-self-reference`) grows paradoxes: same cycle, same guardrails, different contract —
 
 - prompts: `engine/prompts/paradox/scout.md`, `scribe.md`, `epimenides-gate.md`
-- template: `vault/templates/paradox.md` — premises, inference, conclusion,
+- template: `engine/templates/paradox.md` — premises, inference, conclusion,
   collision; kind (veridical | falsidical | antinomy), standing (resolved |
   contested | open), a `hypothesis` key only when the paradox rides on one, fault
 - framework: `vault/the-anatomy-of-a-paradox.md` — read it before drafting
@@ -66,7 +66,7 @@ Rules that are not negotiable:
 
 Deduct honestly and say why. A cycle where everything scores 9+ means the gate is not working.
 
-**4. Draft the passes.** One file per entry in `vault/nursery/`, kebab-case filename, conforming to `vault/templates/entry.md`. Set `status: sapling`, `gardener: engine (germination cycle N, domain: X)`, and `alanis: N/10 — PASS`.
+**4. Draft the passes.** One file per entry in `vault/nursery/`, kebab-case filename, conforming to `engine/templates/entry.md`. Set `status: sapling`, `gardener: engine (germination cycle N, domain: X)`, and `alanis: N/10 — PASS`.
 
 Body: two to three paragraphs. Setup told straight with names and dates; the reversal and why it *means* something; optionally a third on layers or veracity caveats. Precise and warm, no filler, no exclamation points. The irony is the punchline — never explain it twice.
 

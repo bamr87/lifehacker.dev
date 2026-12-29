@@ -1,5 +1,8 @@
 # AGENTS.md
 
+> **Since 2026-12-28 this directory is the Storybooks agency's back office: the story engine, the importers and the ABC specs.** The books are published as a collection of lifehacker.dev: `pages/_books/` and `assets/images/books/` at the repository root, served under `/books/` on the Arts Desk, with the shelf's series in `_data/series.yml`. Read every `pages/_books/…` and `assets/images/books/…` path below from the repository root; the tools in `tools/` already do. The pages build with the rest of lifehacker.dev (`scripts/ci/build.sh`), not with the `jekyll_theme.py` command below. Decisions: `docs/adr/0003-agencies-as-collections.md`, `docs/adr/0004-agency-departments.md`.
+
+
 Guidance for AI coding agents (Claude Code, Copilot, Cursor) working in **drsai**.
 
 drsai is a children's book platform: a Jekyll site (zer0-mistakes remote theme, `books` collection) publishing AI-written, AI-illustrated picture books on GitHub Pages, plus the Python story engine in `drsai/` and the import/illustration tools in `tools/`. "Done" for site changes means the site builds through zer0-CMS's Jekyll-theme option (`python3 ../../tools/jekyll_theme.py build drsai`, which needs Docker) and the book renders; see `README.md` for the full pipeline. There is no Gemfile: the option pins the theme's tag in the root `workspace.yml` and builds with GitHub Pages' own builder in a container, so no Ruby is installed here.

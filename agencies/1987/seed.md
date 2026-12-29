@@ -29,8 +29,8 @@ concept:
     file_path: "<category-slug>/<topic-slug>.md"
     frontmatter:
       - title
-      - date
-      - category
+      - event_date
+      - description
     tone: "Factual, neutral, encyclopedic. Third person. No editorial commentary."
 ```
 

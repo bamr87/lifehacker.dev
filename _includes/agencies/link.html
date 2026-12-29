@@ -1,0 +1,14 @@
+{%- comment -%}
+  agencies/link.html — one link to an agency's front page: its collection here,
+  or the site it is still served from.
+
+  Params:
+    agency  : a row of site.data.agencies.agencies
+    current : the key of the agency the page belongs to (optional)
+{%- endcomment -%}
+{%- assign front = include.agency.sites | first -%}
+{%- if front.published -%}
+<a href="{{ front.published.url | relative_url }}"{% if include.current == include.agency.key %} aria-current="true"{% endif %}>{{ include.agency.name }}</a>
+{%- else -%}
+<a href="{{ front.live_url }}">{{ include.agency.name }}<i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i><span class="visually-hidden"> (on its own site)</span></a>
+{%- endif -%}

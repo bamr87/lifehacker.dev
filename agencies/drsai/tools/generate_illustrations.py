@@ -188,7 +188,11 @@ def main() -> int:
                     help="also copy renders into <PATH>/images/generated/")
     args = ap.parse_args()
 
+    # Books and plates are published by lifehacker.dev, two levels above this tree;
+    # a copy of the tree on its own keeps them inside.
     repo = Path(__file__).resolve().parent.parent
+    if (repo.parent.parent / "pages" / "_books").is_dir():
+        repo = repo.parent.parent
     jobs = collect_jobs(repo, args.book)
     if args.limit:
         jobs = jobs[: args.limit]

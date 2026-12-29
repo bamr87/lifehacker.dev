@@ -1,0 +1,12 @@
+/* The Reference Desk — loaded by _includes/custom/head.html on every page whose
+   `department:` is reference. Colours come from the aqua skin's own properties, so
+   the page follows light and dark mode and any skin the reader picks. */
+
+.desk-bar { background: #06303d; --bs-link-color: #c4f1fa; --bs-link-hover-color: #c4f1fa; }
+.desk-bar a { text-decoration: none; }
+.desk-bar a:is(:hover, :focus-visible, [aria-current]) { text-decoration: underline; text-underline-offset: .25em; }
+
+/* A catalogue: book serif, ruled headings, narrower measure. */
+.bd-content h1, .bd-content h2, .bd-content h3, .bd-main h1 { font-family: var(--zer0-book-serif, Georgia, serif); }
+.bd-content > h2 { border-bottom: 3px double var(--bs-border-color); padding-bottom: .35rem; }
+.bd-content > p, .bd-content > ul, .bd-content > ol { max-width: 72ch; }

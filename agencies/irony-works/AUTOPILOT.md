@@ -22,8 +22,8 @@ Prompts run through the **Claude Code CLI on OAuth** — keychain locally, `CLAU
 | `engine/seed.config.yml` | Every tunable: model, batch size, per-genus template, prompts, gate threshold and ledger (`genera:`), the domain rotation (bare = irony, `paradox:` = paradox), writable paths, price table. |
 | `engine/prompts/*.md` | The five roles — scout, alanis-gate, scribe, linker, gardener. Prompts are the contract; keep them wire-agnostic. |
 | `engine/prompts/paradox/*.md` | The paradox genus — scout, scribe, epimenides-gate. Same contract, second schema. |
-| `vault/templates/entry.md` | The schema. `expectation` + `reversal` are the load-bearing fields — they are what make irony machine-checkable. |
-| `vault/templates/paradox.md` | The paradox schema. `premises` + `inference` + `conclusion` + `collision`, with `kind`, `standing`, and `hypothesis`; the framework is `vault/the-anatomy-of-a-paradox.md`. |
+| `engine/templates/entry.md` | The schema. `expectation` + `reversal` are the load-bearing fields — they are what make irony machine-checkable. |
+| `engine/templates/paradox.md` | The paradox schema. `premises` + `inference` + `conclusion` + `collision`, with `kind`, `standing`, and `hypothesis`; the framework is `vault/the-anatomy-of-a-paradox.md`. |
 | `.claude/skills/grow-irony-works/SKILL.md` | The instructions the robot follows in assisted mode. |
 | `vault/compost/the-merely-unfortunate.md` | The irony "no" pile, with verdicts. Never deleted; history files appeals. |
 | `vault/compost/the-merely-puzzling.md` | The paradox "no" pile, with its own verdicts. |
@@ -92,6 +92,6 @@ The cycle: **scout → verify → gate → draft → PR → human merges → the
 
 ## Publishing
 
-Push to `main` → `publish.yml` runs `transplant.mjs` (wikilinks → permalinks, `vault/` → `_entries/`) → Jekyll builds through the `zer0-mistakes` remote theme → GitHub Pages. Live at <https://bamr87.github.io/irony-works/>.
+Run `transplant.mjs` and `preview.mjs`, then open a pull request. When a person merges it, GitHub Pages builds the vault with the rest of lifehacker.dev. Live at <https://lifehacker.dev/irony-works/>.
 
 `vault/` is the source of truth. The site is a pressing.

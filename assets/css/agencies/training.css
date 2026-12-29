@@ -1,0 +1,12 @@
+/* The Training Desk — loaded by _includes/custom/head.html on every page whose
+   `department:` is training. Colours come from the mint skin's own properties, so
+   the page follows light and dark mode and any skin the reader picks. */
+
+.desk-bar { background: #0b1f17; --bs-link-color: #a8e6c4; --bs-link-hover-color: #a8e6c4; font-family: var(--bs-font-monospace); }
+.desk-bar a { text-decoration: none; }
+.desk-bar a:is(:hover, :focus-visible, [aria-current]) { text-decoration: underline; text-underline-offset: .25em; }
+
+/* A terminal: monospace headings, a prompt before each section. */
+.bd-content h1, .bd-content h2, .bd-content h3, .bd-main h1 { font-family: var(--bs-font-monospace); letter-spacing: -.02em; }
+.bd-content > h2::before { content: "$ " / ""; color: var(--bs-primary); }
+.bd-content pre { border-left: 3px solid var(--bs-primary); }

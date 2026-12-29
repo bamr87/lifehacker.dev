@@ -1,5 +1,8 @@
 # drsai — AI storybooks
 
+> **Since 2026-12-28 this directory is the Storybooks agency's back office: the story engine, the importers and the ABC specs.** The books are published as a collection of lifehacker.dev: `pages/_books/` and `assets/images/books/` at the repository root, served under `/books/` on the Arts Desk, with the shelf's series in `_data/series.yml`. Read every `pages/_books/…` and `assets/images/books/…` path below from the repository root; the tools in `tools/` already do. The pages build with the rest of lifehacker.dev (`scripts/ci/build.sh`), not with the `jekyll_theme.py` command below. Decisions: `docs/adr/0003-agencies-as-collections.md`, `docs/adr/0004-agency-departments.md`.
+
+
 **drsai** is a children's book platform: stories written with AI assistance, illustrations rendered with OpenAI image models, and the whole thing published as a real, readable picture book on GitHub Pages.
 
 The first book is [**Deputy Dodge & Ranger Reena: Adventures of a Lifetime**](https://bamr87.github.io/drsai/books/dodge-and-reena/) — twelve gentle desert-town mysteries, one per month, imported from its content repo as the platform's test book.
@@ -84,7 +87,7 @@ python3 tools/import_abc_book.py --check                       # drift check (CI
 python3 tools/generate_illustrations.py --book it-alphabet --dry-run
 ```
 
-The wizard writes `pages/_books/<slug>/index.md` (`layout: book-abc`, an `alphabet:` list of {letter, word, tagline, image, prompt}) and the canonical spec sidecar `_data/abc_books/<slug>.json`. The [zer0-image-generator](https://github.com/bamr87/zer0-image-generator) plugin owns the shared art-style catalog; `generate_illustrations.py` renders each letter's text-free prompt to its declared image path. Series metadata lives in [`_data/series.yml`](./_data/series.yml).
+The wizard writes `pages/_books/<slug>/index.md` (`layout: book-abc`, an `alphabet:` list of {letter, word, tagline, image, prompt}) and the canonical spec sidecar `_data/abc_books/<slug>.json`. The [zer0-image-generator](https://github.com/bamr87/zer0-image-generator) plugin owns the shared art-style catalog; `generate_illustrations.py` renders each letter's text-free prompt to its declared image path. Series metadata lives in [`_data/series.yml`](../../_data/series.yml).
 
 ## Repository layout
 

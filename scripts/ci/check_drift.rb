@@ -69,8 +69,8 @@ agency_registry = (LH.yload(LH.read(File.join(LH::ROOT, '_data', 'agencies.yml')
 end
 # The loose site pages that declare an explicit permalink: the root spine
 # (index.md, 404.html), the utility pages under pages/ (search.md, sitemap.md,
-# tags.md, ...) and the pages/news/ section landings.
-Dir.glob(File.join(LH::ROOT, '{*,pages/*,pages/news/*}.{md,html}')).each do |f|
+# tags.md, ...), the pages/news/ section landings and the pages/agencies/ desks.
+Dir.glob(File.join(LH::ROOT, '{*,pages/*,pages/news/*,pages/agencies/*}.{md,html}')).each do |f|
   fm, = LH.parse(f)
   urls[norm(fm['permalink'])] = LH.rel(f) if fm && fm['permalink']
 end

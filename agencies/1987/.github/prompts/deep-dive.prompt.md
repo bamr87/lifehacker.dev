@@ -24,7 +24,7 @@ Execute the full `research` procedure: fetch ≥2 authoritative sources per `con
 Map the topic's category to its `slug` from `concept.taxonomy`, then build `concept.conventions.file_path` → `<category-slug>/<topic-slug>.md` (slug = lowercase, hyphens, no special characters).
 
 ### 5. Create the topic file
-Use the dedicated-file template in [content.instructions.md](../instructions/content.instructions.md): frontmatter (`title`, `date`, `category`) followed by `# Title`, key figures, `## Summary`, `## Key Facts`, `## Significance`, `## Sources` (≥2).
+Use the dedicated-file template in [content.instructions.md](../instructions/content.instructions.md): frontmatter (`title`, `event_date`, `description`) followed by `# Title`, key figures, `## Summary`, `## Key Facts`, `## Significance`, `## Sources` (≥2).
 
 ### 6. Link from the README
 Open [README.md](../../README.md), find or add the topic's row in the table headed by `concept.conventions.knowledge_table` (read from seed.md), and turn the item cell into a link to the new file. Preserve all other content exactly.

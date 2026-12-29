@@ -1,0 +1,37 @@
+{%- comment -%}
+  agencies/irony-entries.html — the entries of one branch of Irony Works, with
+  the fields that make each one an entry: an irony's expectation and reversal,
+  or a paradox's premises and conclusion. Either kind may sit in any branch.
+
+  Params:
+    section : the branch, i.e. the directory under pages/_irony-works/
+    limit   : show only this many (optional)
+{%- endcomment -%}
+{%- assign branch = "/" | append: include.section | append: "/" -%}
+{%- assign items = site["irony-works"] | where_exp: "e", "e.relative_path contains branch" | where_exp: "e", "e.section == nil" | sort: "title" -%}
+<div class="list-group mb-4">
+{%- for e in items limit: include.limit %}
+  <a class="list-group-item list-group-item-action" href="{{ e.url | relative_url }}">
+    <div class="d-flex w-100 justify-content-between align-items-start flex-wrap gap-2">
+      <h3 class="h6 mb-1">{{ e.title }}</h3>
+      <span class="irony-marks">
+        {%- assign gate = e.alanis | default: e.epimenides -%}
+        {%- if gate and gate != "pending" %}<span class="badge text-bg-secondary" title="Gate score">{{ gate }}</span> {% endif -%}
+        {%- if e.kind %}<span class="badge text-bg-secondary">{{ e.kind }}</span> {% endif -%}
+        {%- if e.standing %}<span class="badge text-bg-secondary">{{ e.standing }}</span> {% endif -%}
+        {%- if e.hypothesis %}<span class="badge text-bg-secondary">hypothetical</span> {% endif -%}
+        {%- if e.veracity %}<span class="badge text-bg-secondary">{{ e.veracity }}</span>{% endif -%}
+      </span>
+    </div>
+    {%- if e.premises %}
+    <p class="mb-1 small text-body"><strong>Premises:</strong> {{ e.premises | join: " · " | strip_newlines }}</p>
+    <p class="mb-0 small text-body-secondary"><strong>Conclusion:</strong> {{ e.conclusion | strip_newlines | truncate: 180 }}</p>
+    {%- elsif e.expectation %}
+    <p class="mb-1 small text-body"><strong>Expectation:</strong> {{ e.expectation | strip_newlines | truncate: 180 }}</p>
+    <p class="mb-0 small text-body-secondary"><strong>Reversal:</strong> {{ e.reversal | strip_newlines | truncate: 180 }}</p>
+    {%- else %}
+    <p class="mb-0 small text-body-secondary">{{ e.description }}</p>
+    {%- endif %}
+  </a>
+{%- endfor %}
+</div>

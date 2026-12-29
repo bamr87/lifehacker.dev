@@ -1,0 +1,18 @@
+/* Irony Works — on top of the Arts Desk (`styles:` in its _config.yml scope).
+   The branch colours are the ones the vault's Obsidian graph uses
+   (pages/_irony-works/.obsidian/graph.json); they mark icons, never text. */
+
+.branch-forms { color: #e5484d; }
+.branch-works { color: #46a758; }
+.branch-figures { color: #0090ff; }
+.branch-instances { color: #f76b15; }
+.branch-paradoxes { color: #12a594; }
+.branch-mirrors { color: #8e4ec6; }
+.branch-futures { color: #ffb224; }
+.branch-nursery { color: #7ac74f; }
+.branch-compost { color: #8b5a2b; }
+
+/* An entry's fields, pinned under glass (_includes/agencies/irony-fields.html). */
+.irony-specimen { border: 1px solid var(--bs-border-color); border-left: .3rem solid var(--bs-primary); background: var(--bs-tertiary-bg); }
+.irony-specimen dt { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.irony-specimen dd { font-family: var(--zer0-book-serif, Georgia, serif); font-size: 1.2rem; margin-bottom: 1rem; }

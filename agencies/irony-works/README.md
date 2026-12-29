@@ -1,8 +1,11 @@
 # Irony Works
 
+> **Since 2026-12-28 this directory is Irony Works' back office: the engine, the guides and the licences.** The vault is published as a collection of lifehacker.dev. It lives in `pages/_irony-works/` at the repository root (open that folder in Obsidian) and is served under `/irony-works/` on the Arts Desk. Read every `vault/…` path below as `pages/_irony-works/…`; `engine/scripts/lib.mjs` does the same for the engine. The note templates are in `engine/templates/`. `transplant.mjs` no longer writes a converted copy: it edits the notes in place, so run it (and `preview.mjs`) after a cycle and commit what it changes. The theme layer and site configuration still in this directory are the old site's and build nothing. Decisions: `docs/adr/0003-agencies-as-collections.md`, `docs/adr/0004-agency-departments.md`.
+
+
 > The perpetual encyclopedia of irony. Expectation, reversed. Recursively.
 
-[![Live site](https://img.shields.io/badge/live-bamr87.github.io%2Firony--works-2ea44f)](https://bamr87.github.io/irony-works/) [![License](https://img.shields.io/github/license/bamr87/irony-works)](LICENSE)
+[![License](https://img.shields.io/github/license/bamr87/irony-works)](LICENSE)
 
 ## Overview
 
@@ -16,15 +19,15 @@ An encyclopedia of irony compiled by a machine that cannot be embarrassed is eit
 - The Alanis Gate scores candidate entries before they leave the nursery
 - A second genus for paradoxes, old, new, debated and hypothetical
 - An AI germination cycle (scout, gate, scribe, nursery and compost) run from `engine/scripts/`
-- The vault is transplanted into a Jekyll collection and published with the zer0-mistakes theme
+- The vault is published as it stands, as a collection of lifehacker.dev
 
 ## The Premise
 
 Irony is not a mood. It is a **structure**: an expectation, articulated or assumed, and a reversal that comments on it. Rain on a wedding day is weather. A meteorologist rained out of her own wedding is closer. A meteorologist rained out of the wedding she scheduled using her own forecast — that's an entry.
 
-Because irony has structure, it can be **verified**. Every entry in this vault is required to state its `expectation` and its `reversal` as frontmatter fields. If a candidate cannot articulate both, it is not irony — it is merely unfortunate, and it goes to the [compost](vault/compost/the-merely-unfortunate.md).
+Because irony has structure, it can be **verified**. Every entry in this vault is required to state its `expectation` and its `reversal` as frontmatter fields. If a candidate cannot articulate both, it is not irony — it is merely unfortunate, and it goes to the [compost](../../pages/_irony-works/compost/the-merely-unfortunate.md).
 
-The vault is rendered by a theme named **zer0-mistakes** — a fitting frame for a catalog of humanity's most productive mistakes. The engine's own contradictions are documented in the [Hall of Mirrors](vault/mirrors/), because an encyclopedia of irony that exempted itself would fail its own gate.
+The vault is rendered by a theme named **zer0-mistakes** — a fitting frame for a catalog of humanity's most productive mistakes. The engine's own contradictions are documented in the [Hall of Mirrors](../../pages/_irony-works/mirrors/), because an encyclopedia of irony that exempted itself would fail its own gate.
 
 ## Anatomy of an Entry
 
@@ -107,7 +110,7 @@ epimenides: 10/10               # gate score, threshold 7
 
 The `collision` field predicts the `kind`: a conclusion that collides with an intuition is probably true (veridical); with a fact, false (falsidical); with logic itself, an antinomy, and a principle has to go. The mandate — paradoxes **old, new, debated, and hypothetical** — is encoded as fields rather than folders, because the Liar is old *and* debated and Newcomb's problem is new, debated, *and* hypothetical: `era` and `posed` carry age, `standing` carries the debate, and a `hypothesis` field, present only when the paradox rides on a counterfactual, carries the rest.
 
-Paradox candidates face their own adversary, the **Epimenides Gate** ([engine/prompts/paradox/epimenides-gate.md](engine/prompts/paradox/epimenides-gate.md)), named for the most famous paradox in the world, which is not one — a Cretan's claim that all Cretans are liars is merely false, and its strengthened descendant is the deepest antinomy in logic. Five axes: plausibility, validity, collision, cost, and specificity; threshold 7. Rejects go to a second ledger, [The Merely Puzzling](vault/compost/the-merely-puzzling.md), with the verdicts `MERELY-SURPRISING`, `EQUIVOCATION`, `TRANSPARENT-FALLACY`, `DILEMMA`, `ANOMALY`, or `NOT-EVEN-WRONG`. The full framework is [The Anatomy of a Paradox](vault/the-anatomy-of-a-paradox.md); the three ways have notes of their own on the trunk, beside the forms of irony.
+Paradox candidates face their own adversary, the **Epimenides Gate** ([engine/prompts/paradox/epimenides-gate.md](engine/prompts/paradox/epimenides-gate.md)), named for the most famous paradox in the world, which is not one — a Cretan's claim that all Cretans are liars is merely false, and its strengthened descendant is the deepest antinomy in logic. Five axes: plausibility, validity, collision, cost, and specificity; threshold 7. Rejects go to a second ledger, [The Merely Puzzling](../../pages/_irony-works/compost/the-merely-puzzling.md), with the verdicts `MERELY-SURPRISING`, `EQUIVOCATION`, `TRANSPARENT-FALLACY`, `DILEMMA`, `ANOMALY`, or `NOT-EVEN-WRONG`. The full framework is [The Anatomy of a Paradox](../../pages/_irony-works/the-anatomy-of-a-paradox.md); the three ways have notes of their own on the trunk, beside the forms of irony.
 
 ## The Vault
 
@@ -122,7 +125,7 @@ Paradox candidates face their own adversary, the **Epimenides Gate** ([engine/pr
 | `vault/futures/` | Open positions: expectations on record, reversals pending |
 | `vault/nursery/` | AI drafts awaiting review |
 | `vault/compost/` | The Merely Unfortunate and The Merely Puzzling — rejected ironies and paradoxes, with verdicts |
-| `vault/templates/` | Obsidian templates enforcing the schema |
+| `engine/templates/` | Obsidian templates enforcing the schema |
 
 Open `vault/` as an Obsidian vault. The graph view is the arboretum: forms are the trunk, everything else branches by wikilink.
 
@@ -139,7 +142,7 @@ The engine may write **only** to `vault/nursery/` and the two compost ledgers. I
 
 ## Publishing
 
-`_config.yml` uses `remote_theme: bamr87/zer0-mistakes`. The publish workflow first runs `engine/scripts/transplant.mjs`, which converts `[[wikilinks]]` to permalinks and moves entries into a Jekyll collection, then builds and deploys Pages. The vault stays the source of truth; the site is a pressing.
+The vault is a collection of [lifehacker.dev](https://lifehacker.dev/irony-works/), built by GitHub Pages from the files as they are. After a cycle, `engine/scripts/transplant.mjs` turns new `[[wikilinks]]` into links and fills in the keys the site needs, and `engine/scripts/preview.mjs` draws the plates. The vault stays the source of truth; there is no pressing any more.
 
 ## Development
 
@@ -161,7 +164,7 @@ Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md); the full record is
 
 ## License
 
-Engine: [MIT](LICENSE). Vault content: [CC BY-SA 4.0](LICENSE-CONTENT). Attribution for the founding intent belongs to [the founding prompt](vault/the-founding-prompt.md), preserved verbatim as the seed's seed.
+Engine: [MIT](LICENSE). Vault content: [CC BY-SA 4.0](LICENSE-CONTENT). Attribution for the founding intent belongs to [the founding prompt](../../pages/_irony-works/the-founding-prompt.md), preserved verbatim as the seed's seed.
 
 ---
 

@@ -60,7 +60,7 @@ def lh_parse_list(raw)
   # whitespace/comma list. A content path (…/_hacks/x.md) is NEVER read as a list
   # file — it scopes to that single file — so passing one file path directly works
   # instead of silently scanning its prose as a list of changed files.
-  listfile = File.file?(raw) && !raw.match?(%r{\A(?:\./)?pages/_\w+/.+\.md\z})
+  listfile = File.file?(raw) && !raw.match?(%r{\A(?:\./)?pages/_[^/]+/.+\.md\z})
   lh_clean_paths(listfile ? File.read(raw, encoding: 'UTF-8') : raw.gsub(/[\s,]+/, "\n"))
 end
 

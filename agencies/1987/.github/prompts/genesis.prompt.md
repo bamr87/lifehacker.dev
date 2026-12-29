@@ -20,7 +20,7 @@ For a new subject, derive — appropriate to *that* subject, not copied from any
 - `taxonomy` — 4–7 categories/dimensions natural to the subject, each with a `name` and a kebab-case
 `slug`. (A year → history/science/arts/economics/people; a technology → concepts/people/milestones/ applications/controversies; etc. Derive, don't assume.)
 - `source_strategy` — ≥2 authoritative sources (encyclopedic + specialist).
-- `conventions` — knowledge_table heading, file_path pattern `<category-slug>/<topic-slug>.md`, frontmatter `[title, date, category]`, tone.
+- `conventions` — knowledge_table heading, file_path pattern `<category-slug>/<topic-slug>.md`, frontmatter `[title, event_date, description]`, tone.
 
 ### 3. Write seed.md (the DNA)
 Create/overwrite [seed.md](../../seed.md) with the structured blueprint: section 1 Concept Definition (the YAML block), sections 2–7 (Identity, Architecture, Content Inventory, Structure Inventory, Growth Loop, Rebuild Procedure), and section 8 Evolution Log (start it with a genesis entry; if rebuilding, preserve the existing log). Follow the structure documented in the current seed.md.
