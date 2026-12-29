@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.0](https://github.com/bamr87/lifehacker.dev/compare/v0.4.3...v0.5.0) (2026-12-29)
+
+
+### Added
+
+* **agencies:** group the agencies into desks and publish three more ([8e7fa7b](https://github.com/bamr87/lifehacker.dev/commit/8e7fa7b958e1a1a51a73f3c353247be9cfb045e9))
+* **content:** add screenshots from the labs to the LPIC-1 pieces ([dff84f4](https://github.com/bamr87/lifehacker.dev/commit/dff84f47e1b482f141865754a2b9368bdbb1f4b7))
+* **content:** add six satirical LPIC-1 pieces and link two older hacks ([4dab4a9](https://github.com/bamr87/lifehacker.dev/commit/4dab4a94b5c725985f6c0f53f6079cacc7832464))
+* **content:** add six satirical LPIC-1 pieces with real lab screenshots ([9a59248](https://github.com/bamr87/lifehacker.dev/commit/9a59248b055ce0453544587852e216cfeafef8ee))
+
+
+### Documentation
+
+* **content:** say how the course fixed the race in lab 104.1 ([52eb220](https://github.com/bamr87/lifehacker.dev/commit/52eb2205a9da4a363debd059cecd1b14606ab3b1))
+
 ## [0.4.3](https://github.com/bamr87/lifehacker.dev/compare/v0.4.2...v0.4.3) (2026-12-23)
 
 
